@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://bgj31yo64pqmn"]
+
+[ext_resource type="Script" uid="uid://nnmnkkc3bpyu" path="res://features/player_data/player_data.gd" id="1_8u07i"]
+
+[resource]
+script = ExtResource("1_8u07i")
+vertex_wobble = 0.85
+master_volume_slider = -10.0
+voice_volume_slider = 0.0
+metadata/_custom_type_script = "uid://nnmnkkc3bpyu"

@@ -16,14 +16,16 @@ signal dialogue_requested(dialogue_res_local: DialogueResource)
 signal quest_started(quest_description_local: String)
 
 var player_char: PlayerCharacter
+var lights: Node3D
 
 #build any services or other variables that we need in this context
 func build() -> void:
 	pass
 
 # pass in and bind any dependencies that this context needs from parent
-func bind_dependencies(player_char_local: PlayerCharacter) -> void:
+func bind_dependencies(player_char_local: PlayerCharacter, lights_local = lights) -> void:
 	player_char = player_char_local
+	lights = lights_local
 
 # at this point, we have all dependencies resolved, and so we can do any
 # setup that requires those, e.g. connect signals and use factories etc.
@@ -40,7 +42,7 @@ func is_active_quest() -> bool:
 
 func mount_interactable() -> void:
 	interaction.build()
-	interaction.bind_dependencies()
+	interaction.bind_dependencies(player_char, lights)
 	interaction.setup()
 
 func mount_marker() -> void:

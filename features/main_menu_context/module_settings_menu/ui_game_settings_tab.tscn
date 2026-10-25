@@ -5,17 +5,11 @@
 [node name="game_tab" type="VBoxContainer" unique_id=1177640137]
 script = ExtResource("1_tybq2")
 
-[node name="game_label" type="Label" parent="." unique_id=1804390744]
-layout_mode = 2
-theme_type_variation = &"dialogue_label"
-text = "Game"
-horizontal_alignment = 1
-
 [node name="GridContainer2" type="GridContainer" parent="." unique_id=215541421]
 layout_mode = 2
 columns = 2
 
-[node name="Label" type="Label" parent="GridContainer2" unique_id=491373713]
+[node name="fov_label" type="Label" parent="GridContainer2" unique_id=491373713]
 layout_mode = 2
 text = "FOV"
 
@@ -26,3 +20,28 @@ layout_mode = 2
 min_value = 50.0
 max_value = 130.0
 value = 75.0
+
+[node name="mouse_sens_label" type="Label" parent="GridContainer2" unique_id=725084096]
+layout_mode = 2
+text = "Mouse Sensitivity"
+
+[node name="mouse_sens_slider" type="HSlider" parent="GridContainer2" unique_id=400029723]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+min_value = 0.1
+max_value = 2.0
+step = 0.01
+value = 0.75
+
+[node name="vertex_wobble_label" type="Label" parent="GridContainer2" unique_id=425594756]
+layout_mode = 2
+text = "Vertex Wobble"
+
+[node name="vertex_wobble_slider" type="HSlider" parent="GridContainer2" unique_id=1059474981]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+max_value = 0.96
+step = 0.01
+value = 0.5

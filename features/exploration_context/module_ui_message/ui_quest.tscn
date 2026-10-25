@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ral8r487aaiy"]
 
-[ext_resource type="Script" uid="uid://xp3nqtln5mtl" path="res://features/exploration_context/module_quests/ui_quest.gd" id="1_qbdc6"]
+[ext_resource type="Script" uid="uid://xp3nqtln5mtl" path="res://features/exploration_context/module_ui_message/ui_quest.gd" id="1_qbdc6"]
 
 [node name="UiQuest" type="Control" unique_id=398989595]
 layout_mode = 3
@@ -26,7 +26,7 @@ layout_mode = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer" unique_id=1734427451]
 layout_mode = 2
 
-[node name="quest_description" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=580938093]
+[node name="description" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=580938093]
 unique_name_in_owner = true
 layout_mode = 2
 offset_transform_enabled = true

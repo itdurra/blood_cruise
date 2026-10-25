@@ -1,13 +1,14 @@
 class_name PlayerCharacter extends CharacterBody3D
 
 @onready var player_camera: Camera3D = %player_camera
+@onready var flashlight: SpotLight3D = %flashlight
 
 @export var speed: float = 2.0
 @export var sprint_mult: float = 2.0
 @export var TILT_LOWER_LIMIT: float = deg_to_rad(-90.0)
-@export var TILT_UPPER_LIMIT: float = deg_to_rad(90.0)
-@export var MOUSE_SENSITIVITY: float = 0.5 
+@export var TILT_UPPER_LIMIT: float = deg_to_rad(90.0) 
 
+var mouse_sensitivity: float = 0.5 
 var is_disabled: bool = false
 var is_sprinting: bool = false
 
@@ -32,11 +33,29 @@ func setup() -> void:
 	# setup that requires those, e.g. connect signals and use factories etc.
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-	#setup camera
+	#setup camera/mosue sens
+	self._update_settings()
+	player_data.connect("player_data_changed", _update_settings)
+	self.turn_off_flashlight()
+
+func _update_settings() -> void:
+	self._update_camera_fov()
+	self._update_mouse_sensitivity()
+
+func _update_camera_fov() -> void:
 	player_camera.fov = player_data.get_camera_fov()
+
+func _update_mouse_sensitivity() -> void:
+	mouse_sensitivity = player_data.get_mouse_sens()
 
 func get_player_camera() -> Camera3D:
 	return player_camera
+
+func turn_on_flashlight() -> void:
+	flashlight.show()
+
+func turn_off_flashlight() -> void:
+	flashlight.hide()
 
 #for when player has no movement options
 func disable_player() -> void:
@@ -82,8 +101,8 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event):
 	_mouse_input = event is InputEventMouseMotion
 	if _mouse_input :
-		_rotation_input = -event.relative.x * MOUSE_SENSITIVITY
-		_tilt_input = -event.relative.y * MOUSE_SENSITIVITY
+		_rotation_input = -event.relative.x * mouse_sensitivity
+		_tilt_input = -event.relative.y * mouse_sensitivity
 
 func _update_camera(delta):
 	

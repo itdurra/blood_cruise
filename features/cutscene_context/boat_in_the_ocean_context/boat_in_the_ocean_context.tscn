@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://k2oenkfhwol6"]
 
 [ext_resource type="Script" uid="uid://da627rgnh2u83" path="res://features/cutscene_context/boat_in_the_ocean_context/boat_in_the_ocean_context.gd" id="1_cq32c"]
-[ext_resource type="Environment" uid="uid://botyvsetr4ros" path="res://resources/cruise_ship_environment.tres" id="2_0is2q"]
+[ext_resource type="Environment" uid="uid://byedr8q3jq8ba" path="res://resources/cruise_ship_environment_slightly_lighter.tres" id="2_ob4yr"]
 [ext_resource type="PackedScene" uid="uid://7olf1dnl35ls" path="res://features/cutscene_context/boat_in_the_ocean_context/buoey.tscn" id="3_ob4yr"]
 [ext_resource type="Material" uid="uid://cxoirt3ckarih" path="res://resources/particle_effect_material.tres" id="4_3w2mi"]
 [ext_resource type="PackedScene" uid="uid://ccdf7md4nwstj" path="res://features/cutscene_context/boat_in_the_ocean_context/blender/boat.glb" id="5_i4uh3"]
@@ -170,7 +170,7 @@ root_node = NodePath("../camera")
 libraries/ = SubResource("AnimationLibrary_yba4h")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=406139508]
-environment = ExtResource("2_0is2q")
+environment = ExtResource("2_ob4yr")
 
 [node name="buoey" parent="." unique_id=1065401071 instance=ExtResource("3_ob4yr")]
 unique_name_in_owner = true

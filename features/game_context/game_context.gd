@@ -33,7 +33,12 @@ func setup() -> void:
 	self.mount_cutscene_context()
 
 	#loop through all materials and add a ps1 shader
-	ps1_convert_materials.convert_all_materials(self)
+	self.mount_ps1_convert_materials()
+
+func mount_ps1_convert_materials() -> void:
+	ps1_convert_materials.build()
+	ps1_convert_materials.bind_dependencies(player_data, self)
+	ps1_convert_materials.setup()
 
 #do the work of mounting the cutscene context
 func mount_cutscene_context() -> void:
@@ -79,8 +84,6 @@ func mount_exploration_context() -> void:
 	exploration_subcontext.build()
 	exploration_subcontext.bind_dependencies(player_data)
 	exploration_subcontext.setup()
-
-
 
 func mount_pause_menu() -> void:
 	if pause_scene == null:

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dvjvhd3e6m5hn"]
+
+[ext_resource type="Script" uid="uid://cnp8iigevwgq8" path="res://features/main_menu_context/module_settings_menu/input_remap_button.gd" id="1_h4ise"]
+
+[node name="input_remap_button" type="Button" unique_id=939431328]
+custom_minimum_size = Vector2(100, 50)
+script = ExtResource("1_h4ise")
+action = "Forward"

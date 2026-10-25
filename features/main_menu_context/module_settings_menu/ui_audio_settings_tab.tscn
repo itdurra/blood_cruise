@@ -5,12 +5,6 @@
 [node name="audio_tab" type="VBoxContainer" unique_id=553476861]
 script = ExtResource("1_hgr7i")
 
-[node name="Label" type="Label" parent="." unique_id=1170626337]
-layout_mode = 2
-theme_type_variation = &"dialogue_label"
-text = "Audio"
-horizontal_alignment = 1
-
 [node name="GridContainer" type="GridContainer" parent="." unique_id=667754193]
 layout_mode = 2
 columns = 2
@@ -39,11 +33,13 @@ max_value = 0.0
 value = -12.0
 
 [node name="Label3" type="Label" parent="GridContainer" unique_id=1312310367]
+visible = false
 layout_mode = 2
 text = "SFX"
 
 [node name="sfx_volume_slider" type="HSlider" parent="GridContainer" unique_id=792814068]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 min_value = -30.0
 max_value = 0.0

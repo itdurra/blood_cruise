@@ -1,0 +1,246 @@
+[gd_scene format=4 uid="uid://bvvjpnm8fhkig"]
+
+[ext_resource type="Script" uid="uid://coeitmfckfstm" path="res://features/exploration_context/module_interactable/module_interactable_circuit_box/interactable_circuit_box.gd" id="1_0016x"]
+[ext_resource type="PackedScene" uid="uid://clas380th5qer" path="res://features/exploration_context/module_interactable/module_interactable_circuit_box/blender/circuit_box.glb" id="1_unve5"]
+[ext_resource type="Material" uid="uid://dplf0jk2sxrri" path="res://resources/sparks.tres" id="2_1s6he"]
+[ext_resource type="AudioStream" uid="uid://cda25iv1svwr0" path="res://features/exploration_context/module_interactable/module_interactable_circuit_box/Sfx - electrical box sparking.ogg" id="2_qs3x0"]
+[ext_resource type="Material" uid="uid://dflo30xdijx6b" path="res://resources/outline_material.tres" id="3_hoq3r"]
+[ext_resource type="AudioStream" uid="uid://b7nt0wv756rhf" path="res://features/exploration_context/module_interactable/module_interactable_circuit_box/Sfx - power failure all lights turn off.ogg" id="5_1b3vq"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_1b3vq"]
+_surfaces = [{
+"aabb": AABB(-1.5288675, -1.5288675, -1.5288675, 3.057735, 3.057735, 3.0772047),
+"attribute_data": PackedByteArray("AP1/PqD/Hz8A//8+4P9fPwD9fz7g/18/AP//PqD/Hz+UbpQ+lscVP+yO6z7UbtQ+7I7rPpbHFT+UbpQ+1G7UPgD9fz7A/r8+AP//PgD5/z0A//8+wP6/PgD9fz4A+f89AACAP6D/Hz/A/z8/wP6/PgAAgD/A/r8+wP8/P6D/Hz8A/X8+oP8fPwAAAADA/r8+AP1/PsD+vz4AAAAAoP8fPwD//z6g/x8/wP8/P8D+vz7A/z8/oP8fPwD//z7A/r8++M73PpznGz8A/X8+oP8fP4gwiD6c5xs/AP1/PsD+vz4A//8+oP8fP4gwiD7ILsg++M73PsguyD4A//8+wP6/PuyO6z6WxxU/iDCIPpznGz+UbpQ+lscVP/jO9z6c5xs/lG6UPpbHFT+IMIg+yC7IPpRulD7UbtQ+iDCIPpznGz/sjus+1G7UPvjO9z6c5xs/7I7rPpbHFT/4zvc+yC7IPpRulD7UbtQ++M73PsguyD7sjus+1G7UPogwiD7ILsg+"),
+"format": 34359742487,
+"index_count": 84,
+"index_data": PackedByteArray("AAACAAEAAAABAAMABAAGAAUABAAFAAcACAAKAAkACAAJAAsADAAOAA0ADAANAA8AEAASABEAEAARABMAFAAWABUAFAAVABcAGAAaABkAGgAbABkAGAAZABwAGgAdABsAHgAYABwAHQAfABsAHgAcAB8AHQAeAB8AIAAiACEAIAAhACMAJAAmACUAJAAlACcAKAAqACkAKAApACsALAAuAC0ALAAtAC8A"),
+"material": ExtResource("3_hoq3r"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("7rHDv+6xw7/uscM/7rHDP+6xw7/uscO/7rHDv+6xw7/uscO/7rHDP+6xw7/uscM/cdCBvzNNgb+5QZY/s0uBP/HOgT+5QZY/8c6BPzNNgb+5QZY/M02Bv/HOgT+5QZY/7rHDv+6xwz/uscM/7rHDP+6xwz/uscO/7rHDP+6xwz/uscM/7rHDv+6xwz/uscO/7rHDv+6xw7/uscO/7rHDP+6xwz/uscO/7rHDv+6xwz/uscO/7rHDP+6xw7/uscO/7rHDv+6xw7/uscM/7rHDv+6xwz/uscO/7rHDv+6xwz/uscM/7rHDv+6xw7/uscO/7rHDP+6xw7/uscM/7rHDP+6xwz/uscO/7rHDP+6xw7/uscO/7rHDP+6xwz/uscM/l42mP9kLpr/pL8Y/7rHDv+6xw7/uscM/F4+mv9kLpr/pL8Y/7rHDv+6xwz/uscM/7rHDP+6xw7/uscM/2Qumv5eNpj/pL8Y/WQqmP5eNpj/pL8Y/7rHDP+6xwz/uscM/8c6BPzNNgb+5QZY/F4+mv9kLpr/pL8Y/cdCBvzNNgb+5QZY/l42mP9kLpr/pL8Y/cdCBvzNNgb+5QZY/2Qumv5eNpj/pL8Y/M02Bv/HOgT+5QZY/F4+mv9kLpr/pL8Y/s0uBP/HOgT+5QZY/l42mP9kLpr/pL8Y/8c6BPzNNgb+5QZY/WQqmP5eNpj/pL8Y/M02Bv/HOgT+5QZY/WQqmP5eNpj/pL8Y/s0uBP/HOgT+5QZY/2Qumv5eNpj/pL8Y/AIABAP7//78AgAEA/v//vwCAAQD+//+/AIABAP7//7/9f/9//f//v/1//3/9//+//X//f/3//7/9f/9//f//v/9//f/+//+//3/9//7//7//f/3//v//v/9//f/+//+//v8AAAAA/7/+/wAAAAD/v/7/AAAAAP+//v8AAAAA/78BAP9/AID/vwEA/38AgP+/AQD/fwCA/78BAP9/AID/v/3/AID+//7//f8AgP7//v/9/wCA/v/+//3/AID+//7//X//f/3//7/9f/9//f//v/1//3/9//+//X//f/3//7/9f/9//f//v/1//3/9//+//X//f/3//7/9f/9//f//v/9/ccj+//6//39xyP7//7//f3HI/v//v/9/ccj+//6/ccj/f/7/OORxyP9//v845HHI/3/+/zjkccj/f/7/OOSNN/9/jLf/v403/3+Mt/+/jTf/f4y3/7+NN/9/jLf/v/9/jTf+//+//3+NN/7//7//f403/v//v/9/jTf+//+/")
+}]
+
+[sub_resource type="Animation" id="Animation_hoq3r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("circuit_box2/door:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 3.1415927, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("circuit_box2/green_light:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("circuit_box2/red_light:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_1b3vq"]
+resource_name = "close_door"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("circuit_box2/door:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 5.9777527, 0), Vector3(0, 3.1415927, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_c3v7o"]
+resource_name = "kill_power"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("circuit_box2/red_light:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.009960937),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("circuit_box2/green_light:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.009960937),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_8d6v1"]
+resource_name = "open_door"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("circuit_box2/door:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 3.1415927, 0), Vector3(0, 5.9777527, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2omhb"]
+resource_name = "restore_switch"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("circuit_box2/red_light:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.009960937),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("circuit_box2/green_light:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.009960937),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2omhb"]
+_data = {
+&"RESET": SubResource("Animation_hoq3r"),
+&"close_door": SubResource("Animation_1b3vq"),
+&"kill_power": SubResource("Animation_c3v7o"),
+&"open_door": SubResource("Animation_8d6v1"),
+&"restore_power": SubResource("Animation_2omhb")
+}
+
+[sub_resource type="Curve" id="Curve_qs3x0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.98503745, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_chbgn"]
+curve = SubResource("Curve_qs3x0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1s6he"]
+direction = Vector3(0, 0, 1)
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_chbgn")
+
+[sub_resource type="BoxMesh" id="BoxMesh_olb2t"]
+size = Vector3(0.01, 0.01, 0.01)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7jox1"]
+size = Vector3(0.4100952, 0.48620605, 0.2822876)
+
+[node name="InteractableCircuitBox" type="Node3D" unique_id=2104421116]
+script = ExtResource("1_0016x")
+
+[node name="circuit_box2" parent="." unique_id=2109839121 instance=ExtResource("1_unve5")]
+
+[node name="outline" type="MeshInstance3D" parent="circuit_box2/circuit_box" parent_id_path=PackedInt32Array(2109839121, 464100903) index="0" unique_id=1464237360]
+unique_name_in_owner = true
+mesh = SubResource("ArrayMesh_1b3vq")
+
+[node name="main_switch" parent="circuit_box2" index="11" unique_id=94146520]
+transform = Transform3D(0.045333464, -1.299005e-08, 6.3723054e-09, -3.9631773e-09, -0.14858885, 0, -3.9631773e-09, 1.1356263e-15, 0.07289068, 0.00020770403, 0.3700848, 0.05973124)
+
+[node name="door" parent="circuit_box2" index="12" unique_id=1771195124]
+transform = Transform3D(-2.61105, 0, -1.9556834e-09, 0, 4.3999624, 0, 2.2826524e-07, 0, -0.022370411, 0.12787624, 0.27850884, 0.067861855)
+
+[node name="red_light" parent="circuit_box2" index="14" unique_id=644942996]
+visible = false
+
+[node name="anim_player" type="AnimationPlayer" parent="." unique_id=684141635]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_2omhb")
+
+[node name="sparks_sound" type="AudioStreamPlayer3D" parent="." unique_id=1414051273]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38644004, 0)
+stream = ExtResource("2_qs3x0")
+bus = &"SFX"
+
+[node name="power_failure_sound" type="AudioStreamPlayer" parent="." unique_id=863723137]
+unique_name_in_owner = true
+stream = ExtResource("5_1b3vq")
+bus = &"SFX"
+
+[node name="sparks_particles" type="GPUParticles3D" parent="." unique_id=1647984896]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38644004, 0)
+material_override = ExtResource("2_1s6he")
+amount = 12
+lifetime = 0.79
+explosiveness = 0.56
+randomness = 0.18
+process_material = SubResource("ParticleProcessMaterial_1s6he")
+draw_pass_1 = SubResource("BoxMesh_olb2t")
+
+[node name="area_trigger" type="Area3D" parent="." unique_id=382765996]
+unique_name_in_owner = true
+
+[node name="collision" type="CollisionShape3D" parent="area_trigger" unique_id=111782652]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0028381348, 0.25689697, 0.098968506)
+shape = SubResource("BoxShape3D_7jox1")
+
+[node name="ui_interactable" type="Control" parent="." unique_id=783089939]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=271801365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26149538, 0.42084128)
+light_color = Color(0.59607846, 0.54901963, 0.49411765, 1)
+light_energy = 7.107
+spot_range = 0.606
+
+[editable path="circuit_box2"]

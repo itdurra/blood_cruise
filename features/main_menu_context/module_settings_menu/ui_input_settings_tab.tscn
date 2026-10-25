@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bc0sb5sdogubq"]
+
+[ext_resource type="Script" uid="uid://chv0m5cgfvo47" path="res://features/main_menu_context/module_settings_menu/ui_input_settings_tab.gd" id="1_e2xua"]
+[ext_resource type="PackedScene" uid="uid://dvjvhd3e6m5hn" path="res://features/main_menu_context/module_settings_menu/input_remap_button.tscn" id="2_ypgli"]
+
+[node name="ui_input_settings" type="VBoxContainer" unique_id=691603828 node_paths=PackedStringArray("input_remap_buttons")]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_e2xua")
+input_remap_buttons = [NodePath("GridContainer/input_remap_button"), NodePath("GridContainer/input_remap_button2")]
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1951204009]
+layout_mode = 2
+columns = 2
+
+[node name="Label" type="Label" parent="GridContainer" unique_id=1263430237]
+layout_mode = 2
+text = "Forward"
+
+[node name="input_remap_button" parent="GridContainer" unique_id=939431328 instance=ExtResource("2_ypgli")]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="GridContainer" unique_id=1428960267]
+layout_mode = 2
+text = "Back"
+
+[node name="input_remap_button2" parent="GridContainer" unique_id=1363979768 instance=ExtResource("2_ypgli")]
+layout_mode = 2
+action = "Back"

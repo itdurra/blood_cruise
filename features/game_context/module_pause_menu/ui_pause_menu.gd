@@ -4,8 +4,6 @@ class_name UIPauseMenu extends Control
 
 var player_data: PlayerData
 
-signal settings_changed
-
 #build any services or other variables that we need in this context
 func build() -> void:
 	pass
@@ -21,4 +19,3 @@ func setup() -> void:
 	settings_menu.build()
 	settings_menu.bind_dependencies(player_data)
 	settings_menu.setup()
-	settings_menu.connect("settings_changed", settings_changed.emit)

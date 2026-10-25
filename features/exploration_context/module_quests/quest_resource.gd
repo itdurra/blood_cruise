@@ -6,6 +6,8 @@ enum QuestStatus {
 	Complete
 }
 
+signal quest_started
+
 @export var quest_description: String
 @export var quest_status: QuestStatus = QuestStatus.NotStarted
 
@@ -27,6 +29,7 @@ func set_quest_status(quest_status_local: QuestStatus) -> void:
 
 func start_quest() -> void:
 	self.set_quest_status(QuestStatus.InProgress)
+	emit_signal("quest_started")
 
 func end_quest() -> void:
 	self.set_quest_status(QuestStatus.Complete)

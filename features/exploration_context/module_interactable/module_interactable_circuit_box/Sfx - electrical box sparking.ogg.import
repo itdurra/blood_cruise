@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cda25iv1svwr0"
+path="res://.godot/imported/Sfx - electrical box sparking.ogg-46962810ab304c32db859c4a0000532a.oggvorbisstr"
+
+[deps]
+
+source_file="res://features/exploration_context/module_interactable/module_interactable_circuit_box/Sfx - electrical box sparking.ogg"
+dest_files=["res://.godot/imported/Sfx - electrical box sparking.ogg-46962810ab304c32db859c4a0000532a.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

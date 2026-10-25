@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b7nt0wv756rhf"
+path="res://.godot/imported/Sfx - power failure all lights turn off.ogg-2b00204557ab14d2e9265716c9f5240c.oggvorbisstr"
+
+[deps]
+
+source_file="res://features/exploration_context/module_interactable/module_interactable_circuit_box/Sfx - power failure all lights turn off.ogg"
+dest_files=["res://.godot/imported/Sfx - power failure all lights turn off.ogg-2b00204557ab14d2e9265716c9f5240c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

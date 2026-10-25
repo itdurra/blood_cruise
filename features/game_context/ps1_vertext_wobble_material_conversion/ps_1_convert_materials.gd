@@ -3,9 +3,40 @@ class_name PS1ConvertMaterials extends Node
 @export var ps1_shader_material: ShaderMaterial
 
 var shader_materials: Array[ShaderMaterial]
+var player_data: PlayerData
+var parent_node: Node3D
+
+func build() -> void:
+	#build any services or other variables that we need in this context
+	pass
+
+func bind_dependencies(
+	player_data_local: PlayerData, 
+	parent_node_local: Node3D
+) -> void:
+	# pass in and bind any dependencies that this context needs from parent
+	player_data = player_data_local
+	parent_node = parent_node_local
+
+func setup() -> void:
+	# at this point, we have all dependencies resolved, and so we can do any
+	# setup that requires those, e.g. connect signals and use factories etc.
+	self._run_conversion_of_materials()
+	player_data.connect("player_data_changed", _run_conversion_of_materials)
+
+func _run_conversion_of_materials() -> void:
+	if player_data == null:		
+		return
+
+	if !parent_node:
+		return
+
+	var vertex_wobble_value = player_data.get_vertex_wobble()
+	self._change_slider(vertex_wobble_value)
+	self.convert_all_materials()	
 
 #takes in a parent node from which to iterate through
-func convert_all_materials(parent_node: Node3D) -> void:
+func convert_all_materials() -> void:
 	if !parent_node:
 		return
 
@@ -34,9 +65,11 @@ func convert_all_materials(parent_node: Node3D) -> void:
 			if shader_mat_local == null:
 				continue
 			shader_mat_local.set("shader_parameter/albedo", texture_local)
+			print("success")
+
 
 #for changing via a slider in settings
-func change_slider(value_local: float) -> void:
+func _change_slider(value_local: float) -> void:
 	#clamp
 	value_local = min(value_local, .96) #max/min values of slider
 	value_local = max(value_local, 0.0) #max/min values of slider

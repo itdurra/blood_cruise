@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://curru82si5smq"]
+
+[ext_resource type="PackedScene" uid="uid://bqwl8ymn7kcai" path="res://features/exploration_context/module_drag_character_to_3d_marker/drag_character_to_3d_marker.tscn" id="1_63lh1"]
+[ext_resource type="Script" uid="uid://dgh1xtdmxhbeo" path="res://features/exploration_context/middleware_interactable_dialogue/interactable_dialogue.gd" id="1_x1egr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7jox1"]
+size = Vector3(1.4626465, 1.9571533, 1)
+
+[node name="InteractableDialogue" type="Node3D" unique_id=1039102574]
+script = ExtResource("1_x1egr")
+
+[node name="marker" parent="." unique_id=377953588 instance=ExtResource("1_63lh1")]
+unique_name_in_owner = true
+
+[node name="area_trigger" type="Area3D" parent="." unique_id=1395078092]
+unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 4
+
+[node name="collision" type="CollisionShape3D" parent="area_trigger" unique_id=1033573741]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015014648, 0.97857666, 0)
+shape = SubResource("BoxShape3D_7jox1")
+
+[node name="ui_interactable" type="Control" parent="." unique_id=614825388]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="DEBUG_CAMERA" type="Camera3D" parent="." unique_id=595323104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.102, 0)

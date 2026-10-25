@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bup3wr6ahokey"]
+
+[ext_resource type="Script" uid="uid://byh7uqvmjn7c3" path="res://features/main_menu_context/module_settings_menu/ui_display_settings_tab.gd" id="1_wqok3"]
+
+[node name="display_tab" type="VBoxContainer" unique_id=307420256]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_wqok3")
+
+[node name="GridContainer2" type="GridContainer" parent="." unique_id=477050588]
+layout_mode = 2
+columns = 2
+
+[node name="display_label" type="Label" parent="GridContainer2" unique_id=1065719640]
+layout_mode = 2
+text = "Display"
+
+[node name="display_option" type="OptionButton" parent="GridContainer2" unique_id=913560284]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="resolution_label" type="Label" parent="GridContainer2" unique_id=1984398352]
+layout_mode = 2
+text = "Resolution"
+
+[node name="resolution_slider" type="HSlider" parent="GridContainer2" unique_id=617843992]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+min_value = 0.2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="fullscreen_label" type="Label" parent="GridContainer2" unique_id=1616721547]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="fullscreen_option" type="OptionButton" parent="GridContainer2" unique_id=529502252]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 4
+popup/item_0/text = "Windowed"
+popup/item_0/id = 0
+popup/item_1/text = "Minimized"
+popup/item_1/id = 1
+popup/item_2/text = "Maximized"
+popup/item_2/id = 2
+popup/item_3/text = "Fullscreen"
+popup/item_3/id = 4
+
+[node name="vsync_label" type="Label" parent="GridContainer2" unique_id=716137309]
+layout_mode = 2
+text = "V-sync"
+
+[node name="vsync_option" type="OptionButton" parent="GridContainer2" unique_id=1981322105]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 4
+popup/item_0/text = "Disabled"
+popup/item_0/id = 0
+popup/item_1/text = "Enabled"
+popup/item_1/id = 1
+popup/item_2/text = "Adaptive"
+popup/item_2/id = 2
+popup/item_3/text = "Mailbox"
+popup/item_3/id = 3

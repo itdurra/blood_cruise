@@ -1,13 +1,31 @@
 [gd_resource type="Resource" script_class="DialogueResource" format=3 uid="uid://nwsb4fixxni0"]
 
 [ext_resource type="Script" uid="uid://6fyvtqw5a2c6" path="res://features/exploration_context/module_dialogue/dialogue_resource.gd" id="1_5tpsp"]
-[ext_resource type="AudioStream" uid="uid://jah5v3hecpnt" path="res://features/exploration_context/module_dialogue/audio/creature_die_01.ogg" id="2_ac05a"]
-[ext_resource type="AudioStream" uid="uid://dvwf6mrjvf75d" path="res://features/exploration_context/module_dialogue/audio/chain_01.ogg" id="3_8isjs"]
+[ext_resource type="AudioStream" uid="uid://prkhlspxkaly" path="res://assets/delilah_montague/01.ogg" id="2_twda5"]
+[ext_resource type="AudioStream" uid="uid://b676v17xybhoj" path="res://assets/delilah_montague/02.ogg" id="3_rvpus"]
+[ext_resource type="AudioStream" uid="uid://bt4eyxuhr7fs" path="res://assets/delilah_montague/03.ogg" id="4_3eebe"]
+[ext_resource type="AudioStream" uid="uid://dil1p2hhsobng" path="res://assets/delilah_montague/04.ogg" id="5_dgstd"]
+[ext_resource type="AudioStream" uid="uid://dt0jary1mixjq" path="res://assets/delilah_montague/05.ogg" id="6_oo5fw"]
+[ext_resource type="AudioStream" uid="uid://d1ulmsynhw111" path="res://assets/delilah_montague/06.ogg" id="7_j3bvl"]
+[ext_resource type="AudioStream" uid="uid://jk2tc18176sx" path="res://assets/delilah_montague/07.ogg" id="8_17m2h"]
+[ext_resource type="AudioStream" uid="uid://b5q1os5tv72hj" path="res://assets/delilah_montague/08.ogg" id="9_e5eyu"]
+[ext_resource type="AudioStream" uid="uid://d0pl80gndkusx" path="res://assets/delilah_montague/09.ogg" id="10_ll10h"]
+[ext_resource type="AudioStream" uid="uid://b6gpsei6ne04c" path="res://assets/delilah_montague/10.ogg" id="11_lyl8k"]
+[ext_resource type="AudioStream" uid="uid://co2u6vy8t2foy" path="res://assets/delilah_montague/11.ogg" id="12_ywwc1"]
+[ext_resource type="AudioStream" uid="uid://dto0ptyu07v54" path="res://assets/delilah_montague/12.ogg" id="13_vp3nd"]
+[ext_resource type="AudioStream" uid="uid://bmr5ih25640rh" path="res://assets/delilah_montague/13.ogg" id="14_ebmrj"]
+[ext_resource type="AudioStream" uid="uid://b8cl7ui7qb3eo" path="res://assets/delilah_montague/14.ogg" id="15_m6rej"]
+[ext_resource type="AudioStream" uid="uid://c6mx2a6fgp1vy" path="res://assets/delilah_montague/15.ogg" id="16_ofmhw"]
+[ext_resource type="AudioStream" uid="uid://bfddcejibfqsh" path="res://assets/delilah_montague/16.ogg" id="17_8egeg"]
+[ext_resource type="AudioStream" uid="uid://daych406mtabw" path="res://assets/delilah_montague/17.ogg" id="18_avws7"]
+[ext_resource type="AudioStream" uid="uid://714cw34xk48b" path="res://assets/delilah_montague/18.ogg" id="19_bmhfr"]
+[ext_resource type="AudioStream" uid="uid://yuguh2721ont" path="res://assets/delilah_montague/19.ogg" id="20_0x63w"]
+[ext_resource type="AudioStream" uid="uid://pqfat8uyxyhc" path="res://assets/delilah_montague/20.ogg" id="21_4v46b"]
 
 [resource]
 script = ExtResource("1_5tpsp")
 character_names = Array[String](["Brad", "Delilah", "Delilah", "Brad", "Delilah", "Brad", "Delilah", "Brad", "Delilah", "Brad", "Delilah", "Brad", "Delilah", "Brad", "Delilah", "Brad", "Delilah", "Brad", "Delilah", "Delilah"])
 dialogues = Array[String](["Knock, knock, knock.", "Shut up, shut up you brats.", "What is it, you interrupted my nightcap.", "Just need to check your name Ma'am.", "Well you are a tall drink of whiskey.", "Oh.", "Well don't just stand there, out with it.", "Are you Delilah Montague? ", "I am honey.", "And are Zaydyn and Zyair Montague here as well.", "Yes, but we have more important things to discuss.", "Thank you, that is all I need.", "Well not so fast, I hardly get any company any more.", "I really should be getting back.", "Here's my room key. My kids will be asleep by nine.", "I'm not allowed to fraternize with guests.", "Take the key, or I'll give you a bad rating on your survey.", "Ok, ok.", "See you later stranger. ", "You've earned a perfect ten."])
-voice_lines = Array[AudioStreamOggVorbis]([ExtResource("2_ac05a"), ExtResource("3_8isjs"), ExtResource("2_ac05a"), ExtResource("3_8isjs"), ExtResource("2_ac05a"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+voice_lines = Array[AudioStreamOggVorbis]([ExtResource("2_twda5"), ExtResource("3_rvpus"), ExtResource("4_3eebe"), ExtResource("5_dgstd"), ExtResource("6_oo5fw"), ExtResource("7_j3bvl"), ExtResource("8_17m2h"), ExtResource("9_e5eyu"), ExtResource("10_ll10h"), ExtResource("11_lyl8k"), ExtResource("12_ywwc1"), ExtResource("13_vp3nd"), ExtResource("14_ebmrj"), ExtResource("15_m6rej"), ExtResource("16_ofmhw"), ExtResource("17_8egeg"), ExtResource("18_avws7"), ExtResource("19_bmhfr"), ExtResource("20_0x63w"), ExtResource("21_4v46b")])
 anim_names = Array[String](["", "", "door_opening/open_door_402", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "door_opening/close_door_402"])
 metadata/_custom_type_script = "uid://6fyvtqw5a2c6"

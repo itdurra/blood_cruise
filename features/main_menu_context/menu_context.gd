@@ -18,8 +18,6 @@ func build() -> void:
 # pass in and bind any dependencies that this context needs from parent
 func bind_dependencies(player_data_local: PlayerData) -> void:
 	player_data = player_data_local
-	#loop through all materials and add a ps1 shader
-	ps1_convert_materials.convert_all_materials(self)
 
 # at this point, we have all dependencies resolved, and so we can do any
 # setup that requires those, e.g. connect signals and use factories etc.
@@ -29,6 +27,9 @@ func setup() -> void:
 	ui_main_menu.load_requested.connect(handle_show_saved_games)
 	ui_main_menu.settings_requested.connect(handle_show_settings_menu)
 	ui_settings_menu.back_requested.connect(handle_show_main_menu)
+
+	#loop through all materials and add a ps1 shader
+	mount_ps1_convert_materials()
 	
 	ui_settings_menu.build()
 	ui_settings_menu.bind_dependencies(player_data)
@@ -44,6 +45,15 @@ func setup() -> void:
 	menu_theme.play()
 
 	#camera settings
+	update_camera_fov()
+	player_data.connect("player_data_changed", update_camera_fov)
+
+func mount_ps1_convert_materials() -> void:
+	ps1_convert_materials.build()
+	ps1_convert_materials.bind_dependencies(player_data, self)
+	ps1_convert_materials.setup()
+
+func update_camera_fov() -> void:
 	menu_camera.fov = player_data.get_camera_fov()
 
 func handle_play() -> void:

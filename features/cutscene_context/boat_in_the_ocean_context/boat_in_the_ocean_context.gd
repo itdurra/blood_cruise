@@ -33,6 +33,10 @@ func setup() -> void:
 	ui_introduction.continue_button.connect("pressed", scene_finished.emit)
 
 	#camera
+	update_camera_fov()
+	player_data.connect("player_data_changed", update_camera_fov)
+
+func update_camera_fov() -> void:
 	camera.fov = player_data.get_camera_fov()
 
 #play default animation

@@ -2,33 +2,60 @@
 
 [ext_resource type="Script" uid="uid://dechisgdf7s3x" path="res://features/main_menu_context/module_settings_menu/ui_settings_menu.gd" id="1_padc5"]
 [ext_resource type="PackedScene" uid="uid://cwfthwrdx7qdn" path="res://features/main_menu_context/module_settings_menu/ui_audio_settings_tab.tscn" id="2_41u4d"]
+[ext_resource type="PackedScene" uid="uid://bc0sb5sdogubq" path="res://features/main_menu_context/module_settings_menu/ui_input_settings_tab.tscn" id="2_ucafk"]
 [ext_resource type="PackedScene" uid="uid://heojcs34qodl" path="res://features/main_menu_context/module_settings_menu/ui_game_settings_tab.tscn" id="3_khfqv"]
+[ext_resource type="PackedScene" uid="uid://bup3wr6ahokey" path="res://features/main_menu_context/module_settings_menu/ui_display_settings_tab.tscn" id="4_khfqv"]
 
 [node name="UISettingsMenu" type="PanelContainer" unique_id=520321447]
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_padc5")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=344295913]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1824884905]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=499667666]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1010980986]
 layout_mode = 2
 
-[node name="audio_tab" parent="MarginContainer/VBoxContainer" unique_id=553476861 instance=ExtResource("2_41u4d")]
+[node name="TabContainer" type="TabContainer" parent="MarginContainer/VBoxContainer" unique_id=1246221016]
+layout_mode = 2
+current_tab = 0
+tab_1/title = "Audio"
+tab_2/title = "Game"
+tab_3/title = "Display"
+
+[node name="input_tab" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=691603828 instance=ExtResource("2_ucafk")]
 unique_name_in_owner = true
 layout_mode = 2
+metadata/_tab_index = 0
 
-[node name="game_tab" parent="MarginContainer/VBoxContainer" unique_id=1177640137 instance=ExtResource("3_khfqv")]
+[node name="audio_tab" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=553476861 instance=ExtResource("2_41u4d")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "Audio"
 
-[node name="back_button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=545994114]
+[node name="game_tab" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=1177640137 instance=ExtResource("3_khfqv")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+metadata/_tab_name = "Game"
+
+[node name="display_tab" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=307420256 instance=ExtResource("4_khfqv")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+metadata/_tab_name = "Display"
+
+[node name="back_button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1668781947]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Back"
 
-[node name="quit_button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1732779958]
+[node name="quit_button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=590461513]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"

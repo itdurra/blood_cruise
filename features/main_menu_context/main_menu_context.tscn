@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cmd3y6f6q646u" path="res://features/game_context/ps1_vertext_wobble_material_conversion/ps_1_convert_materials.tscn" id="2_i2nfw"]
 [ext_resource type="Material" uid="uid://d4book7tyfwd" path="res://features/game_context/ps1_vertext_wobble_material_conversion/ps1_base_vertex_wobble_material.tres" id="3_fd72r"]
 [ext_resource type="PackedScene" uid="uid://h5mhah0j0jrk" path="res://features/main_menu_context/module_main_menu/ui_main_menu.tscn" id="3_fhn8x"]
-[ext_resource type="Environment" uid="uid://botyvsetr4ros" path="res://resources/cruise_ship_environment.tres" id="4_60t3n"]
+[ext_resource type="Environment" uid="uid://byedr8q3jq8ba" path="res://resources/cruise_ship_environment_slightly_lighter.tres" id="4_fd72r"]
 [ext_resource type="PackedScene" uid="uid://7olf1dnl35ls" path="res://features/cutscene_context/boat_in_the_ocean_context/buoey.tscn" id="5_4ci0r"]
 [ext_resource type="AudioStream" uid="uid://3r51wi1clpri" path="res://assets/theme.wav" id="8_fd72r"]
 
@@ -21,7 +21,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.904217, 1.2686453, 3.754713)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1065871017]
-environment = ExtResource("4_60t3n")
+environment = ExtResource("4_fd72r")
 
 [node name="buoey" parent="." unique_id=7398299 instance=ExtResource("5_4ci0r")]
 unique_name_in_owner = true
@@ -56,6 +56,15 @@ layout_mode = 2
 layout_mode = 2
 theme_type_variation = &"game_title_label"
 text = "Blood Cruise"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=1300540573]
+layout_mode = 2
+theme_type_variation = &"game_title_label"
+theme_override_font_sizes/font_size = 24
+text = "a prototype 
+by Ian Durra"
+horizontal_alignment = 1
 
 [node name="ui_main_menu" parent="Control/MarginContainer/VBoxContainer" unique_id=1295658151 instance=ExtResource("3_fhn8x")]
 unique_name_in_owner = true
@@ -64,6 +73,58 @@ layout_mode = 2
 [node name="ui_settings_menu" parent="Control/MarginContainer/VBoxContainer" unique_id=520321447 instance=ExtResource("2_83tv4")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=923309669]
+layout_mode = 1
+offset_right = 502.0
+offset_bottom = 334.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer" unique_id=1926311127]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MarginContainer" unique_id=1817860160]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=1720409534]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6666667, 0.627451, 0.7137255, 1)
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=694395149]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6666667, 0.627451, 0.7137255, 1)
+text = "Vignette Shader, by crocoby. CC0 License
+https://godotshaders.com/shader/vignette/
+
+Paquete de modelos psx 3, by Elbolilloduro, CC0 License
+https://elbolilloduro.itch.io/paquete-de-modelos-psx-3
+
+PS1 Shaders by Fredyy, unlicensed
+https://www.youtube.com/watch?v=VkmTr5WBjF8&t=692s
+
+Universal Animation Library by Quaternius. CC0 License
+https://quaternius.com/packs/universalanimationlibrary.html"
+
+[node name="GameVersion" type="PanelContainer" parent="Control" unique_id=1783254729]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -134.0
+offset_top = -74.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/GameVersion" unique_id=85269260]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/GameVersion/MarginContainer" unique_id=1519019052]
+layout_mode = 2
+theme_type_variation = &"dialogue_text_npc"
+text = "v 0.9.1"
 
 [node name="menu_theme" type="AudioStreamPlayer" parent="." unique_id=353988296]
 unique_name_in_owner = true
