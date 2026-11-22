@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://ddi0ax3pouvi6" path="res://features/exploration_context/blender/frat_girl.glb" id="1_3ncwo"]
 [ext_resource type="AnimationLibrary" uid="uid://dkwmee8o1fxqo" path="res://resources/anim_library.res" id="2_8xn11"]
+[ext_resource type="Script" uid="uid://d4hkueqj1lt5k" path="res://features/exploration_context/NPCs/frat_girl.gd" id="2_x3qjq"]
 
 [node name="frat_girl" unique_id=2138803371 instance=ExtResource("1_3ncwo")]
+script = ExtResource("2_x3qjq")
 
 [node name="GeneralSkeleton" parent="Armature_003" parent_id_path=PackedInt32Array(710674419) index="0" unique_id=1585463807]
 bones/0/position = Vector3(-3.7047314e-05, 1.1038584, 0.0019731745)
@@ -31,4 +33,9 @@ bones/29/rotation = Quaternion(-9.317881e-07, 0.9999957, -0.0029026468, 0.000380
 bones/30/rotation = Quaternion(-0.0037237438, 0.69238013, -0.7215168, 0.003078051)
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=107529717]
+unique_name_in_owner = true
 libraries/anim_library = ExtResource("2_8xn11")
+
+[node name="face_anim_player" type="AnimationPlayer" parent="." index="2" unique_id=886768234]
+unique_name_in_owner = true
+root_node = NodePath("../AnimationPlayer")

@@ -8,6 +8,8 @@ class_name DialogueResource extends Resource
 #	3. call next_line() to get next dialogue line
 #	4. call end_dialogue() to reset dialogue
 
+signal dialogue_ended
+
 @export var current_line: int = 0
 
 #these three should be the same length to sync properly
@@ -16,6 +18,7 @@ class_name DialogueResource extends Resource
 @export var dialogues: Array[String] #dialogue
 @export var voice_lines: Array[AudioStreamOggVorbis] #voicelines
 @export var anim_names: Array[String] #animation string name
+@export var face_anim_names: Array[String] #face animation string name
 
 func start_dialogue() -> void:
 	set_current_line(0)
@@ -26,6 +29,7 @@ func next_line() -> void:
 
 func end_dialogue() -> void:
 	set_current_line(0)
+	emit_signal("dialogue_ended")
 
 func has_next_line() -> bool:
 	return self.get_current_line() < dialogues.size() - 1
@@ -58,6 +62,12 @@ func get_anim_name() -> String:
 		return ""
 
 	return anim_names[current_line]
+
+func get_face_anim_name() -> String:
+	if self.get_current_line() >= face_anim_names.size():
+		return ""
+
+	return face_anim_names[current_line]
 
 func get_text() -> String:
 	if self.get_current_line() >= dialogues.size():

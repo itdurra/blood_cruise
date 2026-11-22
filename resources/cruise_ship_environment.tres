@@ -1,6 +1,6 @@
 [gd_resource type="Environment" format=3 uid="uid://botyvsetr4ros"]
 
-[ext_resource type="Texture2D" uid="uid://cunke1j3ts30s" path="res://resources/Panorama_Sky_11-512x512.png" id="1_qkopl"]
+[ext_resource type="Texture2D" uid="uid://cunke1j3ts30s" path="res://features/cutscene_context/exterior_ss_bliss/Panorama_Sky_11-512x512.png" id="1_qkopl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bxjdf"]
 sky_top_color = Color(0.21176471, 0.21176471, 0.18431373, 1)
@@ -19,3 +19,7 @@ sky_material = SubResource("ProceduralSkyMaterial_bxjdf")
 background_mode = 2
 background_energy_multiplier = 0.18
 sky = SubResource("Sky_g040p")
+fog_mode = 1
+fog_light_color = Color(0.077533536, 0.234577, 0.36293864, 1)
+fog_light_energy = 5.22
+fog_density = 1.0

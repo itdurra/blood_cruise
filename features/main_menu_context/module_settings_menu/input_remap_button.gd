@@ -17,6 +17,11 @@ const CONTROLLER_LABELS: Dictionary = {
 	JoyButton.JOY_BUTTON_GUIDE: "Select",
 }
 
+const MOUSE_LABELS: Dictionary = {
+	MOUSE_BUTTON_LEFT: "LMB",
+	MOUSE_BUTTON_RIGHT: "RMB"
+}
+
 @export var action: String
 @export var action_event_index: int = 0
 
@@ -31,6 +36,12 @@ func bind_dependencies(player_data_local: PlayerData) -> void:
 	player_data = player_data_local
 	
 func setup() -> void:
+	pass
+	#TODO: add save/load functionality 
+
+	#_toggled(false)
+
+func _ready() -> void:
 	_toggled(false)
 
 func _toggled(toggle_on_local: bool) -> void:
@@ -51,19 +62,34 @@ func _toggled(toggle_on_local: bool) -> void:
 			text = CONTROLLER_LABELS.get(input.button_index)
 		else:
 			text = "Button " + str(input.button_index)
-	elif InputEventKey:
+	
+	if input is InputEventKey:
 		if input.physical_keycode != 0:
 			text = OS.get_keycode_string(input.physical_keycode)
 		else:
 			text = OS.get_keycode_string(input.keycode)
+	
+	if input is InputEventMouseButton:
+		if MOUSE_LABELS.has(input.button_index):
+			text = MOUSE_LABELS.get(input.button_index)
+		else:
+			text = "MB" + str(input.button_index)
 
-func _unhandled_input(event: InputEvent) -> void:
-	if !InputMap.has_action(action) || !is_pressed():
+
+func _input(event: InputEvent) -> void:
+	if !InputMap.has_action(action):
+		return
+
+	if !is_pressed():
 		return
 
 	if(
 		event.is_pressed() && 
-		(event is InputEventKey || event is InputEventJoypadButton)
+		(
+			event is InputEventKey || 
+			event is InputEventJoypadButton ||
+			event is InputEventMouseButton
+		)
 	):
 		var action_events_list: Array[InputEvent] = InputMap.action_get_events(action)
 		if action_event_index < action_events_list.size():
@@ -76,7 +102,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		button_pressed = false
 		release_focus()
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton && event.is_pressed():
-		button_pressed = false
-		release_focus()
+#for cancelling an input
+#removing this because it stops assigning mouse buttons
+#func _input(event: InputEvent) -> void:
+#	if event is InputEventMouseButton && event.is_pressed():
+#		button_pressed = false
+#		release_focus()

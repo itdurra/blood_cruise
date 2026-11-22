@@ -3,6 +3,8 @@ extends Interactable
 #data resources
 @export var dialogue_res: DialogueResource
 
+@export var npc: NPC #npc to activate for dialogue
+
 #node
 @onready var marker: DragCharacterTo3DMarker = %marker
 
@@ -11,10 +13,11 @@ func _setup_continued() -> void:
 	marker.bind_dependencies(player)
 	marker.setup()
 
+func _ready() -> void:
+	dialogue_res.connect("dialogue_ended", _dialogue_ended)
+
 #handle input during a collision
 func _handle_input(event: InputEvent) -> void:
-	print("inputty")
-
 	if event.is_action_pressed("Interact"):
 		area_trigger.disconnect("area_entered", _handle_area_entered)
 		area_trigger.disconnect("area_exited", _handle_area_exited)
@@ -28,5 +31,12 @@ func _start_dialogue() -> void:
 		return
 
 	marker.drag_character()
+	
+	if npc != null:
+		npc.set_active()
 
 	emit_signal("dialogue_requested", dialogue_res)
+
+func _dialogue_ended() -> void:
+	if npc != null:
+		npc.set_inactive()

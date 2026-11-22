@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://c60ay2kvx361n"]
 
 [ext_resource type="PackedScene" uid="uid://ceikxlync1ufh" path="res://features/exploration_context/blender/frat_guy.glb" id="1_3yeue"]
+[ext_resource type="Script" uid="uid://bwq5yb7tupoda" path="res://features/exploration_context/NPCs/frat_guy.gd" id="2_8nihm"]
 [ext_resource type="AnimationLibrary" uid="uid://dkwmee8o1fxqo" path="res://resources/anim_library.res" id="2_51fyx"]
 
 [node name="frat_guy" unique_id=721444389 instance=ExtResource("1_3yeue")]
+script = ExtResource("2_8nihm")
 
 [node name="GeneralSkeleton" parent="Armature_002" parent_id_path=PackedInt32Array(890169391) index="0" unique_id=1310820498]
 bones/0/position = Vector3(-3.070198e-05, 1.1177444, 0.007048901)
@@ -31,4 +33,9 @@ bones/29/rotation = Quaternion(-4.945323e-07, 0.9999957, -0.0029081774, 0.000335
 bones/30/rotation = Quaternion(-0.0030635358, 0.6922859, -0.721611, 0.002905328)
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1134924922]
+unique_name_in_owner = true
 libraries/anim_library = ExtResource("2_51fyx")
+
+[node name="face_anim_player" type="AnimationPlayer" parent="." index="2" unique_id=331765545]
+unique_name_in_owner = true
+root_node = NodePath("../AnimationPlayer")

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://ds4t3mxeehlmr"]
+
+[ext_resource type="Script" uid="uid://bl7g4ery5i3oy" path="res://features/exploration_context/module_interactable/module_throwable/module_throwable_heads/throwable_head.gd" id="1_xsugt"]
+[ext_resource type="PackedScene" uid="uid://dqsktjn4cqnnk" path="res://features/exploration_context/module_interactable/ui_interactable.tscn" id="2_5m2wr"]
+[ext_resource type="PackedScene" uid="uid://dr6xu6ncqiba8" path="res://features/exploration_context/blender/sick_guy_head.glb" id="3_5m2wr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xwok8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xp512"]
+size = Vector3(2.1112404, 2.9510193, 2.184021)
+
+[node name="throwable_sick_guy_head" type="Node3D" unique_id=2131790956]
+script = ExtResource("1_xsugt")
+
+[node name="rigid_body" type="RigidBody3D" parent="." unique_id=2078285332]
+unique_name_in_owner = true
+collision_layer = 32
+collision_mask = 80
+sleeping = true
+
+[node name="rigid_body_col" type="CollisionShape3D" parent="rigid_body" unique_id=587601809]
+unique_name_in_owner = true
+shape = SubResource("BoxShape3D_xwok8")
+
+[node name="area_trigger" type="Area3D" parent="rigid_body" unique_id=1491281295]
+unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 4
+
+[node name="collision" type="CollisionShape3D" parent="rigid_body/area_trigger" unique_id=1019079089]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, -0.022893906, 1.3295135, 0.014007568)
+shape = SubResource("BoxShape3D_xp512")
+disabled = true
+
+[node name="ui_interactable" parent="rigid_body" unique_id=1635299374 instance=ExtResource("2_5m2wr")]
+unique_name_in_owner = true
+
+[node name="ui_throwable" parent="rigid_body" unique_id=1405804318 instance=ExtResource("2_5m2wr")]
+unique_name_in_owner = true
+
+[node name="Label" parent="rigid_body/ui_throwable/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(1405804318, 1585485289) index="0" unique_id=960863465]
+text = "LMB to Throw"
+
+[node name="sick_guy_head" parent="rigid_body" unique_id=1127857472 instance=ExtResource("3_5m2wr")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="rigid_body/sick_guy_head" unique_id=479868641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1866622)
+light_color = Color(0.4392157, 0.33333334, 0.36078432, 1)
+light_energy = 2.766
+spot_range = 0.297
+
+[editable path="rigid_body/ui_throwable"]

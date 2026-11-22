@@ -6,6 +6,9 @@ var player: PlayerCharacter
 var ui_quest: UIMessage
 var light_manager: LightManager
 
+var active_quest: Quest
+var quest_tracker: int
+
 #build any services or other variables that we need in this context
 func build() -> void:
 	pass
@@ -23,7 +26,8 @@ func bind_dependencies(
 # at this point, we have all dependencies resolved, and so we can do any
 # setup that requires those, e.g. connect signals and use factories etc.
 func setup() -> void:
-	pass
+	self.mount_quests()
+	self._setup_first_quest()
 
 func get_quests() -> Array[Quest]:
 	return quests
@@ -41,23 +45,35 @@ func _setup_first_quest() -> void:
 	if quests.size() == 0:
 		return
 
-	quests[0].enable_interaction()
-	quests[0].start_quest()
-	quests[0].connect("quest_ended", _update_quests)
-
-	var name_local = quests[0].get_quest_description()
-	ui_quest.update_ui(name_local)
+	self._enable_quest(quests[0])
 
 #end last active quest and start next quest
 func _update_quests() -> void:
+
+
 	var next_quest_gate: bool = false 
 
 	for quest in quests:
 		if next_quest_gate:
-			quest.enable_interaction()
+			self._enable_quest(quest)
 			break
 
 		if quest.is_active_quest():
-			quest.end_quest()
-			quest.disable_interaction()
+			self._disable_quest(quest)
 			next_quest_gate = true
+
+#helper
+func _enable_quest(quest_local: Quest) -> void:
+	quest_local.enable_interaction()
+	quest_local.start_quest()
+	quest_local.connect("quest_objective_reached", _update_quests)
+
+	var name_local = quest_local.get_quest_description()
+	ui_quest.update_ui(name_local)
+
+	active_quest = quest_local
+
+func _disable_quest(quest_local: Quest) -> void:
+	quest_local.end_quest()
+	quest_local.disable_interaction()
+	quest_local.disconnect("quest_objective_reached", _update_quests)

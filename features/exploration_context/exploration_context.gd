@@ -2,12 +2,14 @@ class_name ExplorationContext extends Node
 
 @onready var random_interactables: Node3D = %random_interactables
 @onready var quest_manager: QuestManager = %quest_manager
+@onready var npc_manager: NPCManager = %npc_manager
 @onready var player: PlayerCharacter = %player
 @onready var ui_dialogue: UIDialogue = %ui_dialogue
 @onready var ui_quest: UIMessage = %ui_quest
 @onready var anim_player: AnimationPlayer = %anim_player
 @onready var audio_custom_player: AudioCustomPlayer = %audio_custom_player
 @onready var light_manager: LightManager = %light_manager
+@onready var final_standoff: FinalStandoff = %final_standoff
 
 var player_data: PlayerData
 
@@ -25,6 +27,9 @@ func setup() -> void:
 	#player character
 	self._mount_player()
 
+	#TODO: place this appropriately
+	self._mount_final_standoff()
+
 	#handle dialogue ui
 	ui_dialogue.connect("dialogue_ended", _hide_dialogue_module)
 	ui_dialogue.connect("animation_requested", _play_anim)
@@ -36,6 +41,21 @@ func setup() -> void:
 	#handle quests and random interactions
 	self.mount_quest_manager()
 	self._mount_random_interactables()
+	self.mount_npc_manager()
+
+func _mount_final_standoff() -> void:
+	final_standoff.build()
+	final_standoff.bind_dependencies(player)
+	final_standoff.setup()
+
+	#TODO: remove this for testing
+	final_standoff.trigger_final_standoff()
+
+#mount npc animation player/handler
+func mount_npc_manager() -> void:
+	npc_manager.build()
+	npc_manager.bind_dependencies()
+	npc_manager.setup()
 
 #mount quest manager, and downstream quests/interactions
 func mount_quest_manager() -> void:
@@ -99,3 +119,6 @@ func _show_dialogue_module() -> void:
 func _play_anim(anim_name_local: String) -> void:
 	if anim_player && anim_player.has_animation(anim_name_local):
 		anim_player.play(anim_name_local)
+
+	#also pass animation to the NPC
+	npc_manager.play_anim(anim_name_local)

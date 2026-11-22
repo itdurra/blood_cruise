@@ -25,10 +25,9 @@ tab_1/title = "Audio"
 tab_2/title = "Game"
 tab_3/title = "Display"
 
-[node name="input_tab" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=691603828 node_paths=PackedStringArray("input_remap_buttons") instance=ExtResource("2_fgnw7")]
+[node name="input_tab" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=691603828 instance=ExtResource("2_fgnw7")]
 unique_name_in_owner = true
 layout_mode = 2
-input_remap_buttons = [NodePath("GridContainer/input_remap_button"), NodePath("GridContainer/input_remap_button2"), null, null, null, null, null, null]
 metadata/_tab_index = 0
 metadata/_tab_name = "Input"
 

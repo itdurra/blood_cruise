@@ -65,8 +65,6 @@ func convert_all_materials() -> void:
 			if shader_mat_local == null:
 				continue
 			shader_mat_local.set("shader_parameter/albedo", texture_local)
-			print("success")
-
 
 #for changing via a slider in settings
 func _change_slider(value_local: float) -> void:

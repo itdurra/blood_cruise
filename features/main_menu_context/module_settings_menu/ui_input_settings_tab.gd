@@ -15,8 +15,8 @@ func setup() -> void:
 	for button in input_remap_buttons:
 		#prevent bug where would trigger before buttons
 		#were ready
-		if button == null: 
-			return
+		#if button == null: 
+		#	return
 		button.build()
 		button.bind_dependencies(player_data)
 		button.setup()

@@ -173,24 +173,24 @@ scale_curve = SubResource("CurveTexture_chbgn")
 size = Vector3(0.01, 0.01, 0.01)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jox1"]
-size = Vector3(0.4100952, 0.48620605, 0.2822876)
+size = Vector3(0.60020447, 0.7425842, 0.34144592)
 
 [node name="InteractableCircuitBox" type="Node3D" unique_id=2104421116]
 script = ExtResource("1_0016x")
 
 [node name="circuit_box2" parent="." unique_id=2109839121 instance=ExtResource("1_unve5")]
 
-[node name="outline" type="MeshInstance3D" parent="circuit_box2/circuit_box" parent_id_path=PackedInt32Array(2109839121, 464100903) index="0" unique_id=1464237360]
+[node name="outline" type="MeshInstance3D" parent="circuit_box2/circuit_box" parent_id_path=PackedInt32Array(2109839121, 1980293039) index="0" unique_id=1464237360]
 unique_name_in_owner = true
 mesh = SubResource("ArrayMesh_1b3vq")
 
-[node name="main_switch" parent="circuit_box2" index="11" unique_id=94146520]
+[node name="main_switch" parent="circuit_box2" index="11" unique_id=579206526]
 transform = Transform3D(0.045333464, -1.299005e-08, 6.3723054e-09, -3.9631773e-09, -0.14858885, 0, -3.9631773e-09, 1.1356263e-15, 0.07289068, 0.00020770403, 0.3700848, 0.05973124)
 
-[node name="door" parent="circuit_box2" index="12" unique_id=1771195124]
+[node name="door" parent="circuit_box2" index="12" unique_id=758960552]
 transform = Transform3D(-2.61105, 0, -1.9556834e-09, 0, 4.3999624, 0, 2.2826524e-07, 0, -0.022370411, 0.12787624, 0.27850884, 0.067861855)
 
-[node name="red_light" parent="circuit_box2" index="14" unique_id=644942996]
+[node name="red_light" parent="circuit_box2" index="14" unique_id=1586348950]
 visible = false
 
 [node name="anim_player" type="AnimationPlayer" parent="." unique_id=684141635]
@@ -221,11 +221,14 @@ draw_pass_1 = SubResource("BoxMesh_olb2t")
 
 [node name="area_trigger" type="Area3D" parent="." unique_id=382765996]
 unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 4
 
 [node name="collision" type="CollisionShape3D" parent="area_trigger" unique_id=111782652]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0028381348, 0.25689697, 0.098968506)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01436615, 0.30247498, 0.12854767)
 shape = SubResource("BoxShape3D_7jox1")
+disabled = true
 
 [node name="ui_interactable" type="Control" parent="." unique_id=783089939]
 unique_name_in_owner = true
@@ -237,10 +240,20 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
+[node name="Label" type="Label" parent="ui_interactable" unique_id=1661291735]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 164.0
+grow_vertical = 0
+text = "TESTING DFELTE THIS"
+
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=271801365]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26149538, 0.42084128)
 light_color = Color(0.59607846, 0.54901963, 0.49411765, 1)
-light_energy = 7.107
+light_energy = 3.824
 spot_range = 0.606
 
 [editable path="circuit_box2"]

@@ -1,11 +1,12 @@
 class_name InteractableDialogueWithQuests extends Node 
 
-#middleware for connecting three systems (Dialogue, Interactions, Quests)
+#middleware for connecting four systems (Dialogue, Interactions, Quests)
 #using middleware prevents coupling of the modules themselves
 
 #data resources
 @export var dialogue_res: DialogueResource
 @export var quest_res: QuestResource
+@export var npc: NPC
 @export var enable_from_start: bool = false
 
 #node

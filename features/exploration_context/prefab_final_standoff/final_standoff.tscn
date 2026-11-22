@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://bygk7rg7rfygh"]
+
+[ext_resource type="Script" uid="uid://bagk08sy3g43w" path="res://features/exploration_context/prefab_final_standoff/final_standoff.gd" id="1_pnmu8"]
+[ext_resource type="PackedScene" uid="uid://pxcm31dereg2" path="res://features/exploration_context/NPCs/captain_cruz.tscn" id="2_de2gs"]
+[ext_resource type="PackedScene" uid="uid://bl3f6s1bca6fk" path="res://features/exploration_context/blender/body_bag.glb" id="3_cxokf"]
+[ext_resource type="PackedScene" uid="uid://ce0x75sq84qre" path="res://features/exploration_context/module_interactable/module_throwable/module_throwable_heads/throwable_frat_guy_head.tscn" id="4_cxokf"]
+[ext_resource type="PackedScene" uid="uid://ds4t3mxeehlmr" path="res://features/exploration_context/module_interactable/module_throwable/module_throwable_heads/throwable_sick_guy_head.tscn" id="5_st7kd"]
+[ext_resource type="PackedScene" uid="uid://bf020kt1yys1h" path="res://features/exploration_context/module_interactable/module_throwable/module_throwable_heads/throwable_wino_mom_head.tscn" id="6_jn2uv"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7jox1"]
+top_radius = 2.1347656
+bottom_radius = 2.1347656
+height = 6.8398557
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5hnri"]
+albedo_color = Color(0.22745098, 0.24313726, 0.28235295, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nktl4"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cxokf"]
+size = Vector3(10.238525, 1.2463379, 9.901123)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jox1"]
+albedo_color = Color(0.21176471, 0.21176471, 0.18431373, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_6yvjy"]
+closed = true
+_data = {
+"points": PackedVector3Array(-3.0475955, 0, 0.016948462, 3.0475955, 0, -0.016948462, 0.027726173, 0, -3.0406117, 0, 0, 0, 0, 0, 0, 3.0590935, 0, 0.027725868, 3.1348586, 0, -0.04435134, -3.1348586, 0, 0.04435134, -0.009242058, 0, 3.022127, 0, 0, 0, 0, 0, 0, -3.0960627, 0, -0.027726045),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5hnri"]
+size = Vector3(1, 1, 1.4771118)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5urrk"]
+size = Vector3(1, 1, 0.7705078)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7jox1"]
+size = Vector3(1, 1, 2.5301514)
+
+[node name="final_standoff" type="Node3D" unique_id=1180918768 node_paths=PackedStringArray("throwables")]
+script = ExtResource("1_pnmu8")
+throwables = [NodePath("props/body_bag/throwable_frat_guy_head"), NodePath("props/body_bag2/throwable_sick_guy_head"), NodePath("props/body_bag3/throwable_wino_mom_head")]
+
+[node name="pole" type="MeshInstance3D" parent="." unique_id=2147264253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020751953, 1.9209044, 0)
+mesh = SubResource("CylinderMesh_7jox1")
+surface_material_override/0 = SubResource("StandardMaterial3D_5hnri")
+
+[node name="floor" type="StaticBody3D" parent="." unique_id=1745642886]
+collision_layer = 65
+collision_mask = 33
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=578536823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_nktl4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor" unique_id=1844406552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0579834, -0.6305237, 0.030151367)
+mesh = SubResource("BoxMesh_cxokf")
+surface_material_override/0 = SubResource("StandardMaterial3D_7jox1")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=783540839]
+curve = SubResource("Curve3D_6yvjy")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=231299106]
+unique_name_in_owner = true
+transform = Transform3D(-0.14701973, 0, -0.98911583, 0, 1, 0, 0.98911583, 0, -0.14701973, 0.6290381, 0, -2.9999077)
+progress = 0.6028042
+
+[node name="captain_cruz" parent="Path3D/PathFollow3D" unique_id=654825302 instance=ExtResource("2_de2gs")]
+unique_name_in_owner = true
+transform = Transform3D(-1.0000081, 0, -8.742349e-08, 0, 1, 0, 8.742349e-08, 0, -1.0000081, 0, 0, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Path3D/PathFollow3D/captain_cruz" unique_id=1940793734]
+transform = Transform3D(0.1470236, 0, -0.98914254, 0, 1, 0, 0.98914254, 0, 0.1470236, 0.014060497, 1.4050758, 0.68575525)
+light_color = Color(0.4392157, 0.33333334, 0.36078432, 1)
+light_energy = 7.122
+
+[node name="player_caught" type="Area3D" parent="Path3D/PathFollow3D/captain_cruz" unique_id=1833898072]
+unique_name_in_owner = true
+transform = Transform3D(0.1470236, 0, -0.98914254, 0, 1, 0, 0.98914254, 0, 0.1470236, 0.014060497, 1.4050758, 0.68575525)
+collision_layer = 8
+collision_mask = 4
+
+[node name="player_caught_col" type="CollisionShape3D" parent="Path3D/PathFollow3D/captain_cruz/player_caught" unique_id=2011386407]
+unique_name_in_owner = true
+transform = Transform3D(0.44008297, 0, 0.89794666, 0, 1, 0, -0.89794666, 0, 0.44008297, 0.29015362, 0.06462276, 0.55477357)
+shape = SubResource("BoxShape3D_5hnri")
+
+[node name="hurtbox" type="Area3D" parent="Path3D/PathFollow3D/captain_cruz" unique_id=1387981581]
+unique_name_in_owner = true
+transform = Transform3D(0.1470236, 0, -0.98914254, 0, 1, 0, 0.98914254, 0, 0.1470236, 0.014060497, 1.4050758, 0.68575525)
+collision_layer = 8
+collision_mask = 4
+
+[node name="hurtbox_col" type="CollisionShape3D" parent="Path3D/PathFollow3D/captain_cruz/hurtbox" unique_id=797983826]
+unique_name_in_owner = true
+transform = Transform3D(0.14702083, 0, 0.9891239, 0, 1, 0, -0.9891239, 0, 0.14702083, -0.8285039, -0.14313161, -0.07004261)
+shape = SubResource("BoxShape3D_5urrk")
+
+[node name="run_faster" type="Area3D" parent="Path3D/PathFollow3D/captain_cruz" unique_id=1442398334]
+unique_name_in_owner = true
+transform = Transform3D(0.1470236, 0, -0.98914254, 0, 1, 0, 0.98914254, 0, 0.1470236, 0.014060497, 1.4050758, 0.68575525)
+collision_layer = 16
+collision_mask = 4
+
+[node name="run_faster_col" type="CollisionShape3D" parent="Path3D/PathFollow3D/captain_cruz/run_faster" unique_id=137643066]
+unique_name_in_owner = true
+transform = Transform3D(0.35370505, 0, 0.93534696, 0, 1, 0, -0.93534696, 0, 0.35370505, 0.73296714, -0.11892557, 0.45166302)
+shape = SubResource("BoxShape3D_7jox1")
+
+[node name="props" type="Node3D" parent="." unique_id=936137166]
+transform = Transform3D(-1.1999999, 1.04907315e-07, 4.5856445e-15, 0, -5.2453657e-08, 1.1999998, 1.0490733e-07, 1.1999998, 5.2453657e-08, -3.3933392, 5.3360405, -2.524788)
+
+[node name="body_bag" parent="props" unique_id=1040369365 instance=ExtResource("3_cxokf")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.97011894, 1.14575, -4.2851005)
+
+[node name="throwable_frat_guy_head" parent="props/body_bag" unique_id=2078285332 instance=ExtResource("4_cxokf")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0.5577675, 0)
+
+[node name="body_bag2" parent="props" unique_id=1313833820 instance=ExtResource("3_cxokf")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.91389906, 1.1457499, -4.2851005)
+
+[node name="throwable_sick_guy_head" parent="props/body_bag2" unique_id=1063115497 instance=ExtResource("5_st7kd")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0.5577674, 0)
+
+[node name="body_bag3" parent="props" unique_id=1416757835 instance=ExtResource("3_cxokf")]
+transform = Transform3D(1.0999998, 0, 0, 0, 1.0999998, 0, 0, 0, 1.0999998, -0.026798643, 1.1457499, -4.2851005)
+
+[node name="throwable_wino_mom_head" parent="props/body_bag3" unique_id=1867107383 instance=ExtResource("6_jn2uv")]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0, 0.48862222, 0)
+
+[node name="lights" type="Node3D" parent="." unique_id=1142758788]
+transform = Transform3D(1, 0, 0, 0, -0.40849715, 0.91275966, 0, -0.91275966, -0.40849715, 0, 4.7107544, -5.6619873)
+
+[node name="overhead_red" type="SpotLight3D" parent="lights" unique_id=911842699]
+transform = Transform3D(1, 0, 0, 0, 0.49219918, -0.87048256, 0, 0.87048256, 0.49219918, 0, -2.8282268, -1.1703281)
+light_color = Color(0.65598065, 0.061852172, 0.24188939, 1)
+light_energy = 14.85
+spot_range = 7.111
+spot_attenuation = -0.5
+
+[node name="OmniLight3D" type="OmniLight3D" parent="lights" unique_id=48118533]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 2.9802322e-08, 0, -2.9802322e-08, 0.99999994, 0, -5.744391, -0.70547676)
+light_color = Color(0.654902, 0.6509804, 0.5058824, 1)
+omni_range = 10.476
+omni_attenuation = -0.711

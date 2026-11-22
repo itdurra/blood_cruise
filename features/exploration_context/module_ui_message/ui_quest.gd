@@ -7,8 +7,9 @@ extends UIMessage
 var t: Tween
 var scale_start: Vector2
 
-func build() -> void:
-	super.build()
+#keep this in ready because otherwise reads as 0,0
+#when using build
+func _ready() -> void:
 	scale_start = description.offset_transform_scale
 
 func update_ui(text_local: String) -> void:
@@ -21,7 +22,7 @@ func update_ui(text_local: String) -> void:
 		(scale_start.x + scale_target),
 		(scale_start.y + scale_target)
 	)
-
+	
 	t = create_tween()
 	t.set_trans(Tween.TRANS_BOUNCE)
 	t.set_ease(Tween.EASE_IN)

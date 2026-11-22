@@ -1,0 +1,253 @@
+[gd_scene format=3 uid="uid://6b8tpd5kwh0a"]
+
+[ext_resource type="Script" uid="uid://c2xja06nlab4s" path="res://features/cutscene_context/exterior_ss_bliss/cruise_ship_exterior.gd" id="1_3kexo"]
+[ext_resource type="Environment" uid="uid://bops4oejgmp2w" path="res://resources/cruise_ship_exterior_morning.tres" id="1_hx106"]
+[ext_resource type="Material" uid="uid://cehmcs6wb3f1q" path="res://features/cutscene_context/exterior_ss_bliss/sky_background.tres" id="2_5cu2y"]
+[ext_resource type="PackedScene" uid="uid://gmtcjkyg3o7x" path="res://features/exploration_context/blender/ss_bliss_exterior.glb" id="2_hx106"]
+[ext_resource type="Material" uid="uid://hii7nqbuiup2" path="res://features/cutscene_context/exterior_ss_bliss/moon_star.tres" id="3_3kexo"]
+[ext_resource type="Theme" uid="uid://c1rtod0jeipel" path="res://resources/horror_ui_theme.tres" id="3_sn1v8"]
+[ext_resource type="AudioStream" uid="uid://biase4hv68jah" path="res://assets/mood_1.ogg" id="7_nxdfo"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_7jox1"]
+size = Vector2(400, 200)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5urrk"]
+radius = 1.962
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7jox1"]
+
+[sub_resource type="Animation" id="Animation_3kexo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_nxdfo"]
+resource_name = "show_text"
+length = 9.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.98, 2, 9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l3n7h"]
+_data = {
+&"RESET": SubResource("Animation_3kexo"),
+&"show_text": SubResource("Animation_nxdfo")
+}
+
+[node name="cruise_ship_exterior_cutscene" type="Node3D" unique_id=931703114]
+script = ExtResource("1_3kexo")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1942291481]
+environment = ExtResource("1_hx106")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=334510084]
+transform = Transform3D(0.9929655, 0, -0.11840397, 0, 1, 0, 0.11840397, 0, 0.9929655, 0, 0, 0)
+light_color = Color(0.13692442, 0.19846407, 0.041198075, 1)
+
+[node name="stage" type="Node3D" parent="." unique_id=964684836]
+transform = Transform3D(0.99999964, 0, 0, 0, 0.9999999, 0, 0, 0, 1.0000001, -11.523163, 0.710186, -127.41831)
+
+[node name="background" type="MeshInstance3D" parent="stage" unique_id=793312733]
+transform = Transform3D(1, 3.7252903e-09, 0, -3.7252903e-09, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("QuadMesh_7jox1")
+surface_material_override/0 = ExtResource("2_5cu2y")
+
+[node name="moon" type="MeshInstance3D" parent="stage" unique_id=1201463354]
+transform = Transform3D(0.9988419, -2.103105e-09, -0.048113447, -0.04811341, -4.3660766e-08, -0.9988421, 0, 0.9999998, -4.371139e-08, 67.86827, 21.166845, 49.92684)
+mesh = SubResource("SphereMesh_5urrk")
+surface_material_override/0 = ExtResource("3_3kexo")
+
+[node name="star" type="MeshInstance3D" parent="stage" unique_id=503892746]
+transform = Transform3D(0.09988423, -2.1031053e-10, -0.004811344, -0.004811343, -4.3660773e-09, -0.099884205, 0, 0.099999994, -4.3711386e-09, -20.148884, 7.8512926, 69.132706)
+mesh = SubResource("SphereMesh_5urrk")
+surface_material_override/0 = ExtResource("3_3kexo")
+
+[node name="star2" type="MeshInstance3D" parent="stage" unique_id=1273306685]
+transform = Transform3D(0.19976845, -4.2062107e-10, -0.009622688, -0.009622686, -8.7321546e-09, -0.19976841, 0, 0.19999999, -8.742277e-09, 42.971497, 26.921637, 44.26552)
+mesh = SubResource("SphereMesh_5urrk")
+surface_material_override/0 = ExtResource("3_3kexo")
+
+[node name="star3" type="MeshInstance3D" parent="stage" unique_id=1498448665]
+transform = Transform3D(0.09988423, -2.1031053e-10, -0.004811344, -0.004811343, -4.3660773e-09, -0.099884205, 0, 0.099999994, -4.3711386e-09, -59.464924, 6.8791175, 62.56315)
+mesh = SubResource("SphereMesh_5urrk")
+surface_material_override/0 = ExtResource("3_3kexo")
+
+[node name="ss_bliss_exterior" parent="." unique_id=556457728 instance=ExtResource("2_hx106")]
+transform = Transform3D(0.09062065, -0.005618916, -0.49168727, -0.0018054553, 0.4999603, -0.00604621, 0.491716, 0.0028712503, 0.09059324, -2.7577305, -29.231926, -58.78666)
+
+[node name="lights" type="Node3D" parent="ss_bliss_exterior" unique_id=1319094320]
+transform = Transform3D(0.37523878, 0, 0.92692816, 0, 1, 0, -0.92692816, 0, 0.37523878, 5.005554, 38.800602, -45.922775)
+
+[node name="funnel" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=1966000519]
+light_color = Color(0.73766696, 0.09190618, 0.3497666, 1)
+light_energy = 16.0
+omni_range = 6.885
+
+[node name="pool2" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=1507547355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.500158, -13.879448, 1.2044783)
+light_color = Color(0.30705184, 0.3940132, 0.6598776, 1)
+light_energy = 16.0
+omni_range = 6.885
+
+[node name="pool" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=1346257119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.7612, -13.879448, 7.38245)
+light_color = Color(0.30705184, 0.3940132, 0.6598776, 1)
+light_energy = 16.0
+omni_range = 6.885
+
+[node name="front_housing" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=80097790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.564384, -13.879448, 14.589532)
+light_color = Color(0.69760615, 0.15865558, 0.41918197, 1)
+light_energy = 16.0
+omni_range = 6.885
+
+[node name="front_housing2" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=1594427163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.301605, -12.619293, 28.198515)
+light_color = Color(0.69760615, 0.15865558, 0.41918197, 1)
+light_energy = 16.0
+omni_range = 6.885
+
+[node name="front_housing3" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=297656120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.77946, -13.250217, 24.610481)
+light_color = Color(0.69760615, 0.15865558, 0.41918197, 1)
+light_energy = 16.0
+omni_range = 6.885
+
+[node name="front" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=1289483323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.818016, -32.291904, 41.62853)
+light_color = Color(0.36063898, 0.44194078, 0.24797839, 1)
+light_energy = 16.0
+omni_range = 10.913
+
+[node name="back_pool" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=394562146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.790413, -14.441429, -10.029873)
+light_color = Color(0.30705184, 0.3940132, 0.6598776, 1)
+light_energy = 16.0
+omni_range = 10.913
+
+[node name="back_housing" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=664785161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.846535, -14.441429, -28.269478)
+light_color = Color(0.6900423, 0.18726406, 0.38349304, 1)
+light_energy = 16.0
+omni_range = 10.913
+
+[node name="side" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=1736786027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.293304, -27.644669, 1.5864868)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+
+[node name="side2" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=1321930207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5628281, -27.644669, 13.621969)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+
+[node name="side3" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=382258674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.658302, -27.644669, 25.046438)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+
+[node name="side4" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=1104662922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.609104, -27.644669, 35.956654)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+
+[node name="side5" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=1740488763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.047585, -27.644669, 45.04019)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+
+[node name="side6" type="OmniLight3D" parent="ss_bliss_exterior/lights" unique_id=734970298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.79876, -27.644669, -11.16754)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ss_bliss_exterior" unique_id=714656802]
+mesh = SubResource("PlaneMesh_7jox1")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2137763557]
+
+[node name="Control" type="Control" parent="." unique_id=1373122922]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_sn1v8")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=937330232]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/MarginContainer" unique_id=137433627]
+self_modulate = Color(1, 1, 1, 0.5176471)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"dialogue_panel"
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer/PanelContainer" unique_id=1897182548]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 36
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/PanelContainer/MarginContainer" unique_id=940689526]
+layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="Control/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=318453308]
+custom_maximum_size = Vector2(800, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"dialogue_text_npc"
+text = "You are Brad Boileux, a junior crewmember aboard the 'Bliss on Water.' In the middle of it's voyage maiden, the ship has stopped. With engines off and limited power, guests are beginning to panic. 
+
+Over the intercom, Captain Cruz announced a ship-wide lockdown. All guests must stay in their rooms, and all crew should report to their superior officers and await further instructions."
+autowrap_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="Control/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1751227110]
+layout_mode = 2
+
+[node name="continue_button" type="Button" parent="Control/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1408032046]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Continue"
+
+[node name="anim_player" type="AnimationPlayer" parent="." unique_id=144830618]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_l3n7h")
+
+[node name="cutscene_audio" type="AudioStreamPlayer" parent="." unique_id=880363986]
+unique_name_in_owner = true
+stream = ExtResource("7_nxdfo")

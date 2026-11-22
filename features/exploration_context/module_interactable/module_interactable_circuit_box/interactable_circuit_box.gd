@@ -69,10 +69,13 @@ func _handle_input(event: InputEvent) -> void:
 		if power_on:
 			if door_open:
 				self._play_anim(anim_name_close_door)
+				door_open = false
 			else:
 				self._play_anim(anim_name_open_door)
+				door_open = true
 		else:
 			if door_open:
 				self._restore_power(true)
 			else:
 				self._play_anim(anim_name_open_door)
+				door_open = true

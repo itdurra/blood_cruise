@@ -98,9 +98,13 @@ func trigger_anim() -> void:
 		return
 
 	var anim_name_local: String = dialogue_res.get_anim_name()
+	var face_anim_name_local: String = dialogue_res.get_face_anim_name()
 
 	if !anim_name_local.is_empty():
 		emit_signal("animation_requested", anim_name_local)
+
+	if !face_anim_name_local.is_empty():
+		emit_signal("animation_requested", face_anim_name_local)
 
 func _handle_input(event: InputEvent) -> void:
 	if (

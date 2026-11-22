@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cehmcs6wb3f1q"]
+
+[ext_resource type="Texture2D" uid="uid://cunke1j3ts30s" path="res://features/cutscene_context/exterior_ss_bliss/Panorama_Sky_11-512x512.png" id="1_5vhgr"]
+
+[resource]
+shading_mode = 0
+albedo_color = Color(0.31135654, 0.31135657, 0.31135654, 1)
+albedo_texture = ExtResource("1_5vhgr")

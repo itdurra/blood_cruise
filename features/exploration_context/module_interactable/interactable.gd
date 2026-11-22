@@ -70,6 +70,9 @@ func _handle_area_exited(_area: Area3D) -> void:
 #------------- public -------------------#
 
 func disable_interaction() -> void:
+	if enable_from_start:
+		return
+		
 	collision.disabled = true
 
 func enable_interaction() -> void:

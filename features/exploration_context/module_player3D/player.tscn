@@ -2,12 +2,129 @@
 
 [ext_resource type="Script" uid="uid://yxfwpofeio4a" path="res://features/exploration_context/module_player3D/player.gd" id="1_limvx"]
 [ext_resource type="Shader" uid="uid://o4pconrmxwtr" path="res://features/exploration_context/module_player3D/vignette.gdshader" id="2_dyobv"]
+[ext_resource type="Texture2D" uid="uid://bmghn1wg8v4al" path="res://features/exploration_context/module_player3D/flashlight.png" id="2_xcb4p"]
 [ext_resource type="Shader" uid="uid://lpk8vjkp3x5h" path="res://features/exploration_context/module_player3D/ps1_post_process.gdshader" id="3_tkh7x"]
+[ext_resource type="Texture2D" uid="uid://b5hv1epww53xv" path="res://features/exploration_context/module_player3D/blood_screen.png" id="5_hwssj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7jox1"]
+radius = 0.3
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jox1"]
 size = Vector3(1.4490967, 0.09472656, 1)
+
+[sub_resource type="Animation" id="Animation_hwssj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.46666667, 0.12941177, 0.16470589, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%player_camera:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.55108, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%player_camera:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../blood_rect:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xcb4p"]
+resource_name = "death_fade_to_black"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.8666667, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.46666667, 0.12941177, 0.16470589, 0), Color(0.46666667, 0.12941177, 0.16470589, 0), Color(0.21904618, 0.041154183, 0.059979096, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../blood_rect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3693933, 0.7, 1.8666667, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.19607843), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_b21fs"]
+resource_name = "fall_over"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%player_camera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.55108, 0), Vector3(0, 4.1007996e-05, 0.24248028)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%player_camera:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1.3628168, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hwssj"]
+_data = {
+&"RESET": SubResource("Animation_hwssj"),
+&"death_fade_to_black": SubResource("Animation_xcb4p"),
+&"fall_over": SubResource("Animation_b21fs")
+}
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xcb4p"]
 shader = ExtResource("2_dyobv")
@@ -22,11 +139,13 @@ shader = ExtResource("3_tkh7x")
 script = ExtResource("1_limvx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2061716092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_7jox1")
 
 [node name="player_camera" type="Camera3D" parent="." unique_id=1141854583 groups=["player_camera"]]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55108005, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55108, 0)
+current = true
 
 [node name="OmniLight3D" type="OmniLight3D" parent="player_camera" unique_id=167099239]
 visible = false
@@ -45,14 +164,53 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84227777, -0.06991291, 0)
 visible = false
 shape = SubResource("BoxShape3D_7jox1")
 
-[node name="flashlight" type="SpotLight3D" parent="player_camera" unique_id=1928989247]
+[node name="flashlight" type="OmniLight3D" parent="player_camera" unique_id=366526681]
 unique_name_in_owner = true
-light_color = Color(0.79607844, 0.7137255, 0.7372549, 1)
-light_energy = 7.256
-light_specular = 1.56
-spot_angle = 10.41
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.31903458)
+light_color = Color(0.7109819, 0.1771414, 0.35434517, 1)
+light_energy = 4.143
+distance_fade_enabled = true
+distance_fade_begin = 3.0
+distance_fade_shadow = 4.0
+distance_fade_length = 2.0
+omni_range = 3.53
+
+[node name="jumpscare_location" type="Node3D" parent="player_camera" unique_id=1363186987]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15570068, -1.55108, -0.95391846)
+
+[node name="object_location" type="Node3D" parent="player_camera" unique_id=479610858]
+unique_name_in_owner = true
+transform = Transform3D(0.75028116, 0, 0.66111887, 0.14013283, 0.97727764, -0.15903194, -0.6460967, 0.21196313, 0.733233, -0.2052002, -0.12158203, -0.2700348)
+
+[node name="anim_player" type="AnimationPlayer" parent="." unique_id=144413842]
+unique_name_in_owner = true
+root_node = NodePath("../CanvasLayer/red_rect")
+libraries/ = SubResource("AnimationLibrary_hwssj")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1477795609]
+
+[node name="flashlight_texture" type="TextureRect" parent="CanvasLayer" unique_id=106533521]
+unique_name_in_owner = true
+modulate = Color(0.44313726, 0.09411765, 0.12156863, 0.627451)
+clip_children = 2
+oversampling_with_scale = 2
+custom_minimum_size = Vector2(1200, 1200)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -600.0
+offset_right = 600.0
+offset_bottom = 600.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_xcb4p")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="vignette" type="ColorRect" parent="CanvasLayer" unique_id=380011978]
 material = SubResource("ShaderMaterial_xcb4p")
@@ -71,3 +229,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="blood_rect" type="TextureRect" parent="CanvasLayer" unique_id=1490296341]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_hwssj")
+
+[node name="red_rect" type="ColorRect" parent="CanvasLayer" unique_id=927303013]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.46666667, 0.12941177, 0.16470589, 0)

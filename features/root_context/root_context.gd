@@ -58,15 +58,10 @@ func mount_menu() -> void:
 	if current_subcontext_node:
 		current_subcontext_node.queue_free()
 
-		#may require other teardown steps
-
 	#build new subcontext
 	current_subcontext = SubContext.MenuContext
 	current_subcontext_node = menu_scene.instantiate()
 	add_child(current_subcontext_node)
-
-	#connect to signals
-	current_subcontext_node.connect("start_game_requested", mount_game)
 
 	var menu_subcontext: MenuContext = current_subcontext_node as MenuContext
 	if menu_subcontext == null:
@@ -76,4 +71,6 @@ func mount_menu() -> void:
 	menu_subcontext.build()
 	menu_subcontext.bind_dependencies(player_data)
 	menu_subcontext.setup()
+
+	menu_subcontext.connect("start_game_requested", mount_game)
 	

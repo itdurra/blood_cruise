@@ -101,8 +101,14 @@ func mount_pause_menu() -> void:
 	ui_pause_menu.bind_dependencies(player_data)
 	ui_pause_menu.setup()
 	ui_pause_menu.settings_menu.connect("back_requested", hide_pause_menu)
-	ui_pause_menu.settings_menu.connect("quit_requested", return_to_main_menu.emit)
+	ui_pause_menu.settings_menu.connect("quit_requested", _unpause_and_return_to_main_menu)
 	show_pause_menu()
+
+func _unpause_and_return_to_main_menu() -> void:
+	if get_tree().paused:
+		get_tree().paused = false
+
+	emit_signal("return_to_main_menu")
 
 func show_pause_menu() -> void:
 	ui_pause_menu.show()

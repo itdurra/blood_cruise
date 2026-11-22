@@ -7,23 +7,63 @@
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_e2xua")
-input_remap_buttons = [NodePath("GridContainer/input_remap_button"), NodePath("GridContainer/input_remap_button2")]
+input_remap_buttons = [NodePath("GridContainer/forward_button"), NodePath("GridContainer/back_button"), NodePath("GridContainer/left_button"), NodePath("GridContainer/right_button"), NodePath("GridContainer/interact_button"), NodePath("GridContainer/zoom_button"), NodePath("GridContainer/pause_button")]
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=1951204009]
 layout_mode = 2
 columns = 2
 
-[node name="Label" type="Label" parent="GridContainer" unique_id=1263430237]
+[node name="forward_label" type="Label" parent="GridContainer" unique_id=1263430237]
 layout_mode = 2
 text = "Forward"
 
-[node name="input_remap_button" parent="GridContainer" unique_id=939431328 instance=ExtResource("2_ypgli")]
+[node name="forward_button" parent="GridContainer" unique_id=939431328 instance=ExtResource("2_ypgli")]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="GridContainer" unique_id=1428960267]
+[node name="back_label" type="Label" parent="GridContainer" unique_id=1428960267]
 layout_mode = 2
 text = "Back"
 
-[node name="input_remap_button2" parent="GridContainer" unique_id=1363979768 instance=ExtResource("2_ypgli")]
+[node name="back_button" parent="GridContainer" unique_id=1363979768 instance=ExtResource("2_ypgli")]
 layout_mode = 2
 action = "Back"
+
+[node name="left_label" type="Label" parent="GridContainer" unique_id=1435992363]
+layout_mode = 2
+text = "Left"
+
+[node name="left_button" parent="GridContainer" unique_id=1836053288 instance=ExtResource("2_ypgli")]
+layout_mode = 2
+action = "Left"
+
+[node name="right_label" type="Label" parent="GridContainer" unique_id=1095758469]
+layout_mode = 2
+text = "Right"
+
+[node name="right_button" parent="GridContainer" unique_id=1667946833 instance=ExtResource("2_ypgli")]
+layout_mode = 2
+action = "Right"
+
+[node name="interact_label" type="Label" parent="GridContainer" unique_id=2068526083]
+layout_mode = 2
+text = "Interact"
+
+[node name="interact_button" parent="GridContainer" unique_id=1473496357 instance=ExtResource("2_ypgli")]
+layout_mode = 2
+action = "Interact"
+
+[node name="zoom_label" type="Label" parent="GridContainer" unique_id=100927705]
+layout_mode = 2
+text = "Zoom"
+
+[node name="zoom_button" parent="GridContainer" unique_id=1850836176 instance=ExtResource("2_ypgli")]
+layout_mode = 2
+action = "Zoom"
+
+[node name="pause_label" type="Label" parent="GridContainer" unique_id=337531279]
+layout_mode = 2
+text = "Pause"
+
+[node name="pause_button" parent="GridContainer" unique_id=1055852410 instance=ExtResource("2_ypgli")]
+layout_mode = 2
+action = "Pause"

@@ -1,12 +1,17 @@
 class_name PlayerCharacter extends CharacterBody3D
 
 @onready var player_camera: Camera3D = %player_camera
-@onready var flashlight: SpotLight3D = %flashlight
+@onready var flashlight: OmniLight3D = %flashlight
+@onready var flashlight_texture: TextureRect = %flashlight_texture
+@onready var jumpscare_location: Node3D = %jumpscare_location
+@onready var object_location: Node3D = %object_location
+@onready var anim_player: AnimationPlayer = %anim_player
 
 @export var speed: float = 2.0
 @export var sprint_mult: float = 2.0
 @export var TILT_LOWER_LIMIT: float = deg_to_rad(-90.0)
 @export var TILT_UPPER_LIMIT: float = deg_to_rad(90.0) 
+@export var flashlight_delay: float = 2.0
 
 var mouse_sensitivity: float = 0.5 
 var is_disabled: bool = false
@@ -51,11 +56,33 @@ func _update_mouse_sensitivity() -> void:
 func get_player_camera() -> Camera3D:
 	return player_camera
 
-func turn_on_flashlight() -> void:
-	flashlight.show()
+#for warping jumpscares
+func get_jumpscare_location() -> Node3D:
+	#self._reset_camera_rotation()
+	return jumpscare_location
 
+#for warping throwable objects
+func get_object_location() -> Node3D:
+	return object_location
+
+func game_over() -> void:
+	self.disable_player()
+	#TODO: add fade to black + blood
+
+func play_anim(anim_name_local: String) -> void:
+	if anim_player && anim_player.has_animation(anim_name_local):
+		anim_player.play(anim_name_local)
+
+#turn on flashlight with a slight delay
+func turn_on_flashlight() -> void:
+	await get_tree().create_timer(flashlight_delay).timeout
+	flashlight.show()
+	flashlight_texture.show()
+
+#turn off flashlight
 func turn_off_flashlight() -> void:
 	flashlight.hide()
+	flashlight_texture.hide()
 
 #for when player has no movement options
 func disable_player() -> void:
@@ -105,7 +132,6 @@ func _unhandled_input(event):
 		_tilt_input = -event.relative.y * mouse_sensitivity
 
 func _update_camera(delta):
-	
 	_mouse_rotation.x += _tilt_input * delta
 	_mouse_rotation.x = clamp(_mouse_rotation.x, TILT_LOWER_LIMIT, TILT_UPPER_LIMIT)
 	_mouse_rotation.y += _rotation_input * delta

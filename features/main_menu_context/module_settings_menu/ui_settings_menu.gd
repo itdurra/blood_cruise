@@ -7,6 +7,7 @@ signal quit_requested
 @onready var game_tab: UIGameSettingsTab = %game_tab
 @onready var display_tab: UIDisplaySettingsTab = %display_tab
 @onready var input_tab: UIInputSettingsTab = %input_tab
+
 @onready var back_button: Button = %back_button
 @onready var quit_button: Button = %quit_button
 
