@@ -3,10 +3,13 @@ class_name FinalStandoff extends Node3D
 @export var throwables: Array[Throwable]
 @export var movement_speed: float = 1.0
 @export var sprint_speed: float = 2.0
-#anim names
+#captain anim names
 @export var stabbing_anim_name: String = "stabbing_001"
 @export var idle_anim_name: String = "idle_001"
 @export var threat_walk_anim_name: String = "threat_walk_001"
+@export var sword_resting_anim_name: String = "sword_resting_001"
+@export var sword_slash_anim_name: String = "slash_001"
+#player anim names
 @export var player_fall_over_anim_name: StringName = "fall_over"
 @export var player_death_anim_name: String = "death_fade_to_black"
 
@@ -20,12 +23,16 @@ class_name FinalStandoff extends Node3D
 @onready var run_faster_col: CollisionShape3D = %run_faster_col
 @onready var player_caught_col: CollisionShape3D = %player_caught_col
 @onready var hurtbox_col: CollisionShape3D = %hurtbox_col
+#animations
+@onready var anim_tree: AnimationTree = %anim_tree
+@onready var animation_manager: FinalStandoffAnimationHandler = %animation_manager
 
 var follow_path_enabled: bool = false
 var sprint_path_enabled: bool = false
 var player_caught_flag: bool = false
 
 var player: PlayerCharacter
+var player_data: PlayerData
 
 signal game_over
 signal monster_defeated
@@ -42,6 +49,9 @@ func setup() -> void:
 	hurtbox.connect("area_entered", _monster_defeated)
 	run_faster.connect("area_exited", _end_sprint)
 
+	player_data = player.get_player_data()
+	self._mount_animation_manager()
+
 #sprint or walk
 func _physics_process(delta: float) -> void:
 	if follow_path_enabled:
@@ -49,10 +59,13 @@ func _physics_process(delta: float) -> void:
 	elif sprint_path_enabled:
 		path_follow.progress += sprint_speed * delta
 
+func trigger_final_standoff_cutscene() -> void:
+	animation_manager.start_monologue()
+
 #activate standoff
 func trigger_final_standoff() -> void:
 	follow_path_enabled = true
-	monster.set_active() 
+	#monster.set_active() 
 	monster.play_anim(threat_walk_anim_name)
 	setup_throwables()
 
@@ -106,6 +119,7 @@ func _player_falls_over(anim_name_local: StringName) -> void:
 
 func _monster_defeated(_area_local: Area3D) -> void:
 	emit_signal("monster_defeated")
+	print("yay")
 
 #logic for captain turning around
 func _turn_around() -> void:
@@ -140,3 +154,9 @@ func _enable_collision() -> void:
 func move_node(node: NPC, new_parent: Node3D): # node - the node that you want to move, new_parent - where you want to move the node
 	node.get_parent().remove_child(node) # Get node's parent and remove node from it    
 	new_parent.add_child(node) # Add node to new parent as a child  
+
+func _mount_animation_manager() -> void:
+	animation_manager.build()
+	animation_manager.bind_dependencies(player)
+	animation_manager.setup()
+	animation_manager.connect("cutscene_complete", trigger_final_standoff)

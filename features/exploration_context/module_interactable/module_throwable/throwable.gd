@@ -18,10 +18,7 @@ func _handle_input(event: InputEvent) -> void:
 			_pickup_throwable()
 
 func _pickup_throwable() -> void:
-	#rigid_body.sleeping = true
-	#rigid_body_col.disabled = true
 	rigid_body.freeze = true
-
 	is_holding = true
 	ui_interactable.hide()
 	ui_throwable.show()
@@ -29,9 +26,6 @@ func _pickup_throwable() -> void:
 	self._move_node(rigid_body, player_throwable)
 
 func _throw_throwable() -> void:
-	print("throw")
-
-	#rigid_body.sleeping = false
 	is_holding = false
 	rigid_body.top_level = true
 	rigid_body.freeze = false

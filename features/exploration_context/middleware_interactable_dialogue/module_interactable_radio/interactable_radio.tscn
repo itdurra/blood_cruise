@@ -1,0 +1,73 @@
+[gd_scene format=4 uid="uid://catwaybqb6uue"]
+
+[ext_resource type="Script" uid="uid://ci2slbgh3x6vm" path="res://features/exploration_context/middleware_interactable_dialogue/module_interactable_radio/interactable_radio.gd" id="1_hchhc"]
+[ext_resource type="PackedScene" uid="uid://c3u6wrviuqa7n" path="res://features/exploration_context/middleware_interactable_dialogue/module_interactable_radio/blender/radio.glb" id="1_o2d0t"]
+[ext_resource type="Material" uid="uid://dflo30xdijx6b" path="res://resources/outline_material.tres" id="2_h66k7"]
+[ext_resource type="PackedScene" uid="uid://bqwl8ymn7kcai" path="res://features/exploration_context/module_drag_character_to_3d_marker/drag_character_to_3d_marker.tscn" id="2_skhev"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_hchhc"]
+_surfaces = [{
+"aabb": AABB(-0.5266451, -2.9655826, -1.8202629, 1.05329, 4.0037546, 3.640526),
+"attribute_data": PackedByteArray("stQxPsjSxz6fKB8+t3q3PrLUMT63erc+nygfPsjSxz6H4AY+yNLHPsocSj63erc+yhxKPsjSxz6H4AY+t3q3PrLUMT6v2K4+nygfPtB00D6fKB8+r9iuPrLUMT7QdNA+gxgDPq78rT6I+oc+0DzQPoj6hz6u/K0+gxgDPtA80D6fKB8+yNLHPrLUMT63erc+nygfPrd6tz6y1DE+yNLHPp8oHz6v2K4+stQxPtB00D6y1DE+r9iuPp8oHz7QdNA++6h6PrXOtD77/Ho+tc60PoI6gj65mrg+/1x/Prn8uD4AwX8+ufy4PgCRfz60QrQ++/x6PrXOtD77qHo+tc60PoI6gj65mrg+iWQJPskUyT7ImEc+yRTJPsiYRz62OLY+iWQJPrY4tj6y1DE+sBqwPp8oHz7PMs8+nygfPrAasD6y1DE+zzLPPohgCD6rWKs+hViFPqtYqz6FWIU+097SPohgCD7T3tI+stQxPrAasD6fKB8+sBqwPrLUMT7PMs8+nygfPs8yzz4="),
+"format": 34359742487,
+"index_count": 93,
+"index_data": PackedByteArray("AAACAAEAAAABAAMAIQAiAAYAIQAGACMABgAFACMAIwAHACEABwAEACEAIwAkAAcAJQAnACYAJwAlAAgAJwAIAAoAJQAmACgAKAAmAAkAKAAJAAsAKQAqAA4AKQAOACsADgANACsAKwAPACkADwAMACkAKwAsAA8AEAASABEAEAARABMALQAuABQALQAUABYALgAtAC8ALgAvADAAMAAvABUAMAAVABcAGAAaABkAGwAdABwAHgAgAB8A"),
+"material": ExtResource("2_h66k7"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 49,
+"vertex_data": PackedByteArray("HdIGP92OX79i/ug/IdIGv+WKXz9i/ug/HdIGP+WKXz9i/ug/IdIGv92OX79i/ug/HdIGP92OX79i/ug/M9IGP9yWYz/OJ+i/M9IGP5WOX79g/ui/HdIGP+WKXz9i/ug/M9IGP9yWYz/OJ+i/IdIGv+WKXz9i/ug/N9IGv9yWYz/OJ+i/HdIGP+WKXz9i/ug/N9IGv5WOX79g/ui/IdIGv+WKXz9i/ug/IdIGv92OX79i/ug/N9IGv9yWYz/OJ+i/N9IGv5WOX79g/ui/M9IGP9yWYz/OJ+i/N9IGv9yWYz/OJ+i/M9IGP5WOX79g/ui/N9IGv5WOX79g/ui/HdIGP92OX79i/ug/M9IGP5WOX79g/ui/IdIGv92OX79i/ug/62DKuuLicb9rfKw/zpGpvJz/gb/5lag/25YwvRvMPcAEA5y/zpGpvJz/gb/5lag/ANb6Oemcer+336Q/25YwvRvMPcAEA5y/ANb6Oemcer+336Q/62DKuuLicb9rfKw/25YwvRvMPcAEA5y/K9IGP87khL9d4NM/FdIGPywOhL9i6NW/FdIGP9TihD9K4tO/K9IGP9LihD9d4NM/FdIGP9TihD9K4tO/L9IGv9LihD9d4NM/GdIGv9TihD9K4tO/K9IGP9LihD9d4NM/GdIGvywOhL9i6NW/L9IGv87khL9d4NM/L9IGv9LihD9d4NM/GdIGv9TihD9K4tO/FdIGPywOhL9i6NW/GdIGvywOhL9i6NW/K9IGP87khL9d4NM/L9IGv87khL9d4NM//3+CWv7//7//f3yl/v//v/9/fKX+//+//3+CWv7//7/8/wGA/f/+//z/AYD9//7//f8AgP7//v/9/wCA/v/+/38l/v/+//+//398pf7//79/Jf7//v//v/9/fKX+//+/AAABgP1/AEAAAAGA/X8AQAAAAYD9fwBAAAABgP1/AECB2gAA/f//P30l/v/+//8/fSX+//7//z+B2gAA/f//P4HaAAD9//8//3+BWv7//z+B2gAA/f//P/9/gVr+//8/89bdyAAAkujz1t3IAACS6PPW3cgAAJLo/3/4OP7//z//f/g4/v//P/9/+Dj+//8/DCnfyPz/k2gMKd/I/P+TaAwp38j8/5No/f8AgP7//v/9/wCA/v/+//3/AID+//7//f8AgP7//v+CWv7//v//v/9/gNr+//+/glr+//7//7//f4Da/v//vwAAAYD9fwBAAAD8f/1//z8AAAGA/X8AQAAAAYD9fwBAfqUAAP3//z9+pQAA/f//P/9/fCX+//8//398Jf7//z8=")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_skhev"]
+size = Vector3(1.4626465, 1.9571533, 1)
+
+[node name="Radio" type="Node3D" unique_id=1495626667]
+script = ExtResource("1_hchhc")
+
+[node name="marker" parent="." unique_id=377953588 instance=ExtResource("2_skhev")]
+unique_name_in_owner = true
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 0, 0.10854268, -0.9833564)
+
+[node name="DEBUG_CAMERA" type="Camera3D" parent="marker" unique_id=598207063]
+
+[node name="radio_and_outline" type="Node3D" parent="." unique_id=1764455051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6377636, -0.062063932, -1.3749547)
+
+[node name="outline" type="MeshInstance3D" parent="radio_and_outline" unique_id=1530507889]
+unique_name_in_owner = true
+transform = Transform3D(-2.9233e-08, 0, -0.16348277, 0, -0.16348277, 0, 0.16348277, 0, -2.9233e-08, 0.6293049, 0.23432523, 1.3703334)
+mesh = SubResource("ArrayMesh_hchhc")
+
+[node name="radio" parent="radio_and_outline" unique_id=542538213 instance=ExtResource("1_o2d0t")]
+
+[node name="area_trigger" type="Area3D" parent="." unique_id=104924074]
+unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 4
+
+[node name="collision" type="CollisionShape3D" parent="area_trigger" unique_id=372536331]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01436615, 0.30247498, -0.22499084)
+shape = SubResource("BoxShape3D_skhev")
+disabled = true
+
+[node name="ui_interactable" type="Control" parent="." unique_id=154894133]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Label" type="Label" parent="ui_interactable" unique_id=1323927850]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 164.0
+grow_vertical = 0
+text = "TESTING DFELTE THIS"

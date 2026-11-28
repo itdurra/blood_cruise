@@ -28,6 +28,7 @@ disabled = true
 
 [node name="ui_interactable" type="Control" parent="." unique_id=614825388]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

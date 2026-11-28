@@ -4,10 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://dqsktjn4cqnnk" path="res://features/exploration_context/module_interactable/ui_interactable.tscn" id="2_g5rn7"]
 [ext_resource type="PackedScene" uid="uid://bsy8q87t14k2" path="res://features/exploration_context/blender/wino_mom_head.glb" id="3_g5rn7"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2ex4"]
+size = Vector3(0.23077393, 0.27996826, 0.11432457)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_xwok8"]
+size = Vector3(0.23077393, 0.2684021, 0.2606659)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xp512"]
 size = Vector3(2.1112404, 2.9510193, 2.184021)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g5rn7"]
+size = Vector3(0.21844482, 0.2980423, 0.1098938)
 
 [node name="throwable_wino_mom_head" type="Node3D" unique_id=460106797]
 script = ExtResource("1_anr66")
@@ -15,11 +22,17 @@ script = ExtResource("1_anr66")
 [node name="rigid_body" type="RigidBody3D" parent="." unique_id=2078285332]
 unique_name_in_owner = true
 collision_layer = 32
-collision_mask = 80
+collision_mask = 208
 sleeping = true
+
+[node name="rigid_body_col2" type="CollisionShape3D" parent="rigid_body" unique_id=1903868628]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009460449, -0.1034742, -0.069224745)
+shape = SubResource("BoxShape3D_o2ex4")
 
 [node name="rigid_body_col" type="CollisionShape3D" parent="rigid_body" unique_id=587601809]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009460449, 0.09361267, 0.011146545)
 shape = SubResource("BoxShape3D_xwok8")
 
 [node name="area_trigger" type="Area3D" parent="rigid_body" unique_id=1491281295]
@@ -32,6 +45,19 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, -0.022893906, 1.3295135, 0.014007568)
 shape = SubResource("BoxShape3D_xp512")
 disabled = true
+
+[node name="hitbox" type="Area3D" parent="rigid_body" unique_id=886013434]
+unique_name_in_owner = true
+collision_layer = 32
+collision_mask = 0
+
+[node name="hitbox_collision" type="CollisionShape3D" parent="rigid_body/hitbox" unique_id=1895657844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00045776367, 0.081035614, 0.014984131)
+shape = SubResource("BoxShape3D_g5rn7")
+
+[node name="hitbox_collision2" type="CollisionShape3D" parent="rigid_body/hitbox" unique_id=1218956162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00045776367, -0.084965765, -0.07902527)
+shape = SubResource("BoxShape3D_g5rn7")
 
 [node name="ui_interactable" parent="rigid_body" unique_id=1635299374 instance=ExtResource("2_g5rn7")]
 unique_name_in_owner = true

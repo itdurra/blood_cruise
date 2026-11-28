@@ -88,6 +88,7 @@ Pause={
 3d_physics/layer_5="hurtbox"
 3d_physics/layer_6="throwable"
 3d_physics/layer_7="environment"
+3d_physics/layer_8="boundary"
 
 [physics]
 

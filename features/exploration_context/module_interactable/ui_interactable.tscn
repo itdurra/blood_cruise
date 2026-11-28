@@ -11,23 +11,24 @@ grow_vertical = 2
 focus_mode = 2
 mouse_filter = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2109739558]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1981476193]
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = 1
+anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -23.5
-offset_bottom = 23.5
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+offset_left = -317.0
+offset_bottom = 98.0
+grow_horizontal = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1585485289]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=2109739558]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer" unique_id=960863465]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer" unique_id=1585485289]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer" unique_id=960863465]
 layout_mode = 2
 theme_type_variation = &"dialogue_text_player"
 text = "LMB to Interact"

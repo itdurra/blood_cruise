@@ -6,6 +6,18 @@
 [ext_resource type="PackedScene" uid="uid://ce0x75sq84qre" path="res://features/exploration_context/module_interactable/module_throwable/module_throwable_heads/throwable_frat_guy_head.tscn" id="4_cxokf"]
 [ext_resource type="PackedScene" uid="uid://ds4t3mxeehlmr" path="res://features/exploration_context/module_interactable/module_throwable/module_throwable_heads/throwable_sick_guy_head.tscn" id="5_st7kd"]
 [ext_resource type="PackedScene" uid="uid://bf020kt1yys1h" path="res://features/exploration_context/module_interactable/module_throwable/module_throwable_heads/throwable_wino_mom_head.tscn" id="6_jn2uv"]
+[ext_resource type="Script" uid="uid://b7bemvkcbgrtp" path="res://features/exploration_context/prefab_final_standoff/animation_handler.gd" id="7_st7kd"]
+[ext_resource type="Resource" uid="uid://5ddt1i4vuhpa" path="res://features/exploration_context/module_dialogue/dialogue_resources/captain_spare_fish_guy.tres" id="8_3yxhl"]
+[ext_resource type="Resource" uid="uid://d1rejx6jhgnsc" path="res://features/exploration_context/module_dialogue/dialogue_resources/captain_spare_wino_mom.tres" id="9_7gjcb"]
+[ext_resource type="Resource" uid="uid://cb0644cvt2k8m" path="res://features/exploration_context/module_dialogue/dialogue_resources/captain_spare_frat_guy.tres" id="10_rrjgb"]
+[ext_resource type="Resource" uid="uid://del8i8qvctd33" path="res://features/exploration_context/module_dialogue/dialogue_resources/captain_spare_brad.tres" id="11_uxb1j"]
+[ext_resource type="Resource" uid="uid://cx7nw8n8p1cge" path="res://features/exploration_context/module_dialogue/dialogue_resources/captain_kill_fish_guy.tres" id="12_tqbpq"]
+[ext_resource type="Resource" uid="uid://7bclbcl82leu" path="res://features/exploration_context/module_dialogue/dialogue_resources/captain_kill_wino_mom.tres" id="13_jv2y0"]
+[ext_resource type="Resource" uid="uid://dho8v8nfutbe0" path="res://features/exploration_context/module_dialogue/dialogue_resources/captain_kill_frat_guy.tres" id="14_qengt"]
+[ext_resource type="Resource" uid="uid://bquuff1olljie" path="res://features/exploration_context/module_dialogue/dialogue_resources/captain_kill_brad.tres" id="15_2ubti"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xdanc"]
+size = Vector3(16, 1, 16)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_7jox1"]
 top_radius = 2.1347656
@@ -41,24 +53,235 @@ size = Vector3(1, 1, 0.7705078)
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jox1"]
 size = Vector3(1, 1, 2.5301514)
 
+[sub_resource type="Animation" id="Animation_nk5mf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%captain_cruz:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_st7kd"]
+resource_name = "captain_kill_first_body"
+
+[sub_resource type="Animation" id="Animation_jn2uv"]
+resource_name = "captain_kill_second_body"
+
+[sub_resource type="Animation" id="Animation_eidq8"]
+resource_name = "captain_kill_third_body"
+
+[sub_resource type="Animation" id="Animation_cxokf"]
+resource_name = "captain_walk_to_first_body"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%captain_cruz:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.36575866, 0, -2.4607418)]
+}
+
+[sub_resource type="Animation" id="Animation_6ks2a"]
+resource_name = "captain_walk_to_second_body"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%captain_cruz:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.36575866, 0, -2.4607418), Vector3(2.2915473, 0, -2.8557167)]
+}
+
+[sub_resource type="Animation" id="Animation_i883c"]
+resource_name = "captain_walk_to_third_body"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%captain_cruz:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(2.2915473, 0, -2.8557167), Vector3(4.4943876, 0, -3.1831412)]
+}
+
+[sub_resource type="Animation" id="Animation_ds8m1"]
+resource_name = "walk_to_brad"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%captain_cruz:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(4.4943876, 0, -3.1831412), Vector3(4.6925297, 0, -1.8500853)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_st7kd"]
+_data = {
+&"RESET": SubResource("Animation_nk5mf"),
+&"captain_kill_first_body": SubResource("Animation_st7kd"),
+&"captain_kill_second_body": SubResource("Animation_jn2uv"),
+&"captain_kill_third_body": SubResource("Animation_eidq8"),
+&"captain_walk_to_first_body": SubResource("Animation_cxokf"),
+&"captain_walk_to_second_body": SubResource("Animation_6ks2a"),
+&"captain_walk_to_third_body": SubResource("Animation_i883c"),
+&"walk_to_brad": SubResource("Animation_ds8m1")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ds8m1"]
+animation = &"captain_kill_first_body"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nk5mf"]
+animation = &"captain_kill_second_body"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4joff"]
+animation = &"captain_kill_third_body"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3yxhl"]
+animation = &"captain_walk_to_first_body"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7gjcb"]
+animation = &"captain_walk_to_second_body"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rrjgb"]
+animation = &"captain_walk_to_third_body"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uxb1j"]
+animation = &"walk_to_brad"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uxb1j"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tqbpq"]
+advance_mode = 2
+advance_condition = &"kill_first_body"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jv2y0"]
+advance_mode = 2
+advance_condition = &"walk_to_second_body"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qengt"]
+advance_mode = 2
+advance_condition = &"kill_second_body"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2ubti"]
+advance_mode = 2
+advance_condition = &"walk_to_third_body"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ddpd4"]
+advance_mode = 2
+advance_condition = &"kill_third_body"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yf3xl"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bvqo5"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o8vcx"]
+advance_mode = 2
+advance_condition = &"end"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s4ss8"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gqkrp"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_jn2uv"]
+states/End/position = Vector2(1246.0802, -26.519817)
+states/Start/position = Vector2(153.6, 21.759995)
+states/captain_kill_first_body/node = SubResource("AnimationNodeAnimation_ds8m1")
+states/captain_kill_first_body/position = Vector2(343.75998, 144.80002)
+states/captain_kill_second_body/node = SubResource("AnimationNodeAnimation_nk5mf")
+states/captain_kill_second_body/position = Vector2(654.96, 143.84003)
+states/captain_kill_third_body/node = SubResource("AnimationNodeAnimation_4joff")
+states/captain_kill_third_body/position = Vector2(934.32, 145.02402)
+states/captain_walk_to_first_body/node = SubResource("AnimationNodeAnimation_3yxhl")
+states/captain_walk_to_first_body/position = Vector2(343.75357, 21.69241)
+states/captain_walk_to_second_body/node = SubResource("AnimationNodeAnimation_7gjcb")
+states/captain_walk_to_second_body/position = Vector2(654.8, 21.913593)
+states/captain_walk_to_third_body/node = SubResource("AnimationNodeAnimation_rrjgb")
+states/captain_walk_to_third_body/position = Vector2(934, 21.068787)
+states/walk_to_brad/node = SubResource("AnimationNodeAnimation_uxb1j")
+states/walk_to_brad/position = Vector2(1245.6241, 79)
+transitions = ["Start", "captain_walk_to_first_body", SubResource("AnimationNodeStateMachineTransition_uxb1j"), "captain_walk_to_first_body", "captain_kill_first_body", SubResource("AnimationNodeStateMachineTransition_tqbpq"), "captain_walk_to_first_body", "captain_walk_to_second_body", SubResource("AnimationNodeStateMachineTransition_jv2y0"), "captain_walk_to_second_body", "captain_kill_second_body", SubResource("AnimationNodeStateMachineTransition_qengt"), "captain_walk_to_second_body", "captain_walk_to_third_body", SubResource("AnimationNodeStateMachineTransition_2ubti"), "captain_walk_to_third_body", "captain_kill_third_body", SubResource("AnimationNodeStateMachineTransition_ddpd4"), "captain_kill_second_body", "captain_walk_to_third_body", SubResource("AnimationNodeStateMachineTransition_yf3xl"), "captain_kill_first_body", "captain_walk_to_second_body", SubResource("AnimationNodeStateMachineTransition_bvqo5"), "captain_walk_to_third_body", "walk_to_brad", SubResource("AnimationNodeStateMachineTransition_o8vcx"), "captain_kill_third_body", "walk_to_brad", SubResource("AnimationNodeStateMachineTransition_s4ss8"), "walk_to_brad", "End", SubResource("AnimationNodeStateMachineTransition_gqkrp")]
+graph_offset = Vector2(222.15257, -133)
+
 [node name="final_standoff" type="Node3D" unique_id=1180918768 node_paths=PackedStringArray("throwables")]
 script = ExtResource("1_pnmu8")
 throwables = [NodePath("props/body_bag/throwable_frat_guy_head"), NodePath("props/body_bag2/throwable_sick_guy_head"), NodePath("props/body_bag3/throwable_wino_mom_head")]
 
-[node name="pole" type="MeshInstance3D" parent="." unique_id=2147264253]
+[node name="mesh_and_collision" type="Node3D" parent="." unique_id=139831294]
+
+[node name="boundary" type="StaticBody3D" parent="mesh_and_collision" unique_id=1674110062]
+collision_layer = 128
+collision_mask = 33
+
+[node name="floor" type="CollisionShape3D" parent="mesh_and_collision/boundary" unique_id=2082408837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.043945313, -8, 0)
+shape = SubResource("BoxShape3D_xdanc")
+
+[node name="wall" type="CollisionShape3D" parent="mesh_and_collision/boundary" unique_id=1748694507]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 7.9560547, 0, 0)
+shape = SubResource("BoxShape3D_xdanc")
+
+[node name="wall2" type="CollisionShape3D" parent="mesh_and_collision/boundary" unique_id=452421125]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -8.043945, -0.043945316, 0)
+shape = SubResource("BoxShape3D_xdanc")
+
+[node name="wall3" type="CollisionShape3D" parent="mesh_and_collision/boundary" unique_id=488351673]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, -0.043945313, -0.043945316, -8)
+shape = SubResource("BoxShape3D_xdanc")
+
+[node name="wall4" type="CollisionShape3D" parent="mesh_and_collision/boundary" unique_id=1040115076]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, -0.043945313, -0.043945316, 8)
+shape = SubResource("BoxShape3D_xdanc")
+
+[node name="roof" type="CollisionShape3D" parent="mesh_and_collision/boundary" unique_id=1239707530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.043945313, 8, 0)
+shape = SubResource("BoxShape3D_xdanc")
+
+[node name="pole" type="MeshInstance3D" parent="mesh_and_collision" unique_id=2147264253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020751953, 1.9209044, 0)
+visible = false
 mesh = SubResource("CylinderMesh_7jox1")
 surface_material_override/0 = SubResource("StandardMaterial3D_5hnri")
 
-[node name="floor" type="StaticBody3D" parent="." unique_id=1745642886]
+[node name="floor" type="StaticBody3D" parent="mesh_and_collision" unique_id=1745642886]
 collision_layer = 65
 collision_mask = 33
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=578536823]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mesh_and_collision/floor" unique_id=578536823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_nktl4")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="floor" unique_id=1844406552]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="mesh_and_collision/floor" unique_id=1844406552]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0579834, -0.6305237, 0.030151367)
 mesh = SubResource("BoxMesh_cxokf")
 surface_material_override/0 = SubResource("StandardMaterial3D_7jox1")
@@ -73,7 +296,7 @@ progress = 0.6028042
 
 [node name="captain_cruz" parent="Path3D/PathFollow3D" unique_id=654825302 instance=ExtResource("2_de2gs")]
 unique_name_in_owner = true
-transform = Transform3D(-1.0000081, 0, -8.742349e-08, 0, 1, 0, 8.742349e-08, 0, -1.0000081, 0, 0, 0)
+transform = Transform3D(-1.0000081, 0, -8.940697e-08, 0, 1, 0, 8.940697e-08, 0, -1.0000081, 0, 0, 0)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Path3D/PathFollow3D/captain_cruz" unique_id=1940793734]
 transform = Transform3D(0.1470236, 0, -0.98914254, 0, 1, 0, 0.98914254, 0, 0.1470236, 0.014060497, 1.4050758, 0.68575525)
@@ -94,8 +317,8 @@ shape = SubResource("BoxShape3D_5hnri")
 [node name="hurtbox" type="Area3D" parent="Path3D/PathFollow3D/captain_cruz" unique_id=1387981581]
 unique_name_in_owner = true
 transform = Transform3D(0.1470236, 0, -0.98914254, 0, 1, 0, 0.98914254, 0, 0.1470236, 0.014060497, 1.4050758, 0.68575525)
-collision_layer = 8
-collision_mask = 4
+collision_layer = 16
+collision_mask = 32
 
 [node name="hurtbox_col" type="CollisionShape3D" parent="Path3D/PathFollow3D/captain_cruz/hurtbox" unique_id=797983826]
 unique_name_in_owner = true
@@ -149,3 +372,34 @@ transform = Transform3D(1, 0, 0, 0, 0.99999994, 2.9802322e-08, 0, -2.9802322e-08
 light_color = Color(0.654902, 0.6509804, 0.5058824, 1)
 omni_range = 10.476
 omni_attenuation = -0.711
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1876536659]
+root_node = NodePath("../props")
+libraries/ = SubResource("AnimationLibrary_st7kd")
+
+[node name="anim_tree" type="AnimationTree" parent="." unique_id=2070915580]
+unique_name_in_owner = true
+active = false
+root_node = NodePath("%anim_tree/../props")
+tree_root = SubResource("AnimationNodeStateMachine_jn2uv")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/end = false
+parameters/conditions/kill_first_body = false
+parameters/conditions/kill_second_body = false
+parameters/conditions/kill_third_body = false
+parameters/conditions/walk_to_second_body = false
+parameters/conditions/walk_to_third_body = false
+
+[node name="animation_manager" type="Node" parent="." unique_id=1657840881 node_paths=PackedStringArray("anim_tree", "monster")]
+unique_name_in_owner = true
+script = ExtResource("7_st7kd")
+anim_tree = NodePath("../anim_tree")
+monster = NodePath("../Path3D/PathFollow3D/captain_cruz")
+captain_spare_fish_guy = ExtResource("8_3yxhl")
+captain_spare_wino_mom = ExtResource("9_7gjcb")
+captain_spare_frat_guy = ExtResource("10_rrjgb")
+captain_spare_brad = ExtResource("11_uxb1j")
+captain_kill_fish_guy = ExtResource("12_tqbpq")
+captain_kill_wino_mom = ExtResource("13_jv2y0")
+captain_kill_frat_guy = ExtResource("14_qengt")
+captain_kill_brad = ExtResource("15_2ubti")

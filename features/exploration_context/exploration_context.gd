@@ -28,7 +28,7 @@ func setup() -> void:
 	self._mount_player()
 
 	#TODO: place this appropriately
-	self._mount_final_standoff()
+	#self._mount_final_standoff()
 
 	#handle dialogue ui
 	ui_dialogue.connect("dialogue_ended", _hide_dialogue_module)
@@ -47,9 +47,12 @@ func _mount_final_standoff() -> void:
 	final_standoff.build()
 	final_standoff.bind_dependencies(player)
 	final_standoff.setup()
+	final_standoff.animation_manager.connect("dialogue_requested", _mount_dialogue_module)
+
 
 	#TODO: remove this for testing
-	final_standoff.trigger_final_standoff()
+	final_standoff.trigger_final_standoff_cutscene()
+
 
 #mount npc animation player/handler
 func mount_npc_manager() -> void:

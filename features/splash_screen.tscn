@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://b8xwjgmy53fy7"]
+
+[ext_resource type="Texture2D" uid="uid://dnkoftxlptv4q" path="res://resources/logo_large_color_dark.png" id="1_5j2kd"]
+[ext_resource type="Texture2D" uid="uid://33bucmyhjjem" path="res://resources/godot_logo.png" id="2_cgi7m"]
+
+[sub_resource type="Animation" id="Animation_cgi7m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("blue:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("red:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ajjxm"]
+resource_name = "introduction"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("blue:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.0333333, 1.0666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("red:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.0333333, 1.0666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k1vl2"]
+_data = {
+&"RESET": SubResource("Animation_cgi7m"),
+&"introduction": SubResource("Animation_ajjxm")
+}
+
+[node name="Control" type="Control" unique_id=2116511104]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="black_background" type="ColorRect" parent="." unique_id=340149770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="blue" type="TextureRect" parent="." unique_id=1280904834]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5j2kd")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="red" type="TextureRect" parent="." unique_id=131986847]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(900, 888.86)
+layout_mode = 0
+offset_left = -42.0
+offset_top = 14.0
+offset_right = 858.0
+offset_bottom = 902.86
+texture = ExtResource("2_cgi7m")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1702538505]
+libraries/ = SubResource("AnimationLibrary_k1vl2")

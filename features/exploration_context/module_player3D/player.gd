@@ -7,6 +7,7 @@ class_name PlayerCharacter extends CharacterBody3D
 @onready var object_location: Node3D = %object_location
 @onready var anim_player: AnimationPlayer = %anim_player
 
+#movement
 @export var speed: float = 2.0
 @export var sprint_mult: float = 2.0
 @export var TILT_LOWER_LIMIT: float = deg_to_rad(-90.0)
@@ -43,15 +44,10 @@ func setup() -> void:
 	player_data.connect("player_data_changed", _update_settings)
 	self.turn_off_flashlight()
 
-func _update_settings() -> void:
-	self._update_camera_fov()
-	self._update_mouse_sensitivity()
+#-------------getters----------------------#
 
-func _update_camera_fov() -> void:
-	player_camera.fov = player_data.get_camera_fov()
-
-func _update_mouse_sensitivity() -> void:
-	mouse_sensitivity = player_data.get_mouse_sens()
+func get_player_data() -> PlayerData:
+	return player_data
 
 func get_player_camera() -> Camera3D:
 	return player_camera
@@ -64,6 +60,20 @@ func get_jumpscare_location() -> Node3D:
 #for warping throwable objects
 func get_object_location() -> Node3D:
 	return object_location
+
+#-----------update settings----------------#
+
+func _update_settings() -> void:
+	self._update_camera_fov()
+	self._update_mouse_sensitivity()
+
+func _update_camera_fov() -> void:
+	player_camera.fov = player_data.get_camera_fov()
+
+func _update_mouse_sensitivity() -> void:
+	mouse_sensitivity = player_data.get_mouse_sens()
+
+#------------game logic---------------------#
 
 func game_over() -> void:
 	self.disable_player()
@@ -91,6 +101,8 @@ func disable_player() -> void:
 #for when player has full movement options
 func enable_player() -> void:
 	is_disabled = false
+
+#----------------movement--------------------#
 
 func _physics_process(delta: float) -> void:
 	if is_disabled:

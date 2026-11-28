@@ -5,9 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://dsv8j0goojncv" path="res://features/exploration_context/blender/frat_guy_head.glb" id="3_xp512"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xwok8"]
+size = Vector3(0.22088623, 0.3062744, 0.2598877)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xp512"]
 size = Vector3(2.1112404, 2.9510193, 2.184021)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7jox1"]
+size = Vector3(0.21844482, 0.2857132, 0.2659912)
 
 [node name="throwable_frat_guy_head" type="Node3D" unique_id=1119772325]
 script = ExtResource("1_xwok8")
@@ -15,11 +19,12 @@ script = ExtResource("1_xwok8")
 [node name="rigid_body" type="RigidBody3D" parent="." unique_id=2078285332]
 unique_name_in_owner = true
 collision_layer = 32
-collision_mask = 80
+collision_mask = 208
 sleeping = true
 
 [node name="rigid_body_col" type="CollisionShape3D" parent="rigid_body" unique_id=587601809]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0016784668, 0.02520752, -0.020568848)
 shape = SubResource("BoxShape3D_xwok8")
 
 [node name="area_trigger" type="Area3D" parent="rigid_body" unique_id=1491281295]
@@ -33,13 +38,22 @@ transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, -0.0
 shape = SubResource("BoxShape3D_xp512")
 disabled = true
 
+[node name="hitbox" type="Area3D" parent="rigid_body" unique_id=627751065]
+unique_name_in_owner = true
+collision_layer = 32
+collision_mask = 0
+
+[node name="hitbox_collision" type="CollisionShape3D" parent="rigid_body/hitbox" unique_id=1471188442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00045776367, 0.02086258, -0.0211792)
+shape = SubResource("BoxShape3D_7jox1")
+
 [node name="ui_interactable" parent="rigid_body" unique_id=1635299374 instance=ExtResource("1_dwg7w")]
 unique_name_in_owner = true
 
 [node name="ui_throwable" parent="rigid_body" unique_id=1405804318 instance=ExtResource("1_dwg7w")]
 unique_name_in_owner = true
 
-[node name="Label" parent="rigid_body/ui_throwable/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(1405804318, 1585485289) index="0" unique_id=960863465]
+[node name="Label" parent="rigid_body/ui_throwable/MarginContainer/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(1405804318, 1585485289) index="0" unique_id=960863465]
 text = "LMB to Throw"
 
 [node name="frat_guy_head" parent="rigid_body" unique_id=2009910392 instance=ExtResource("3_xp512")]

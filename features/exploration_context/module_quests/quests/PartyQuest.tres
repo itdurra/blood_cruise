@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_uf1wm")
-quest_description = "Return to the break room"
+quest_description = "Go to room 504"
 metadata/_custom_type_script = "uid://dfyb787cg6trh"

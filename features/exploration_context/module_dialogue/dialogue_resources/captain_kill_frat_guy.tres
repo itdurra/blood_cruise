@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3 uid="uid://dho8v8nfutbe0"]
+
+[ext_resource type="Script" uid="uid://6fyvtqw5a2c6" path="res://features/exploration_context/module_dialogue/dialogue_resource.gd" id="1_or2l2"]
+
+[resource]
+script = ExtResource("1_or2l2")
+character_names = Array[String](["Captain"])
+dialogues = Array[String](["I am going to kill the Frat Guy"])
+voice_lines = Array[AudioStreamOggVorbis]([null])
+anim_names = Array[String]([""])
+face_anim_names = Array[String]([""])
+metadata/_custom_type_script = "uid://6fyvtqw5a2c6"

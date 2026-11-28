@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3 uid="uid://5ddt1i4vuhpa"]
+
+[ext_resource type="Script" uid="uid://6fyvtqw5a2c6" path="res://features/exploration_context/module_dialogue/dialogue_resource.gd" id="1_xf18q"]
+
+[resource]
+script = ExtResource("1_xf18q")
+character_names = Array[String](["Captain"])
+dialogues = Array[String](["I am going to spare the fish guy"])
+voice_lines = Array[AudioStreamOggVorbis]([null])
+anim_names = Array[String]([""])
+face_anim_names = Array[String]([""])
+metadata/_custom_type_script = "uid://6fyvtqw5a2c6"
