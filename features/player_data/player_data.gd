@@ -31,7 +31,7 @@ const vsync_default: int = 0 #disabled
 #game_settings
 const camera_fov_default: float = 75
 const mouse_sens_default: float = .25
-const vertex_wobble_default: float = .5
+const vertex_wobble_default: float = .86
 #audio_settings
 const master_volume_slider_default: float = -20
 const music_volume_slider_default: float = -20

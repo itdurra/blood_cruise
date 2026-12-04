@@ -23,3 +23,7 @@ fog_mode = 1
 fog_light_color = Color(0.077533536, 0.234577, 0.36293864, 1)
 fog_light_energy = 5.22
 fog_density = 1.0
+adjustment_enabled = true
+adjustment_brightness = 1.11
+adjustment_contrast = 1.055
+adjustment_saturation = 1.13

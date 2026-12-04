@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bvbaqqbgryujm"]
+
+[ext_resource type="PackedScene" uid="uid://dgie3ukqqqqha" path="res://features/exploration_context/module_door/blender/passenger_door.glb" id="1_xkged"]
+[ext_resource type="Script" uid="uid://cbg4duaxkdpye" path="res://features/exploration_context/module_door/door.gd" id="2_8t5qd"]
+
+[sub_resource type="Animation" id="Animation_8t5qd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("deck_door_001:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cqhvl"]
+resource_name = "close_door"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("deck_door_001:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.9250245, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fwjxx"]
+resource_name = "open_door"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("deck_door_001:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.9250245, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cqhvl"]
+_data = {
+&"RESET": SubResource("Animation_8t5qd"),
+&"close_door": SubResource("Animation_cqhvl"),
+&"open_door": SubResource("Animation_fwjxx")
+}
+
+[node name="passenger_door" unique_id=451434800 instance=ExtResource("1_xkged")]
+script = ExtResource("2_8t5qd")
+
+[node name="anim_player" type="AnimationPlayer" parent="." index="1" unique_id=1494673459]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_cqhvl")

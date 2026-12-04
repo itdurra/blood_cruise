@@ -27,12 +27,13 @@ script = ExtResource("1_hchhc")
 
 [node name="marker" parent="." unique_id=377953588 instance=ExtResource("2_skhev")]
 unique_name_in_owner = true
-transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 0, 0.10854268, -0.9833564)
+transform = Transform3D(-0.9999999, 5.0143647e-08, -7.161254e-08, 0, 0.81915206, 0.5735764, 8.742277e-08, 0.57357645, -0.81915194, 0, -1.4060607, -0.9628465)
 
 [node name="DEBUG_CAMERA" type="Camera3D" parent="marker" unique_id=598207063]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.551, 0)
 
 [node name="radio_and_outline" type="Node3D" parent="." unique_id=1764455051]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6377636, -0.062063932, -1.3749547)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.638, -0.47432446, -1.375)
 
 [node name="outline" type="MeshInstance3D" parent="radio_and_outline" unique_id=1530507889]
 unique_name_in_owner = true

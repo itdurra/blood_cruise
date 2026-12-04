@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b4rcmg0h7xad6" path="res://features/exploration_context/module_dialogue/ui_dialogue.tscn" id="6_ijygs"]
 [ext_resource type="PackedScene" uid="uid://g3hswjufwa84" path="res://features/exploration_context/blender/door.glb" id="6_scb8x"]
 [ext_resource type="PackedScene" uid="uid://7ho3hl0yxx0p" path="res://features/exploration_context/NPCs/crewmembers.tscn" id="7_l0k3c"]
+[ext_resource type="PackedScene" uid="uid://cf3tk5d54hh4a" path="res://features/exploration_context/NPCs/chad_jackson.tscn" id="8_3jkh6"]
 [ext_resource type="Environment" uid="uid://botyvsetr4ros" path="res://resources/cruise_ship_environment.tres" id="8_8vwsg"]
 [ext_resource type="PackedScene" uid="uid://ral8r487aaiy" path="res://features/exploration_context/module_ui_message/ui_quest.tscn" id="8_scb8x"]
 [ext_resource type="PackedScene" uid="uid://ck7lx0mouf44s" path="res://resources/zombie/zombie_guy.tscn" id="10_gp6ft"]
@@ -18,14 +19,19 @@
 [ext_resource type="PackedScene" uid="uid://bsgahwc8dmmsl" path="res://resources/wino_mom/wino_mom.tscn" id="11_ne13c"]
 [ext_resource type="Resource" uid="uid://dggkeo2hdp4cv" path="res://features/exploration_context/module_quests/quests/FamilyQuest.tres" id="12_0mk7v"]
 [ext_resource type="PackedScene" uid="uid://b5cobfbyj2y6e" path="res://features/exploration_context/blender/ss_bliss.glb" id="12_gp6ft"]
+[ext_resource type="PackedScene" uid="uid://bvbaqqbgryujm" path="res://features/exploration_context/module_door/passenger_door.tscn" id="12_ngw8m"]
 [ext_resource type="Resource" uid="uid://nwsb4fixxni0" path="res://features/exploration_context/module_dialogue/dialogue_resources/family.tres" id="12_p4kl2"]
 [ext_resource type="PackedScene" uid="uid://bvvjpnm8fhkig" path="res://features/exploration_context/module_interactable/module_interactable_circuit_box/interactable_circuit_box.tscn" id="14_ngw8m"]
 [ext_resource type="Resource" uid="uid://c4v517bnnrvth" path="res://features/exploration_context/module_dialogue/dialogue_resources/boss_return_from_fish_guy.tres" id="15_pttga"]
 [ext_resource type="Resource" uid="uid://dqwu1pn4hgg42" path="res://features/exploration_context/module_quests/quests/ReturnFromFishGuyQuest.tres" id="16_m33fs"]
 [ext_resource type="Resource" uid="uid://brha4qhgyanhb" path="res://features/exploration_context/module_quests/quests/ReturnFromFamilyQuest.tres" id="20_3jkh6"]
 [ext_resource type="Resource" uid="uid://dllw1dfh6hjm4" path="res://features/exploration_context/module_quests/quests/TurnOnLights.tres" id="20_e6wtv"]
+[ext_resource type="Resource" uid="uid://5xvx6yfs58y6" path="res://features/exploration_context/module_quests/quests/PartyQuest.tres" id="23_nsmfo"]
+[ext_resource type="Resource" uid="uid://c4nnpmfra6tm3" path="res://features/exploration_context/module_quests/quests/ReturnFromPartyQuest.tres" id="24_ngw8m"]
+[ext_resource type="Resource" uid="uid://b2xfrp8klhbfb" path="res://features/exploration_context/module_dialogue/dialogue_resources/party.tres" id="34_i87lw"]
 [ext_resource type="PackedScene" uid="uid://d1db71wqfgeur" path="res://features/exploration_context/module_audio_custom_player/audio_custom_player.tscn" id="36_frual"]
 [ext_resource type="Resource" uid="uid://bk721e6p634ue" path="res://features/exploration_context/module_dialogue/dialogue_resources/clown.tres" id="36_oekra"]
+[ext_resource type="Resource" uid="uid://bhw1ypl1gnd7l" path="res://features/exploration_context/module_dialogue/dialogue_resources/boss_return_from_party.tres" id="37_e6wtv"]
 [ext_resource type="PackedScene" uid="uid://26480dd1n3nx" path="res://features/exploration_context/module_interactable/module_interactable_lamp/interactable_lamp.tscn" id="37_nsmfo"]
 [ext_resource type="PackedScene" uid="uid://catwaybqb6uue" path="res://features/exploration_context/middleware_interactable_dialogue/module_interactable_radio/interactable_radio.tscn" id="40_ne13c"]
 [ext_resource type="Script" uid="uid://dqyuxr2mebjpo" path="res://features/exploration_context/module_quests/quest_manager.gd" id="42_gp6ft"]
@@ -77,9 +83,117 @@ tracks/2/keys = {
 "values": [Vector3(0, 3.1415925, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_qnndq"]
+resource_name = "close_fish_guy_door"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("doors/fish_guy_door")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["close_door"],
+"method": &"play_anim"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_gp6ft"]
+resource_name = "close_frat_guy_door"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("doors/frat_guy_door")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["close_door"],
+"method": &"play_anim"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ne13c"]
+resource_name = "close_wino_mom_door"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("doors/wino_mom_door")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["close_door"],
+"method": &"play_anim"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_lhoaf"]
+resource_name = "open_fish_guy_door"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("doors/fish_guy_door")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["open_door"],
+"method": &"play_anim"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_o6pbf"]
+resource_name = "open_frat_guy_door"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("doors/frat_guy_door")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["open_door"],
+"method": &"play_anim"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_yfn1m"]
+resource_name = "open_wino_mom_door"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("doors/wino_mom_door")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["open_door"],
+"method": &"play_anim"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_37h0r"]
 _data = {
-&"RESET": SubResource("Animation_20uy2")
+&"RESET": SubResource("Animation_20uy2"),
+&"close_fish_guy_door": SubResource("Animation_qnndq"),
+&"close_frat_guy_door": SubResource("Animation_gp6ft"),
+&"close_wino_mom_door": SubResource("Animation_ne13c"),
+&"open_fish_guy_door": SubResource("Animation_lhoaf"),
+&"open_frat_guy_door": SubResource("Animation_o6pbf"),
+&"open_wino_mom_door": SubResource("Animation_yfn1m")
 }
 
 [sub_resource type="Animation" id="Animation_pttga"]
@@ -210,40 +324,57 @@ script = ExtResource("1_gs3yc")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=633985688]
 environment = ExtResource("8_8vwsg")
 
-[node name="light_manager" type="Node3D" parent="." unique_id=1943914228 node_paths=PackedStringArray("lights")]
+[node name="light_manager" type="Node3D" parent="." unique_id=1943914228]
 unique_name_in_owner = true
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -3.9030995, 1.3157427, 0.049513612)
 script = ExtResource("3_oekra")
-lights = [NodePath("deck_2/OmniLight3D"), NodePath("deck_2/OmniLight3D2"), NodePath("deck_2/OmniLight3D3"), NodePath("deck_2/OmniLight3D8"), NodePath("deck_2/room_light"), NodePath("stairs/stairs_bottom"), NodePath("stairs/stairs_first"), NodePath("crew_deck/hallway_1"), NodePath("crew_deck/hallway_2"), NodePath("crew_deck/hallway_3"), NodePath("crew_deck/hallway_4"), NodePath("crew_deck/break_room")]
 
 [node name="deck_2" type="Node3D" parent="light_manager" unique_id=643842620]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -3.9030995, -1.3157427, 0.0495142)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="light_manager/deck_2" unique_id=2104564730]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -2.990551)
+[node name="hallway_light2" type="OmniLight3D" parent="light_manager/deck_2" unique_id=2104564730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -11.626795)
 light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
 light_energy = 2.0
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="light_manager/deck_2" unique_id=832890680]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, 16.12688)
+[node name="hallway_light3" type="OmniLight3D" parent="light_manager/deck_2" unique_id=832890680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -7.922333)
 light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
 light_energy = 2.0
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="light_manager/deck_2" unique_id=1868909049]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, 31.806948)
+[node name="hallway_light4" type="OmniLight3D" parent="light_manager/deck_2" unique_id=1868909049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -3.7523012)
 light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
 light_energy = 2.0
 
-[node name="OmniLight3D8" type="OmniLight3D" parent="light_manager/deck_2" unique_id=663702319]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, 6.358841)
+[node name="fish_guy_light" type="OmniLight3D" parent="light_manager/deck_2" unique_id=663702319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, 3.2000494)
 light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
 light_energy = 2.0
 omni_range = 3.285
 
-[node name="room_light" type="OmniLight3D" parent="light_manager/deck_2" unique_id=1745735449]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.369906, 24.491991)
+[node name="hallway_light" type="OmniLight3D" parent="light_manager/deck_2" unique_id=486334236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -15.238686)
 light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
 light_energy = 2.0
+omni_range = 3.285
+
+[node name="window_light" type="OmniLight3D" parent="light_manager/deck_2" unique_id=1492171497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6072989, 14.540024, -18.365793)
+light_color = Color(0.5019608, 0.5411765, 0.63529414, 1)
+light_energy = 2.0
+omni_range = 3.285
+
+[node name="room_light" type="OmniLight3D" parent="light_manager/deck_2" unique_id=1745735449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.369906, 9.458106)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="elevator_light" type="OmniLight3D" parent="light_manager/deck_2" unique_id=74129593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.582336, 14.164711, -18.653069)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 3.347
+omni_range = 2.0
 
 [node name="stairs" type="Node3D" parent="light_manager" unique_id=94296877]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -3.9030995, -1.3157427, 0.0495142)
@@ -258,53 +389,183 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9804316, 13.661741, -21.23
 light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
 light_energy = 2.0
 
+[node name="stairs_bottom2" type="OmniLight3D" parent="light_manager/stairs" unique_id=1776187511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.42769, 14.61065, -18.448105)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 3.717
+omni_range = 2.0
+
+[node name="stairs_first2" type="OmniLight3D" parent="light_manager/stairs" unique_id=550110553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9804316, 16.634563, -21.23408)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="stairs_bottom3" type="OmniLight3D" parent="light_manager/stairs" unique_id=955618388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25731, 17.353012, -18.77907)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="stairs_first3" type="OmniLight3D" parent="light_manager/stairs" unique_id=1020824668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9804316, 19.376925, -21.23408)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="stairs_bottom4" type="OmniLight3D" parent="light_manager/stairs" unique_id=222744473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25731, 20.436092, -18.77907)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="stairs_first4" type="OmniLight3D" parent="light_manager/stairs" unique_id=1188409710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9804316, 22.460005, -21.23408)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
 [node name="crew_deck" type="Node3D" parent="light_manager" unique_id=501576372]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -3.9030995, -1.3157427, 0.0495142)
 
 [node name="hallway_1" type="OmniLight3D" parent="light_manager/crew_deck" unique_id=2126764957]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3035295, 10.559422, -6.009735)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3035295, 11.282249, -17.928778)
 light_color = Color(0.7114851, 0.32661885, 0.40952832, 1)
 light_energy = 2.0
 
 [node name="hallway_2" type="OmniLight3D" parent="light_manager/crew_deck" unique_id=1694957955]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3035295, 10.559422, 3.0518236)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3035295, 11.439038, -13.26244)
 light_color = Color(0.70980394, 0.3254902, 0.40784314, 1)
 light_energy = 2.0
 
 [node name="hallway_3" type="OmniLight3D" parent="light_manager/crew_deck" unique_id=670388266]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3035295, 10.559422, 11.48181)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3035295, 11.716681, -9.55802)
 light_color = Color(0.70980394, 0.3254902, 0.40784314, 1)
 light_energy = 2.0
 
 [node name="hallway_4" type="OmniLight3D" parent="light_manager/crew_deck" unique_id=436272233]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3035295, 10.559422, 21.748215)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3035295, 11.2093315, 0.7380886)
 light_color = Color(0.70980394, 0.3254902, 0.40784314, 1)
 light_energy = 2.0
 
 [node name="break_room" type="OmniLight3D" parent="light_manager/crew_deck" unique_id=1954084642]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.266126, 11.037511, 16.4675)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.266126, 11.393722, -2.9480064)
 light_color = Color(0.5019608, 0.5411765, 0.63529414, 1)
 light_energy = 2.0
 
 [node name="radio_spot_light" type="SpotLight3D" parent="light_manager/crew_deck" unique_id=1649821454]
-transform = Transform3D(1, 0, 0, 0, 0.014524026, 0.99989456, 0, -0.99989456, 0.014524026, -0.50965047, 12.511816, 16.3743)
+transform = Transform3D(1, 0, 0, 0, 0.014524026, 0.99989456, 0, -0.99989456, 0.014524026, -0.50965047, 12.511816, -3.0862093)
 light_color = Color(0.5019608, 0.5411765, 0.63529414, 1)
 light_energy = 5.142
 spot_angle = 21.7
 
+[node name="deck_3" type="Node3D" parent="light_manager" unique_id=1564383732]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -3.9030995, 1.3300836, 0.0495142)
+
+[node name="hallway_light2" type="OmniLight3D" parent="light_manager/deck_3" unique_id=2023055836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -11.626795)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="hallway_light3" type="OmniLight3D" parent="light_manager/deck_3" unique_id=926279677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -7.922333)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="hallway_light4" type="OmniLight3D" parent="light_manager/deck_3" unique_id=698724238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -3.7523012)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="fish_guy_light" type="OmniLight3D" parent="light_manager/deck_3" unique_id=2088050666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, 3.2000494)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+omni_range = 3.285
+
+[node name="hallway_light" type="OmniLight3D" parent="light_manager/deck_3" unique_id=35864021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -15.238686)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+omni_range = 3.285
+
+[node name="window_light" type="OmniLight3D" parent="light_manager/deck_3" unique_id=1452094269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6072989, 14.540024, -18.365793)
+light_color = Color(0.5019608, 0.5411765, 0.63529414, 1)
+light_energy = 2.0
+omni_range = 3.285
+
+[node name="room_light" type="OmniLight3D" parent="light_manager/deck_3" unique_id=1528707635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.369906, 9.458106)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="elevator_light" type="OmniLight3D" parent="light_manager/deck_3" unique_id=1740601204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.582336, 14.164711, -18.653069)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 3.347
+omni_range = 2.0
+
+[node name="deck_4" type="Node3D" parent="light_manager" unique_id=483549739]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -3.903, 4.319481, 0.05)
+
+[node name="hallway_light2" type="OmniLight3D" parent="light_manager/deck_4" unique_id=2064903525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -11.626795)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="hallway_light3" type="OmniLight3D" parent="light_manager/deck_4" unique_id=868557867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -7.922333)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="hallway_light4" type="OmniLight3D" parent="light_manager/deck_4" unique_id=218792420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -3.7523012)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="fish_guy_light" type="OmniLight3D" parent="light_manager/deck_4" unique_id=106776674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, 3.2000494)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+omni_range = 3.285
+
+[node name="hallway_light" type="OmniLight3D" parent="light_manager/deck_4" unique_id=1880352662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -15.238686)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+omni_range = 3.285
+
+[node name="window_light" type="OmniLight3D" parent="light_manager/deck_4" unique_id=203803528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6072989, 14.540024, -18.365793)
+light_color = Color(0.5019608, 0.5411765, 0.63529414, 1)
+light_energy = 2.0
+omni_range = 3.285
+
+[node name="room_light" type="OmniLight3D" parent="light_manager/deck_4" unique_id=1698393745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.369906, 9.458106)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 2.0
+
+[node name="elevator_light" type="OmniLight3D" parent="light_manager/deck_4" unique_id=34707009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.582336, 14.164711, -18.653069)
+light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
+light_energy = 3.347
+omni_range = 2.0
+
 [node name="npc_manager" type="Node3D" parent="." unique_id=22501275 node_paths=PackedStringArray("npcs")]
 unique_name_in_owner = true
 script = ExtResource("4_gp6ft")
-npcs = [NodePath("zombie_guy"), NodePath("wino_mom"), NodePath("crewmembers")]
+npcs = [NodePath("zombie_guy"), NodePath("wino_mom"), NodePath("crewmembers"), NodePath("chad_jackson")]
 
 [node name="zombie_guy" parent="npc_manager" unique_id=1203819281 instance=ExtResource("10_gp6ft")]
-transform = Transform3D(0.032117676, 0, 1.1995701, 0, 1.1999999, 0, -1.1995701, 0, 0.032117676, -2.3448014, 13.0163965, 25.06215)
+transform = Transform3D(0.032117676, 0, 1.1995701, 0, 1.1999999, 0, -1.1995701, 0, 0.032117676, -2.3448014, 13.0163965, 2.5513678)
 
 [node name="wino_mom" parent="npc_manager" unique_id=1690780091 instance=ExtResource("11_ne13c")]
-transform = Transform3D(1.0354555, 0, 0.371257, 0, 1.1, 0, -0.371257, 0, 1.0354555, -4.8420877, 0.129911, -0.24673337)
+transform = Transform3D(-0.07025498, 0, -0.9975291, 0, 1, 0, 0.9975291, 0, -0.07025498, 1.2162642, 15.826928, 0.05683583)
 
 [node name="crewmembers" parent="npc_manager" unique_id=1858257005 instance=ExtResource("7_l0k3c")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.41463053, 10.118233, 16.858309)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.41463053, 10.118233, -2.6022005)
+
+[node name="chad_jackson" parent="npc_manager" unique_id=2041872502 instance=ExtResource("8_3jkh6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.953648, 18.679535, -2.4558563)
+optional_starter_anim = "idle_002"
+optional_idle_anim = "idle_002"
 
 [node name="player" parent="." unique_id=1141854583 instance=ExtResource("3_r63nq")]
 unique_name_in_owner = true
@@ -333,6 +594,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.393036, 0.124601334, 4.08
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20928955, 1.2578878, -0.8981893)
 shape = SubResource("BoxShape3D_7jox1")
 
+[node name="doors" type="Node3D" parent="." unique_id=1988067033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6729769, 18.674513, 17.556877)
+
+[node name="fish_guy_door" parent="doors" unique_id=451434800 instance=ExtResource("12_ngw8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.7233067, -14.970201)
+
+[node name="wino_mom_door" parent="doors" unique_id=791049950 instance=ExtResource("12_ngw8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1274896, -2.8728828, -17.48887)
+
+[node name="frat_guy_door" parent="doors" unique_id=998046229 instance=ExtResource("12_ngw8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.988567)
+
 [node name="door" parent="." unique_id=654221504 instance=ExtResource("6_scb8x")]
 visible = false
 
@@ -360,13 +633,13 @@ unique_name_in_owner = true
 [node name="quest_manager" type="Node" parent="." unique_id=768838886 node_paths=PackedStringArray("quests")]
 unique_name_in_owner = true
 script = ExtResource("42_gp6ft")
-quests = [NodePath("starting_quest"), NodePath("fish_guy_quest"), NodePath("return_from_fish_guy_quest"), NodePath("family_quest"), NodePath("return_from_family_quest"), NodePath("turn_on_lights")]
+quests = [NodePath("party_quest"), NodePath("return_from_party_quest"), NodePath("starting_quest"), NodePath("fish_guy_quest"), NodePath("return_from_fish_guy_quest"), NodePath("family_quest"), NodePath("return_from_family_quest"), NodePath("turn_on_lights")]
 metadata/_custom_type_script = "uid://dqyuxr2mebjpo"
 
 [node name="starting_quest" type="Node" parent="quest_manager" unique_id=578477027 node_paths=PackedStringArray("interaction")]
 script = ExtResource("43_ne13c")
 quest_res = ExtResource("10_jj7he")
-interaction = NodePath("../../quest_interactables/radio_1")
+interaction = NodePath("../../quest_interactables/radio_intro")
 metadata/_custom_type_script = "uid://bocas4j4yvptv"
 
 [node name="fish_guy_quest" type="Node" parent="quest_manager" unique_id=1350523046 node_paths=PackedStringArray("interaction")]
@@ -378,7 +651,7 @@ metadata/_custom_type_script = "uid://bocas4j4yvptv"
 [node name="return_from_fish_guy_quest" type="Node" parent="quest_manager" unique_id=1967260468 node_paths=PackedStringArray("interaction")]
 script = ExtResource("43_ne13c")
 quest_res = ExtResource("16_m33fs")
-interaction = NodePath("../../quest_interactables/radio_2")
+interaction = NodePath("../../quest_interactables/radio_return_from_fish_guy")
 metadata/_custom_type_script = "uid://bocas4j4yvptv"
 
 [node name="family_quest" type="Node" parent="quest_manager" unique_id=1205170531 node_paths=PackedStringArray("interaction")]
@@ -390,7 +663,19 @@ metadata/_custom_type_script = "uid://bocas4j4yvptv"
 [node name="return_from_family_quest" type="Node" parent="quest_manager" unique_id=2005499201 node_paths=PackedStringArray("interaction")]
 script = ExtResource("43_ne13c")
 quest_res = ExtResource("20_3jkh6")
-interaction = NodePath("../../quest_interactables/radio_3")
+interaction = NodePath("../../quest_interactables/radio_return_from_family")
+metadata/_custom_type_script = "uid://bocas4j4yvptv"
+
+[node name="party_quest" type="Node" parent="quest_manager" unique_id=839432780 node_paths=PackedStringArray("interaction")]
+script = ExtResource("43_ne13c")
+quest_res = ExtResource("23_nsmfo")
+interaction = NodePath("../../quest_interactables/party")
+metadata/_custom_type_script = "uid://bocas4j4yvptv"
+
+[node name="return_from_party_quest" type="Node" parent="quest_manager" unique_id=2139827890 node_paths=PackedStringArray("interaction")]
+script = ExtResource("43_ne13c")
+quest_res = ExtResource("24_ngw8m")
+interaction = NodePath("../../quest_interactables/radio_return_from_party")
 metadata/_custom_type_script = "uid://bocas4j4yvptv"
 
 [node name="turn_on_lights" type="Node" parent="quest_manager" unique_id=1445729370 node_paths=PackedStringArray("interaction")]
@@ -417,27 +702,35 @@ enable_from_start = true
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.97204435, 13.853986, 5.2614517)
 enable_from_start = true
 
-[node name="radio_1" parent="quest_interactables" unique_id=1495626667 instance=ExtResource("40_ne13c")]
-transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, -0.46705672, 10.79892, 16.375105)
+[node name="radio_intro" parent="quest_interactables" unique_id=1495626667 instance=ExtResource("40_ne13c")]
+transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, -0.46705672, 11.089894, -3.0854044)
 dialogue_res = ExtResource("11_5rl2h")
 
 [node name="fish_guy" parent="quest_interactables" unique_id=1619455000 node_paths=PackedStringArray("npc") instance=ExtResource("43_gp6ft")]
-transform = Transform3D(0.093577616, 0, 0.995612, 0, 1, 0, -0.995612, 0, 0.093577616, -0.8498138, 12.867386, 25.241093)
+transform = Transform3D(0.093577616, 0, 0.995612, 0, 1, 0, -0.995612, 0, 0.093577616, -0.8498138, 12.867386, 2.7303114)
 dialogue_res = ExtResource("3_6pqgb")
 npc = NodePath("../../npc_manager/zombie_guy")
 
-[node name="radio_2" parent="quest_interactables" unique_id=650766050 instance=ExtResource("40_ne13c")]
-transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, -0.46705672, 10.79892, 16.375105)
+[node name="radio_return_from_fish_guy" parent="quest_interactables" unique_id=650766050 instance=ExtResource("40_ne13c")]
+transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, -0.46705672, 11.089894, -3.0854044)
 dialogue_res = ExtResource("15_pttga")
 
 [node name="family" parent="quest_interactables" unique_id=153822764 node_paths=PackedStringArray("npc") instance=ExtResource("43_gp6ft")]
-transform = Transform3D(0.9541812, -0.012616988, 0.29896343, -0.009854389, 0.99724376, 0.07353771, -0.29906723, -0.073114395, 0.95142686, -4.514144, 0.22949296, 0.5081955)
+transform = Transform3D(0.10193734, 0.07416002, -0.9920227, -0.009854389, 0.99724376, 0.073537715, 0.99474204, 0.0022795368, 0.10238719, -0.20404625, 15.781428, 0.04746312)
 dialogue_res = ExtResource("12_p4kl2")
 npc = NodePath("../../npc_manager/wino_mom")
 
-[node name="radio_3" parent="quest_interactables" unique_id=1443658622 instance=ExtResource("40_ne13c")]
-transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, -0.46705672, 10.79892, 16.375105)
+[node name="radio_return_from_family" parent="quest_interactables" unique_id=1443658622 instance=ExtResource("40_ne13c")]
+transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, -0.46705672, 11.089894, -3.0854044)
 dialogue_res = ExtResource("45_lhoaf")
 
+[node name="party" parent="quest_interactables" unique_id=1686327833 node_paths=PackedStringArray("npc") instance=ExtResource("43_gp6ft")]
+transform = Transform3D(0.0007668908, -0.07323418, 0.99731445, -0.010443661, 0.99725974, 0.073238194, -0.99994516, -0.010471781, -4.3594e-08, -0.66384614, 18.66173, -2.3622615)
+dialogue_res = ExtResource("34_i87lw")
+npc = NodePath("../../npc_manager/chad_jackson")
+
+[node name="radio_return_from_party" parent="quest_interactables" unique_id=283551131 instance=ExtResource("40_ne13c")]
+transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, -0.46705672, 11.089894, -3.0854044)
+dialogue_res = ExtResource("37_e6wtv")
+
 [editable path="door"]
-[editable path="quest_interactables/radio_1"]

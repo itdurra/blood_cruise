@@ -23,7 +23,8 @@ func bind_dependencies() -> void:
 
 func setup() -> void:
 	if optional_starter_anim != "":
-		play_anim(optional_starter_anim)
+		#write this out became play anim method needs NPC to be active
+		play_anim(optional_starter_anim, true)
 
 #for enabling animations of NPC
 func set_active() -> void:
@@ -40,17 +41,27 @@ func get_active() -> bool:
 	return is_active
 
 #anim player for body movements of NPC
-func play_anim(anim_name: String) -> void:
-	if !is_active:
-		return
+func play_anim(
+	anim_name: String, 
+	ignore_active_local: bool = false
+) -> void:
+	
+	if !ignore_active_local:
+		if !is_active:
+			return
 
 	if anim_player && anim_player.has_animation(anim_name):
 		anim_player.play(anim_name)
 
 #anim player just for different faces
-func play_face_anim(anim_name: String) -> void:
-	if !is_active:
-		return
+func play_face_anim(
+	anim_name: String, 
+	ignore_active_local: bool = false
+) -> void:
+
+	if !ignore_active_local:
+		if !is_active:
+			return
 
 	if face_anim_player && face_anim_player.has_animation(anim_name):
 		face_anim_player.play(anim_name)

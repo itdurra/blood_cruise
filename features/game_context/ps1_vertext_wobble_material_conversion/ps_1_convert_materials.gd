@@ -66,6 +66,13 @@ func convert_all_materials() -> void:
 				continue
 			shader_mat_local.set("shader_parameter/albedo", texture_local)
 
+			#handle emission texture (optional)
+			var emission_texture_local: CompressedTexture2D
+			if mat_local.emission_enabled:
+				emission_texture_local = mat_local.get_texture(3)
+				shader_mat_local.set("shader_parameter/emission_enabled", true)
+				shader_mat_local.set("shader_parameter/emission", emission_texture_local)
+
 #for changing via a slider in settings
 func _change_slider(value_local: float) -> void:
 	#clamp

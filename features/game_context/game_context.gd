@@ -85,6 +85,9 @@ func mount_exploration_context() -> void:
 	exploration_subcontext.bind_dependencies(player_data)
 	exploration_subcontext.setup()
 
+	#loop through all materials and add a ps1 shader
+	ps1_convert_materials.convert_all_materials()
+
 func mount_pause_menu() -> void:
 	if pause_scene == null:
 		return
