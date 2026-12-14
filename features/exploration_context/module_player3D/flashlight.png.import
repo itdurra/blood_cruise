@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmghn1wg8v4al"
-path="res://.godot/imported/flashlight.png-d32eed63b6589518d99e239d4b76994c.ctex"
+path.s3tc="res://.godot/imported/flashlight.png-d32eed63b6589518d99e239d4b76994c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://features/exploration_context/module_player3D/flashlight.png"
-dest_files=["res://.godot/imported/flashlight.png-d32eed63b6589518d99e239d4b76994c.ctex"]
+dest_files=["res://.godot/imported/flashlight.png-d32eed63b6589518d99e239d4b76994c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

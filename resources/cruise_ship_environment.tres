@@ -1,28 +1,24 @@
 [gd_resource type="Environment" format=3 uid="uid://botyvsetr4ros"]
 
-[ext_resource type="Texture2D" uid="uid://cunke1j3ts30s" path="res://features/cutscene_context/exterior_ss_bliss/Panorama_Sky_11-512x512.png" id="1_qkopl"]
+[ext_resource type="Texture2D" uid="uid://0td3r4syy2x3" path="res://resources/03_Moonlit_Night_equirect_2048x1024.png" id="1_qkopl"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bxjdf"]
-sky_top_color = Color(0.21176471, 0.21176471, 0.18431373, 1)
-sky_horizon_color = Color(0.3529412, 0.38431373, 0.45882353, 1)
-sky_cover = ExtResource("1_qkopl")
-sky_cover_modulate = Color(0.19793725, 0.19793722, 0.19793722, 1)
-ground_bottom_color = Color(0.22745098, 0.24313726, 0.28235295, 1)
-ground_horizon_color = Color(0.3529412, 0.38431373, 0.45882353, 1)
-ground_curve = 0.0037892903
-sun_angle_max = 0.0
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7jox1"]
+panorama = ExtResource("1_qkopl")
+energy_multiplier = 3.53
 
 [sub_resource type="Sky" id="Sky_g040p"]
-sky_material = SubResource("ProceduralSkyMaterial_bxjdf")
+sky_material = SubResource("PanoramaSkyMaterial_7jox1")
 
 [resource]
 background_mode = 2
 background_energy_multiplier = 0.18
 sky = SubResource("Sky_g040p")
-fog_mode = 1
-fog_light_color = Color(0.077533536, 0.234577, 0.36293864, 1)
-fog_light_energy = 5.22
-fog_density = 1.0
+sky_rotation = Vector3(0, 5.8014746, 0)
+fog_enabled = true
+fog_light_color = Color(0.4392157, 0.33333334, 0.36078432, 1)
+fog_light_energy = 0.24
+fog_density = 0.039
+fog_sky_affect = 0.0
 adjustment_enabled = true
 adjustment_brightness = 1.11
 adjustment_contrast = 1.055

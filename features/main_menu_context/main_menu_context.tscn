@@ -5,9 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://cmd3y6f6q646u" path="res://features/game_context/ps1_vertext_wobble_material_conversion/ps_1_convert_materials.tscn" id="2_i2nfw"]
 [ext_resource type="Material" uid="uid://d4book7tyfwd" path="res://features/game_context/ps1_vertext_wobble_material_conversion/ps1_base_vertex_wobble_material.tres" id="3_fd72r"]
 [ext_resource type="PackedScene" uid="uid://h5mhah0j0jrk" path="res://features/main_menu_context/module_main_menu/ui_main_menu.tscn" id="3_fhn8x"]
-[ext_resource type="Environment" uid="uid://byedr8q3jq8ba" path="res://resources/cruise_ship_environment_slightly_lighter.tres" id="4_fd72r"]
+[ext_resource type="Environment" uid="uid://b4k2qjobaqovx" path="res://features/main_menu_context/main_menu.tres" id="4_5a6b4"]
 [ext_resource type="PackedScene" uid="uid://7olf1dnl35ls" path="res://features/cutscene_context/boat_in_the_ocean_context/buoey.tscn" id="5_4ci0r"]
 [ext_resource type="AudioStream" uid="uid://3r51wi1clpri" path="res://assets/theme.wav" id="8_fd72r"]
+[ext_resource type="PackedScene" uid="uid://cjhd06aq31yxb" path="res://features/main_menu_context/blender/captains_room.glb" id="9_5a6b4"]
+[ext_resource type="PackedScene" uid="uid://c6gyvr8itwa4w" path="res://features/main_menu_context/blender/ss_bliss_exterior.glb" id="10_ct0fr"]
 
 [node name="MainMenuContext" type="Node3D" unique_id=219623861]
 script = ExtResource("1_00cx8")
@@ -18,10 +20,10 @@ ps1_shader_material = ExtResource("3_fd72r")
 
 [node name="menu_camera" type="Camera3D" parent="." unique_id=1173944592 groups=["player_camera"]]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.904217, 1.2686453, 3.754713)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1646011, 1.6437354, -0.16061193)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1065871017]
-environment = ExtResource("4_fd72r")
+environment = ExtResource("4_5a6b4")
 
 [node name="buoey" parent="." unique_id=7398299 instance=ExtResource("5_4ci0r")]
 unique_name_in_owner = true
@@ -132,3 +134,161 @@ unique_name_in_owner = true
 stream = ExtResource("8_fd72r")
 autoplay = true
 bus = &"Music"
+
+[node name="mesh_and_lights" type="Node3D" parent="." unique_id=1800983405]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -0.9200821, -23.313076, 34.15049)
+
+[node name="ss_bliss_exterior" parent="mesh_and_lights" unique_id=477080793 instance=ExtResource("10_ct0fr")]
+
+[node name="lights" type="Node3D" parent="mesh_and_lights/ss_bliss_exterior" unique_id=1371842706]
+transform = Transform3D(0.37523878, 0, 0.92692816, 0, 1, 0, -0.92692816, 0, 0.37523878, 5.0055537, 38.800602, -45.922775)
+
+[node name="funnel" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=1288655778]
+light_color = Color(0.73766696, 0.09190618, 0.3497666, 1)
+light_energy = 16.0
+omni_range = 6.885
+omni_attenuation = -0.771
+
+[node name="pool2" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=116912128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.500158, -13.879448, 1.2044783)
+light_color = Color(0.30705184, 0.3940132, 0.6598776, 1)
+light_energy = 16.0
+omni_range = 6.885
+omni_attenuation = -0.771
+
+[node name="pool" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=1036800781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.7612, -13.879448, 7.38245)
+light_color = Color(0.30705184, 0.3940132, 0.6598776, 1)
+light_energy = 16.0
+omni_range = 6.885
+omni_attenuation = -0.771
+
+[node name="front_housing" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=1145542710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.564384, -13.879448, 14.589532)
+light_color = Color(0.69760615, 0.15865558, 0.41918197, 1)
+light_energy = 16.0
+omni_range = 6.885
+omni_attenuation = -0.771
+
+[node name="front_housing2" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=755626112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.301605, -12.619293, 28.198515)
+light_color = Color(0.69760615, 0.15865558, 0.41918197, 1)
+light_energy = 16.0
+omni_range = 6.885
+omni_attenuation = -0.771
+
+[node name="front_housing3" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=1389105089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91.32848, -20.659424, 33.73876)
+light_color = Color(0.69760615, 0.15865558, 0.41918197, 1)
+light_energy = 16.0
+omni_range = 6.885
+omni_attenuation = -0.771
+
+[node name="front" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=38717486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.818016, -32.291904, 41.62853)
+light_color = Color(0.36063898, 0.44194078, 0.24797839, 1)
+light_energy = 16.0
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="back_pool" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=109928577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.790413, -14.441429, -10.029873)
+light_color = Color(0.30705184, 0.3940132, 0.6598776, 1)
+light_energy = 16.0
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="back_housing" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=868517999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.846535, -14.441429, -28.269478)
+light_color = Color(0.6900423, 0.18726406, 0.38349304, 1)
+light_energy = 16.0
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="side" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=1809097413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.293304, -27.644669, 1.5864868)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="side2" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=1300533215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5628281, -27.644669, 13.621969)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="side3" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=811536902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.658302, -27.644669, 25.046438)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="side4" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=884152768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.609104, -27.644669, 35.956654)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="side5" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=1926800889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.047585, -27.644669, 45.04019)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="side6" type="OmniLight3D" parent="mesh_and_lights/ss_bliss_exterior/lights" unique_id=1490841616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.79876, -27.644669, -11.16754)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="lights" type="Node3D" parent="mesh_and_lights" unique_id=1030759805]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.9200873, 23.313076, 34.15049)
+
+[node name="window_light" type="SpotLight3D" parent="mesh_and_lights/lights" unique_id=1944615997]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.77750194, 1.7855678, -7.4977126)
+light_color = Color(0.588115, 0.7204191, 0.9844598, 1)
+light_energy = 16.0
+spot_attenuation = 1.32
+spot_angle = 80.45
+
+[node name="console_light" type="SpotLight3D" parent="mesh_and_lights/lights" unique_id=82163154]
+transform = Transform3D(1, 0, 0, 0, 0.23210104, 0.97269166, 0, -0.97269166, 0.23210104, 1.6986657, 1.9558136, -1.1686696)
+light_color = Color(0.59607846, 0.54901963, 0.49411765, 1)
+light_energy = 4.064
+spot_range = 0.751
+
+[node name="back_light" type="SpotLight3D" parent="mesh_and_lights/lights" unique_id=1668591218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4362569, 0.12894547)
+light_color = Color(0.68291986, 0.4650408, 0.5780975, 1)
+light_energy = 7.356
+spot_range = 2.196
+
+[node name="console_light2" type="SpotLight3D" parent="mesh_and_lights/lights" unique_id=1016416351]
+transform = Transform3D(1, 0, 0, 0, 0.23210104, 0.97269166, 0, -0.97269166, 0.23210104, -1.2323697, 1.8296769, -3.2414625)
+light_color = Color(0.59607846, 0.54901963, 0.49411765, 1)
+light_energy = 2.192
+spot_range = 1.352
+spot_angle = 57.12
+
+[node name="console_light3" type="SpotLight3D" parent="mesh_and_lights/lights" unique_id=618377224]
+transform = Transform3D(1, 0, 0, 0, 0.23210104, 0.97269166, 0, -0.97269166, 0.23210104, -3.69582, 1.8296769, -3.2414625)
+light_color = Color(0.59607846, 0.54901963, 0.49411765, 1)
+light_energy = 2.192
+spot_range = 1.352
+spot_angle = 57.12
+
+[node name="console_light4" type="SpotLight3D" parent="mesh_and_lights/lights" unique_id=1053823345]
+transform = Transform3D(1, 0, 0, 0, 0.23210104, 0.97269166, 0, -0.97269166, 0.23210104, 1.2791871, 1.9558136, -2.935994)
+light_color = Color(0.59607846, 0.54901963, 0.49411765, 1)
+light_energy = 4.064
+spot_range = 1.093
+spot_angle = 53.62
+
+[node name="captains_room" parent="mesh_and_lights" unique_id=1077279143 instance=ExtResource("9_5a6b4")]
+transform = Transform3D(-1.07284414e-07, 0, -1, 0, 1, 0, 1, 0, -1.07284414e-07, -1.9920075, 23.313076, 35.95079)

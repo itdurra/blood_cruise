@@ -1,20 +1,10 @@
 [gd_scene format=3 uid="uid://6b8tpd5kwh0a"]
 
 [ext_resource type="Script" uid="uid://c2xja06nlab4s" path="res://features/cutscene_context/exterior_ss_bliss/cruise_ship_exterior.gd" id="1_3kexo"]
-[ext_resource type="Environment" uid="uid://bops4oejgmp2w" path="res://resources/cruise_ship_exterior_morning.tres" id="1_hx106"]
-[ext_resource type="Material" uid="uid://cehmcs6wb3f1q" path="res://features/cutscene_context/exterior_ss_bliss/sky_background.tres" id="2_5cu2y"]
+[ext_resource type="Environment" uid="uid://thf8feh263bm" path="res://features/cutscene_context/exterior_ss_bliss/exterior_ss_bliss_cutscene.tres" id="2_5cu2y"]
 [ext_resource type="PackedScene" uid="uid://gmtcjkyg3o7x" path="res://features/exploration_context/blender/ss_bliss_exterior.glb" id="2_hx106"]
-[ext_resource type="Material" uid="uid://hii7nqbuiup2" path="res://features/cutscene_context/exterior_ss_bliss/moon_star.tres" id="3_3kexo"]
 [ext_resource type="Theme" uid="uid://c1rtod0jeipel" path="res://resources/horror_ui_theme.tres" id="3_sn1v8"]
 [ext_resource type="AudioStream" uid="uid://biase4hv68jah" path="res://assets/mood_1.ogg" id="7_nxdfo"]
-
-[sub_resource type="QuadMesh" id="QuadMesh_7jox1"]
-size = Vector2(400, 200)
-
-[sub_resource type="SphereMesh" id="SphereMesh_5urrk"]
-radius = 1.962
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_7jox1"]
 
 [sub_resource type="Animation" id="Animation_3kexo"]
 length = 0.001
@@ -57,42 +47,17 @@ _data = {
 script = ExtResource("1_3kexo")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1942291481]
-environment = ExtResource("1_hx106")
+environment = ExtResource("2_5cu2y")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=334510084]
 transform = Transform3D(0.9929655, 0, -0.11840397, 0, 1, 0, 0.11840397, 0, 0.9929655, 0, 0, 0)
-light_color = Color(0.13692442, 0.19846407, 0.041198075, 1)
-
-[node name="stage" type="Node3D" parent="." unique_id=964684836]
-transform = Transform3D(0.99999964, 0, 0, 0, 0.9999999, 0, 0, 0, 1.0000001, -11.523163, 0.710186, -127.41831)
-
-[node name="background" type="MeshInstance3D" parent="stage" unique_id=793312733]
-transform = Transform3D(1, 3.7252903e-09, 0, -3.7252903e-09, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("QuadMesh_7jox1")
-surface_material_override/0 = ExtResource("2_5cu2y")
-
-[node name="moon" type="MeshInstance3D" parent="stage" unique_id=1201463354]
-transform = Transform3D(0.9988419, -2.103105e-09, -0.048113447, -0.04811341, -4.3660766e-08, -0.9988421, 0, 0.9999998, -4.371139e-08, 67.86827, 21.166845, 49.92684)
-mesh = SubResource("SphereMesh_5urrk")
-surface_material_override/0 = ExtResource("3_3kexo")
-
-[node name="star" type="MeshInstance3D" parent="stage" unique_id=503892746]
-transform = Transform3D(0.09988423, -2.1031053e-10, -0.004811344, -0.004811343, -4.3660773e-09, -0.099884205, 0, 0.099999994, -4.3711386e-09, -20.148884, 7.8512926, 69.132706)
-mesh = SubResource("SphereMesh_5urrk")
-surface_material_override/0 = ExtResource("3_3kexo")
-
-[node name="star2" type="MeshInstance3D" parent="stage" unique_id=1273306685]
-transform = Transform3D(0.19976845, -4.2062107e-10, -0.009622688, -0.009622686, -8.7321546e-09, -0.19976841, 0, 0.19999999, -8.742277e-09, 42.971497, 26.921637, 44.26552)
-mesh = SubResource("SphereMesh_5urrk")
-surface_material_override/0 = ExtResource("3_3kexo")
-
-[node name="star3" type="MeshInstance3D" parent="stage" unique_id=1498448665]
-transform = Transform3D(0.09988423, -2.1031053e-10, -0.004811344, -0.004811343, -4.3660773e-09, -0.099884205, 0, 0.099999994, -4.3711386e-09, -59.464924, 6.8791175, 62.56315)
-mesh = SubResource("SphereMesh_5urrk")
-surface_material_override/0 = ExtResource("3_3kexo")
+light_color = Color(0.9630229, 0.5019185, 0.78358096, 1)
+light_energy = 16.0
+light_specular = 2.119
+sky_mode = 1
 
 [node name="ss_bliss_exterior" parent="." unique_id=556457728 instance=ExtResource("2_hx106")]
-transform = Transform3D(0.09062065, -0.005618916, -0.49168727, -0.0018054553, 0.4999603, -0.00604621, 0.491716, 0.0028712503, 0.09059324, -2.7577305, -29.231926, -58.78666)
+transform = Transform3D(-0.4993442, -0.0021117397, -0.025511608, -0.001805455, 0.49996027, -0.0060462095, 0.025535032, -0.0059461617, -0.49931216, 27.94234, -29.231926, -26.916252)
 
 [node name="lights" type="Node3D" parent="ss_bliss_exterior" unique_id=1319094320]
 transform = Transform3D(0.37523878, 0, 0.92692816, 0, 1, 0, -0.92692816, 0, 0.37523878, 5.005554, 38.800602, -45.922775)
@@ -186,10 +151,8 @@ light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
 light_energy = 13.575
 omni_range = 10.913
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ss_bliss_exterior" unique_id=714656802]
-mesh = SubResource("PlaneMesh_7jox1")
-
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2137763557]
+transform = Transform3D(-0.13078138, 0, -0.9914112, 0, 1, 0, 0.9914112, 0, -0.13078138, -30.700073, 0, -31.870407)
 
 [node name="Control" type="Control" parent="." unique_id=1373122922]
 layout_mode = 3
@@ -209,7 +172,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="Control/MarginContainer" unique_id=137433627]
-self_modulate = Color(1, 1, 1, 0.5176471)
+self_modulate = Color(1, 1, 1, 0.7137255)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4

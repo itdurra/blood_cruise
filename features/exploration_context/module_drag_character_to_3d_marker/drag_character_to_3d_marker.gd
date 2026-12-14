@@ -1,5 +1,7 @@
 class_name DragCharacterTo3DMarker extends Node
 
+@export var time_to_drag: float = 1.3
+
 var t: Tween
 var player_char
 
@@ -26,5 +28,5 @@ func drag_character() -> void:
 	t.set_trans(Tween.TRANS_CUBIC)
 	t.set_ease(Tween.EASE_IN_OUT)
 	t.set_parallel()
-	t.tween_property(player_char, "global_position", self.global_position, 1.3)
-	t.tween_property(player_cam_local, "global_rotation", self.global_rotation, 1.3)
+	t.tween_property(player_char, "global_position", self.global_position, time_to_drag)
+	t.tween_property(player_cam_local, "global_rotation", self.global_rotation, time_to_drag)

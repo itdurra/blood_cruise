@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bl7g4ery5i3oy" path="res://features/exploration_context/module_interactable/module_throwable/module_throwable_heads/throwable_head.gd" id="1_xsugt"]
 [ext_resource type="PackedScene" uid="uid://dqsktjn4cqnnk" path="res://features/exploration_context/module_interactable/ui_interactable.tscn" id="2_5m2wr"]
-[ext_resource type="PackedScene" uid="uid://dr6xu6ncqiba8" path="res://features/exploration_context/blender/sick_guy_head.glb" id="3_5m2wr"]
+[ext_resource type="PackedScene" uid="uid://dr6xu6ncqiba8" path="res://features/exploration_context/module_interactable/module_throwable/blender/sick_guy_head.glb" id="3_5m2wr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xwok8"]
 size = Vector3(0.24389648, 0.27526855, 0.26800537)

@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://cghmujqmgijx2"]
-
-[ext_resource type="Texture2D" uid="uid://bylnb2bin5vd4" path="res://features/cutscene_context/exterior_ss_bliss/wake.png" id="1_tj5wh"]
-
-[resource]
-transparency = 1
-shading_mode = 0
-albedo_color = Color(0.17785347, 0.17785347, 0.17785347, 1)
-albedo_texture = ExtResource("1_tj5wh")

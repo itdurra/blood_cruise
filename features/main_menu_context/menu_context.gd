@@ -5,7 +5,6 @@ signal start_game_requested
 @onready var ui_main_menu: UIMainMenu = %ui_main_menu
 @onready var ui_settings_menu: UISettingsMenu = %ui_settings_menu
 @onready var menu_camera: Camera3D = %menu_camera
-@onready var buoey: Buoey = %buoey
 @onready var ps1_convert_materials: Node = %ps1_convert_materials
 @onready var menu_theme: AudioStreamPlayer = %menu_theme
 
@@ -31,9 +30,6 @@ func setup() -> void:
 	
 	#hide settings show main menu
 	self.handle_show_main_menu()
-
-	#cutscene prop
-	self._mount_buoey()
 
 	#audio
 	menu_theme.play()
@@ -62,11 +58,6 @@ func mount_ps1_convert_materials() -> void:
 	ps1_convert_materials.build()
 	ps1_convert_materials.bind_dependencies(player_data, self)
 	ps1_convert_materials.setup()
-
-func _mount_buoey() -> void:
-	buoey.build()
-	buoey.bind_dependencies()
-	buoey.setup()
 
 func update_camera_fov() -> void:
 	menu_camera.fov = player_data.get_camera_fov()

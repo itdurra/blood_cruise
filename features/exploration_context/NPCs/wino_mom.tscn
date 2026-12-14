@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bdbgaow4v0ry3"]
 
-[ext_resource type="PackedScene" uid="uid://lmqp4j3t60l1" path="res://features/exploration_context/blender/wino_mom.glb" id="1_ko6ea"]
+[ext_resource type="PackedScene" uid="uid://lmqp4j3t60l1" path="res://features/exploration_context/NPCs/blender/wino_mom.glb" id="1_ko6ea"]
 [ext_resource type="AnimationLibrary" uid="uid://dkwmee8o1fxqo" path="res://resources/anim_library.res" id="2_vmose"]
-[ext_resource type="PackedScene" uid="uid://c04vmwvoawt2y" path="res://features/exploration_context/blender/wine_bottle.glb" id="3_wxsx0"]
+[ext_resource type="PackedScene" uid="uid://c04vmwvoawt2y" path="res://features/exploration_context/NPCs/blender/wine_bottle.glb" id="3_wxsx0"]
 [ext_resource type="Script" uid="uid://c2uiyy5sy8c8k" path="res://features/exploration_context/NPCs/wino_mom.gd" id="4_jajlg"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o2r1j"]

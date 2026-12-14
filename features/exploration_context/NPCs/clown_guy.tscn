@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vi51ch6bor7"]
 
-[ext_resource type="PackedScene" uid="uid://dka04sncd1us4" path="res://features/exploration_context/blender/clown_guy.glb" id="1_2sra2"]
+[ext_resource type="PackedScene" uid="uid://dka04sncd1us4" path="res://features/exploration_context/NPCs/blender/clown_guy.glb" id="1_2sra2"]
 [ext_resource type="AnimationLibrary" uid="uid://mp36mibvl7fu" path="res://resources/anim_library_cont.res" id="2_7f56g"]
 [ext_resource type="Script" uid="uid://g1b2kmfpr52q" path="res://features/exploration_context/NPCs/clown_guy.gd" id="2_ic3o3"]
 

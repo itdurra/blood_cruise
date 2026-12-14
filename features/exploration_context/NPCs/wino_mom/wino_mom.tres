@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ojrkh8obip26"]
+
+[ext_resource type="Texture2D" uid="uid://b4lde82o11d16" path="res://features/exploration_context/NPCs/wino_mom/F_NPC_skirt_wino_mom_baked.png" id="1_wo1td"]
+
+[resource]
+albedo_texture = ExtResource("1_wo1td")

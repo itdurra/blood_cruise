@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dq81wssb54h20"]
+
+[ext_resource type="Script" uid="uid://cljqo23884jsd" path="res://features/exploration_context/middleware_interactable_dialogue/middleware_jumpscare_dialogue/jumpscare_npc_dialogue.gd" id="1_f27fy"]
+[ext_resource type="PackedScene" uid="uid://bqwl8ymn7kcai" path="res://features/exploration_context/module_drag_character_to_3d_marker/drag_character_to_3d_marker.tscn" id="2_rbuc5"]
+[ext_resource type="AudioStream" uid="uid://bmguwvobkoybv" path="res://features/exploration_context/middleware_interactable_dialogue/middleware_jumpscare_dialogue/jumpscare.wav" id="3_vj4s0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dk1ng"]
+size = Vector3(2.7356513, 2.7908554, 0.70107174)
+
+[node name="jumpscare_npc_dialogue" type="Node3D" unique_id=537231825]
+script = ExtResource("1_f27fy")
+
+[node name="marker" parent="." unique_id=377953588 instance=ExtResource("2_rbuc5")]
+unique_name_in_owner = true
+time_to_drag = 0.1
+
+[node name="DEBUG_CAMERA" type="Camera3D" parent="marker" unique_id=1704220326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.551, 0)
+
+[node name="area_trigger" type="Area3D" parent="." unique_id=1621723535]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06563932, 0)
+collision_layer = 2
+collision_mask = 4
+
+[node name="collision" type="CollisionShape3D" parent="area_trigger" unique_id=923473685]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, 0.015941262, 1.2494318, -0.09578085)
+shape = SubResource("BoxShape3D_dk1ng")
+disabled = true
+
+[node name="ui_interactable" type="Control" parent="." unique_id=1209688000]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="audio" type="AudioStreamPlayer" parent="." unique_id=985482982]
+unique_name_in_owner = true
+stream = ExtResource("3_vj4s0")
+bus = &"SFX"

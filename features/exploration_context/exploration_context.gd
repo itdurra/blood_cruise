@@ -39,9 +39,9 @@ func setup() -> void:
 	self._mount_audio()
 
 	#handle quests and random interactions
-	self.mount_quest_manager()
+	self._mount_quest_manager()
 	self._mount_random_interactables()
-	self.mount_npc_manager()
+	self._mount_npc_manager()
 
 func _mount_final_standoff() -> void:
 	final_standoff.build()
@@ -53,15 +53,14 @@ func _mount_final_standoff() -> void:
 	#TODO: remove this for testing
 	final_standoff.trigger_final_standoff_cutscene()
 
-
 #mount npc animation player/handler
-func mount_npc_manager() -> void:
+func _mount_npc_manager() -> void:
 	npc_manager.build()
 	npc_manager.bind_dependencies()
 	npc_manager.setup()
 
 #mount quest manager, and downstream quests/interactions
-func mount_quest_manager() -> void:
+func _mount_quest_manager() -> void:
 	quest_manager.build()
 	quest_manager.bind_dependencies(
 		player,
@@ -103,7 +102,7 @@ func _mount_player() -> void:
 func _mount_dialogue_module(dialogue_res_local: DialogueResource) -> void:
 	self._show_dialogue_module()
 	ui_dialogue.build()
-	ui_dialogue.bind_dependencies(dialogue_res_local)
+	ui_dialogue.bind_dependencies(dialogue_res_local, player_data)
 	ui_dialogue.setup()
 
 func _hide_dialogue_module(enable_player: bool = true) -> void:

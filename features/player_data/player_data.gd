@@ -1,10 +1,9 @@
 class_name PlayerData extends Resource
 
 #game data
-@export var narced_on_fish_guy: bool = false
-@export var narced_on_wino_mom: bool = false
-@export var narced_on_frat_guy: bool = false
-@export var perfect_surveys: bool = false
+@export var perfect_survey_fish_guy: bool = false
+@export var perfect_survey_wino_mom: bool = false
+@export var perfect_survey_frat_guy: bool = false
 
 #display_settings
 @export var display: int = 0
@@ -14,7 +13,7 @@ class_name PlayerData extends Resource
 #game_settings
 @export var camera_fov: float = 75
 @export var mouse_sens: float = .25
-@export var vertex_wobble: float = .5
+@export var vertex_wobble: float = .84
 #audio_settings
 @export var master_volume_slider: float = -20
 @export var music_volume_slider: float = -20
@@ -43,29 +42,31 @@ signal player_data_changed
 
 #getter/setters
 
-func get_narced_on_fish_guy() -> bool:
-	return narced_on_fish_guy
+func get_perfect_survey_fish_guy() -> bool:
+	return perfect_survey_fish_guy
 
-func set_narced_on_fish_guy(value_local: bool) -> void:
-	narced_on_fish_guy = value_local
+func set_perfect_survey_fish_guy(value_local: bool) -> void:
+	perfect_survey_fish_guy = value_local
 
-func get_narced_on_wino_mom() -> bool:
-	return narced_on_wino_mom
+func get_perfect_survey_wino_mom() -> bool:
+	return perfect_survey_wino_mom
 
-func set_narced_on_wino_mom(value_local: bool) -> void:
-	narced_on_wino_mom = value_local
+func set_perfect_survey_wino_mom(value_local: bool) -> void:
+	perfect_survey_wino_mom = value_local
 
-func get_narced_on_frat_guy() -> bool:
-	return narced_on_frat_guy
+func get_perfect_survey_frat_guy() -> bool:
+	return perfect_survey_frat_guy
 
-func set_narced_on_frat_guy(value_local: bool) -> void:
-	narced_on_frat_guy = value_local
+func set_perfect_survey_frat_guy(value_local: bool) -> void:
+	perfect_survey_frat_guy = value_local
 
+#convienience method for all surveys perfect
 func get_perfect_surveys() -> bool:
-	return perfect_surveys
-
-func set_perfect_surveys(value_local: bool) -> void:
-	perfect_surveys = value_local
+	return (
+		perfect_survey_fish_guy 
+		&& perfect_survey_wino_mom 
+		&& perfect_survey_fish_guy
+	)
 
 func get_display() -> int:
 	return display

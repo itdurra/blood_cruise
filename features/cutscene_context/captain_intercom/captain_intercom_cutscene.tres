@@ -1,0 +1,24 @@
+[gd_resource type="Environment" format=3 uid="uid://d05dwwivoxj5r"]
+
+[ext_resource type="Texture2D" uid="uid://0td3r4syy2x3" path="res://resources/03_Moonlit_Night_equirect_2048x1024.png" id="1_krm5b"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7jox1"]
+panorama = ExtResource("1_krm5b")
+energy_multiplier = 2.57
+
+[sub_resource type="Sky" id="Sky_g040p"]
+sky_material = SubResource("PanoramaSkyMaterial_7jox1")
+
+[resource]
+background_mode = 2
+background_energy_multiplier = 0.87
+sky = SubResource("Sky_g040p")
+sky_rotation = Vector3(0, 5.8014746, 0)
+fog_enabled = true
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 0.0266
+fog_sky_affect = 0.298
+adjustment_enabled = true
+adjustment_brightness = 1.11
+adjustment_contrast = 1.055
+adjustment_saturation = 1.13

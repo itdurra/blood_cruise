@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3 uid="uid://bf4j51rbv8t1g"]
+
+[ext_resource type="Script" uid="uid://6fyvtqw5a2c6" path="res://features/exploration_context/module_dialogue/dialogue_resource.gd" id="1_0j1pt"]
+
+[resource]
+script = ExtResource("1_0j1pt")
+character_names = Array[String](["Captain", "Captain", "Brad", "Captain", "Brad", "Captain", "Captain", "Captain", "Brad", "Captain", "Captain"])
+dialogues = Array[String](["You see this ass Mr. Boileux.", "A real seamen's ass.", "I can come back later", "No Mr. Boileux, I have you right where I want you.", "Is that blood? What have you done?", "Theses guests behave like animals.", "You helped me locate the worst ones.", "They are waiting for us up above.", "What are you talking about?", "Get your head in the game. I'm going to kill you.", "Now RUN."])
+voice_lines = Array[AudioStreamOggVorbis]([null, null, null, null, null, null, null, null, null, null, null])
+anim_names = Array[String](["", "", "", "", "", "", "", "", "", "", ""])
+face_anim_names = Array[String](["", "", "", "", "", "", "", "", "", "", ""])
+metadata/_custom_type_script = "uid://6fyvtqw5a2c6"

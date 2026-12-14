@@ -23,8 +23,16 @@ func bind_dependencies() -> void:
 
 func setup() -> void:
 	if optional_starter_anim != "":
-		#write this out became play anim method needs NPC to be active
 		play_anim(optional_starter_anim, true)
+
+	anim_player.connect("animation_finished", _animation_finished)
+
+#when anim is finished go to default idle anim
+func _animation_finished(_anim_name_local: String ) -> void:
+	if optional_idle_anim == "":
+		return
+
+	self.play_anim(optional_idle_anim)
 
 #for enabling animations of NPC
 func set_active() -> void:

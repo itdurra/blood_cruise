@@ -6,6 +6,7 @@
 render_priority = 0
 shader = ExtResource("1_chb6k")
 shader_parameter/affine_mapping = false
+shader_parameter/emission_enabled = false
 shader_parameter/alpha_scissor = 0.5010000237975
-shader_parameter/jitter = 0.882000041895
+shader_parameter/jitter = 0.8400000399
 shader_parameter/resolution = Vector2i(854, 480)

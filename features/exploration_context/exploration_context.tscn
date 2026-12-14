@@ -2,86 +2,67 @@
 
 [ext_resource type="Script" uid="uid://ckga5i4xlb365" path="res://features/exploration_context/exploration_context.gd" id="1_gs3yc"]
 [ext_resource type="PackedScene" uid="uid://bygk7rg7rfygh" path="res://features/exploration_context/prefab_final_standoff/final_standoff.tscn" id="2_ne13c"]
-[ext_resource type="Resource" uid="uid://h6nq6x64cpq2" path="res://features/exploration_context/module_dialogue/dialogue_resources/fish_guy.tres" id="3_6pqgb"]
+[ext_resource type="Resource" uid="uid://h6nq6x64cpq2" path="res://features/exploration_context/module_dialogue/dialogue_resources/fish_guy/fish_guy.tres" id="3_6pqgb"]
 [ext_resource type="Script" uid="uid://dtchimvy1haj6" path="res://features/exploration_context/module_light_manager/light_manager.gd" id="3_oekra"]
 [ext_resource type="PackedScene" uid="uid://2aftofaul7u4" path="res://features/exploration_context/module_player3D/player.tscn" id="3_r63nq"]
 [ext_resource type="Script" uid="uid://bq22mcacgeyy2" path="res://features/exploration_context/NPCs/npc_manager.gd" id="4_gp6ft"]
 [ext_resource type="PackedScene" uid="uid://b4rcmg0h7xad6" path="res://features/exploration_context/module_dialogue/ui_dialogue.tscn" id="6_ijygs"]
-[ext_resource type="PackedScene" uid="uid://g3hswjufwa84" path="res://features/exploration_context/blender/door.glb" id="6_scb8x"]
 [ext_resource type="PackedScene" uid="uid://7ho3hl0yxx0p" path="res://features/exploration_context/NPCs/crewmembers.tscn" id="7_l0k3c"]
 [ext_resource type="PackedScene" uid="uid://cf3tk5d54hh4a" path="res://features/exploration_context/NPCs/chad_jackson.tscn" id="8_3jkh6"]
 [ext_resource type="Environment" uid="uid://botyvsetr4ros" path="res://resources/cruise_ship_environment.tres" id="8_8vwsg"]
+[ext_resource type="PackedScene" uid="uid://cwmh2hk8yjsgu" path="res://features/exploration_context/NPCs/fish_guy.tscn" id="8_e6wtv"]
 [ext_resource type="PackedScene" uid="uid://ral8r487aaiy" path="res://features/exploration_context/module_ui_message/ui_quest.tscn" id="8_scb8x"]
-[ext_resource type="PackedScene" uid="uid://ck7lx0mouf44s" path="res://resources/zombie/zombie_guy.tscn" id="10_gp6ft"]
+[ext_resource type="PackedScene" uid="uid://bfvk8lsg1w2rc" path="res://features/exploration_context/NPCs/boomer.tscn" id="9_1bcul"]
 [ext_resource type="Resource" uid="uid://qkwauewumrii" path="res://features/exploration_context/module_quests/quests/StartingQuest.tres" id="10_jj7he"]
+[ext_resource type="PackedScene" uid="uid://bb66lxa0rol24" path="res://features/exploration_context/NPCs/malaya_santiago_pants_rigged.tscn" id="10_lhoaf"]
 [ext_resource type="Resource" uid="uid://csne7n5uxxsel" path="res://features/exploration_context/module_quests/quests/FishGuyQuest.tres" id="11_1k85v"]
-[ext_resource type="Resource" uid="uid://cxfccvob247u" path="res://features/exploration_context/module_dialogue/dialogue_resources/boss.tres" id="11_5rl2h"]
-[ext_resource type="PackedScene" uid="uid://bsgahwc8dmmsl" path="res://resources/wino_mom/wino_mom.tscn" id="11_ne13c"]
+[ext_resource type="Resource" uid="uid://cxfccvob247u" path="res://features/exploration_context/module_dialogue/dialogue_resources/boss/boss_find_the_break_room.tres" id="11_5rl2h"]
+[ext_resource type="PackedScene" uid="uid://bsgahwc8dmmsl" path="res://features/exploration_context/NPCs/wino_mom/wino_mom.tscn" id="11_ne13c"]
+[ext_resource type="PackedScene" uid="uid://pxcm31dereg2" path="res://features/exploration_context/NPCs/captain_cruz.tscn" id="11_o6pbf"]
 [ext_resource type="Resource" uid="uid://dggkeo2hdp4cv" path="res://features/exploration_context/module_quests/quests/FamilyQuest.tres" id="12_0mk7v"]
+[ext_resource type="PackedScene" uid="uid://buw5hicqbe5vr" path="res://features/exploration_context/module_window_pane/window_view.tscn" id="12_e6wtv"]
 [ext_resource type="PackedScene" uid="uid://b5cobfbyj2y6e" path="res://features/exploration_context/blender/ss_bliss.glb" id="12_gp6ft"]
 [ext_resource type="PackedScene" uid="uid://bvbaqqbgryujm" path="res://features/exploration_context/module_door/passenger_door.tscn" id="12_ngw8m"]
-[ext_resource type="Resource" uid="uid://nwsb4fixxni0" path="res://features/exploration_context/module_dialogue/dialogue_resources/family.tres" id="12_p4kl2"]
+[ext_resource type="Resource" uid="uid://nwsb4fixxni0" path="res://features/exploration_context/module_dialogue/dialogue_resources/wino_mom/family.tres" id="12_p4kl2"]
 [ext_resource type="PackedScene" uid="uid://bvvjpnm8fhkig" path="res://features/exploration_context/module_interactable/module_interactable_circuit_box/interactable_circuit_box.tscn" id="14_ngw8m"]
-[ext_resource type="Resource" uid="uid://c4v517bnnrvth" path="res://features/exploration_context/module_dialogue/dialogue_resources/boss_return_from_fish_guy.tres" id="15_pttga"]
+[ext_resource type="Resource" uid="uid://c4v517bnnrvth" path="res://features/exploration_context/module_dialogue/dialogue_resources/boss/boss_return_from_fish_guy.tres" id="15_pttga"]
 [ext_resource type="Resource" uid="uid://dqwu1pn4hgg42" path="res://features/exploration_context/module_quests/quests/ReturnFromFishGuyQuest.tres" id="16_m33fs"]
 [ext_resource type="Resource" uid="uid://brha4qhgyanhb" path="res://features/exploration_context/module_quests/quests/ReturnFromFamilyQuest.tres" id="20_3jkh6"]
 [ext_resource type="Resource" uid="uid://dllw1dfh6hjm4" path="res://features/exploration_context/module_quests/quests/TurnOnLights.tres" id="20_e6wtv"]
+[ext_resource type="Resource" uid="uid://dw1ij6hviijcy" path="res://features/exploration_context/module_quests/quests/BoomerJumpscareBeforeFamilyQuest.tres" id="22_gp6ft"]
 [ext_resource type="Resource" uid="uid://5xvx6yfs58y6" path="res://features/exploration_context/module_quests/quests/PartyQuest.tres" id="23_nsmfo"]
 [ext_resource type="Resource" uid="uid://c4nnpmfra6tm3" path="res://features/exploration_context/module_quests/quests/ReturnFromPartyQuest.tres" id="24_ngw8m"]
-[ext_resource type="Resource" uid="uid://b2xfrp8klhbfb" path="res://features/exploration_context/module_dialogue/dialogue_resources/party.tres" id="34_i87lw"]
+[ext_resource type="Resource" uid="uid://biadkv0sn4kfw" path="res://features/exploration_context/module_quests/quests/EmployeeJumpscareBeforePartyQuest.tres" id="24_o6pbf"]
+[ext_resource type="Resource" uid="uid://b2xfrp8klhbfb" path="res://features/exploration_context/module_dialogue/dialogue_resources/frat_guy/party.tres" id="34_i87lw"]
 [ext_resource type="PackedScene" uid="uid://d1db71wqfgeur" path="res://features/exploration_context/module_audio_custom_player/audio_custom_player.tscn" id="36_frual"]
-[ext_resource type="Resource" uid="uid://bk721e6p634ue" path="res://features/exploration_context/module_dialogue/dialogue_resources/clown.tres" id="36_oekra"]
-[ext_resource type="Resource" uid="uid://bhw1ypl1gnd7l" path="res://features/exploration_context/module_dialogue/dialogue_resources/boss_return_from_party.tres" id="37_e6wtv"]
+[ext_resource type="Resource" uid="uid://bhw1ypl1gnd7l" path="res://features/exploration_context/module_dialogue/dialogue_resources/boss/boss_over_the_intercom.tres" id="37_e6wtv"]
 [ext_resource type="PackedScene" uid="uid://26480dd1n3nx" path="res://features/exploration_context/module_interactable/module_interactable_lamp/interactable_lamp.tscn" id="37_nsmfo"]
-[ext_resource type="PackedScene" uid="uid://catwaybqb6uue" path="res://features/exploration_context/middleware_interactable_dialogue/module_interactable_radio/interactable_radio.tscn" id="40_ne13c"]
+[ext_resource type="PackedScene" uid="uid://catwaybqb6uue" path="res://features/exploration_context/middleware_interactable_dialogue/middleware_interactable_radio/interactable_radio.tscn" id="40_ne13c"]
 [ext_resource type="Script" uid="uid://dqyuxr2mebjpo" path="res://features/exploration_context/module_quests/quest_manager.gd" id="42_gp6ft"]
+[ext_resource type="Resource" uid="uid://cg0xlpbery11c" path="res://features/exploration_context/module_dialogue/dialogue_resources/boomer_jumpscare.tres" id="42_qnndq"]
 [ext_resource type="PackedScene" uid="uid://curru82si5smq" path="res://features/exploration_context/middleware_interactable_dialogue/interactable_dialogue.tscn" id="43_gp6ft"]
 [ext_resource type="Script" uid="uid://bocas4j4yvptv" path="res://features/exploration_context/module_quests/quest.gd" id="43_ne13c"]
-[ext_resource type="Resource" uid="uid://djfv0ntmwjp2o" path="res://features/exploration_context/module_dialogue/dialogue_resources/boss_return_from_family.tres" id="45_lhoaf"]
+[ext_resource type="Resource" uid="uid://bwbadw014b0qg" path="res://features/exploration_context/module_dialogue/dialogue_resources/malaya_jumpscare.tres" id="44_ne13c"]
+[ext_resource type="Resource" uid="uid://djfv0ntmwjp2o" path="res://features/exploration_context/module_dialogue/dialogue_resources/boss/boss_return_from_family.tres" id="45_lhoaf"]
+[ext_resource type="PackedScene" uid="uid://crh2i754llaao" path="res://features/exploration_context/middleware_interactable_dialogue/middleware_jumpscare_dialogue/joe_houser_jumpscare/joe_houser_jumpscare.tscn" id="47_2uvm6"]
+[ext_resource type="PackedScene" uid="uid://dnesqwj6h0jg2" path="res://features/exploration_context/middleware_interactable_dialogue/middleware_jumpscare_dialogue/malaya_santiago_jumpscare/malaya_santiago_jumpscare.tscn" id="48_b40k6"]
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_ngw8m"]
+size = Vector3(24.449223, 0.088617325, 36.02466)
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_e6wtv"]
+size = Vector3(24.449223, 0.088617325, 36.02466)
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_5hnri"]
+size = Vector3(24.449223, 0.088617325, 36.02466)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_7jox1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jox1"]
-size = Vector3(2.6292725, 1.8319092, 1)
+size = Vector3(0.87187195, 1.8319092, 2.6538086)
 
 [sub_resource type="Animation" id="Animation_20uy2"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("door/door_008:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("door/door_004:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("door/door_001:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 3.1415925, 0)]
-}
 
 [sub_resource type="Animation" id="Animation_qnndq"]
 resource_name = "close_fish_guy_door"
@@ -196,133 +177,26 @@ _data = {
 &"open_wino_mom_door": SubResource("Animation_yfn1m")
 }
 
-[sub_resource type="Animation" id="Animation_pttga"]
-resource_name = "close_door_401"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("door/door_004:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, -1.7453293, 0), Vector3(0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_m33fs"]
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("door/door_001:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 2.1991148, 0), Vector3(0, 3.1415925, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_l0k3c"]
-
-[sub_resource type="Animation" id="Animation_1k85v"]
-length = 0.8
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("door/door_008:rotation")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, -1.7453293, 0), Vector3(0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_3jkh6"]
-
-[sub_resource type="Animation" id="Animation_i87lw"]
-
-[sub_resource type="Animation" id="Animation_2j8wc"]
-
-[sub_resource type="Animation" id="Animation_frual"]
-resource_name = "open_door_401"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("door/door_004:rotation")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -1.7453293, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_nsmfo"]
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("door/door_001:rotation")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 3.1415927, 0), Vector3(0, 2.1991148, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_ngw8m"]
-
-[sub_resource type="Animation" id="Animation_scb8x"]
-length = 0.8
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("door/door_008:rotation")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -1.7453293, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_e6wtv"]
-
-[sub_resource type="Animation" id="Animation_1bcul"]
-
-[sub_resource type="Animation" id="Animation_oekra"]
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_20uy2"]
-_data = {
-&"close_door_401": SubResource("Animation_pttga"),
-&"close_door_402": SubResource("Animation_m33fs"),
-&"close_door_403": SubResource("Animation_l0k3c"),
-&"close_door_404": SubResource("Animation_1k85v"),
-&"close_door_405": SubResource("Animation_3jkh6"),
-&"close_door_406": SubResource("Animation_i87lw"),
-&"close_door_407": SubResource("Animation_2j8wc"),
-&"open_door_401": SubResource("Animation_frual"),
-&"open_door_402": SubResource("Animation_nsmfo"),
-&"open_door_403": SubResource("Animation_ngw8m"),
-&"open_door_404": SubResource("Animation_scb8x"),
-&"open_door_405": SubResource("Animation_e6wtv"),
-&"open_door_406": SubResource("Animation_1bcul"),
-&"open_door_407": SubResource("Animation_oekra")
-}
-
 [node name="ExplorationContext" type="Node3D" unique_id=224082530]
 script = ExtResource("1_gs3yc")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=633985688]
+[node name="sea_environment" type="WorldEnvironment" parent="." unique_id=633985688]
 environment = ExtResource("8_8vwsg")
+
+[node name="occlusion_cullers" type="Node3D" parent="." unique_id=480173249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 17.18585, 4.583011)
+
+[node name="second_floor" type="OccluderInstance3D" parent="occlusion_cullers" unique_id=301641700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5232449, -6.1144347)
+occluder = SubResource("BoxOccluder3D_ngw8m")
+
+[node name="first_floor" type="OccluderInstance3D" parent="occlusion_cullers" unique_id=1392186203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.4116087, -6.1144347)
+occluder = SubResource("BoxOccluder3D_e6wtv")
+
+[node name="third_floor" type="OccluderInstance3D" parent="occlusion_cullers" unique_id=69692577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3044834, -6.1144347)
+occluder = SubResource("BoxOccluder3D_5hnri")
 
 [node name="light_manager" type="Node3D" parent="." unique_id=1943914228]
 unique_name_in_owner = true
@@ -472,11 +346,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -3.7523
 light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
 light_energy = 2.0
 
-[node name="fish_guy_light" type="OmniLight3D" parent="light_manager/deck_3" unique_id=2088050666]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, 3.2000494)
+[node name="hallway_light5" type="OmniLight3D" parent="light_manager/deck_3" unique_id=696776361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, 4.583011)
 light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
 light_energy = 2.0
-omni_range = 3.285
+omni_range = 3.0
+
+[node name="wino_mom_light" type="OmniLight3D" parent="light_manager/deck_3" unique_id=2088050666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, 0.40844238)
+light_color = Color(0.79607844, 0.7137255, 0.7372549, 1)
+light_energy = 3.0
+omni_range = 3.0
 
 [node name="hallway_light" type="OmniLight3D" parent="light_manager/deck_3" unique_id=35864021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505388, 14.540024, -15.238686)
@@ -551,10 +431,7 @@ omni_range = 2.0
 [node name="npc_manager" type="Node3D" parent="." unique_id=22501275 node_paths=PackedStringArray("npcs")]
 unique_name_in_owner = true
 script = ExtResource("4_gp6ft")
-npcs = [NodePath("zombie_guy"), NodePath("wino_mom"), NodePath("crewmembers"), NodePath("chad_jackson")]
-
-[node name="zombie_guy" parent="npc_manager" unique_id=1203819281 instance=ExtResource("10_gp6ft")]
-transform = Transform3D(0.032117676, 0, 1.1995701, 0, 1.1999999, 0, -1.1995701, 0, 0.032117676, -2.3448014, 13.0163965, 2.5513678)
+npcs = [NodePath("fish_guy"), NodePath("wino_mom"), NodePath("chad_jackson"), NodePath("crewmembers"), NodePath("joe_houser"), NodePath("malaya_santiago"), NodePath("captain_cruz")]
 
 [node name="wino_mom" parent="npc_manager" unique_id=1690780091 instance=ExtResource("11_ne13c")]
 transform = Transform3D(-0.07025498, 0, -0.9975291, 0, 1, 0, 0.9975291, 0, -0.07025498, 1.2162642, 15.826928, 0.05683583)
@@ -567,9 +444,30 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9
 optional_starter_anim = "idle_002"
 optional_idle_anim = "idle_002"
 
+[node name="fish_guy" parent="npc_manager" unique_id=416766280 instance=ExtResource("8_e6wtv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.36068, 12.965209, 2.6334164)
+
+[node name="joe_houser" parent="npc_manager" unique_id=1333112570 instance=ExtResource("9_1bcul")]
+transform = Transform3D(-0.60956323, 0, -0.91565967, 0, 1.1, 0, 0.91565967, 0, -0.60956323, -0.55718577, 15.807866, -9.853446)
+optional_starter_anim = "idle_slump_001"
+
+[node name="SpotLight3D" type="SpotLight3D" parent="npc_manager/joe_houser" unique_id=338060955]
+transform = Transform3D(1, 0, -1.7763568e-15, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.023935795, 1.8650675, -0.18839169)
+light_color = Color(0.789897, 0.52673286, 0.34180766, 1)
+light_energy = 11.929
+spot_range = 1.976
+
+[node name="malaya_santiago" parent="npc_manager" unique_id=1839350232 instance=ExtResource("10_lhoaf")]
+transform = Transform3D(-4.8082526e-08, 0, 1.1, 0, 1.1, 0, -1.1, 0, -4.8082526e-08, -6.6562667, 11.509845, -22.867521)
+optional_starter_anim = "idle_001"
+optional_idle_anim = "idle_001"
+
+[node name="captain_cruz" parent="npc_manager" unique_id=654825302 instance=ExtResource("11_o6pbf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4264542, 18.675072, 8.525251)
+
 [node name="player" parent="." unique_id=1141854583 instance=ExtResource("3_r63nq")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2927613, 10.723014, 0.17933035)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1755826, 10.204137, 3.0601094)
 sprint_mult = 4.0
 
 [node name="final_standoff" parent="." unique_id=1180918768 instance=ExtResource("2_ne13c")]
@@ -579,6 +477,17 @@ visible = false
 
 [node name="ss_bliss" parent="." unique_id=973366313 instance=ExtResource("12_gp6ft")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.097715, 0)
+
+[node name="windows" type="Node3D" parent="." unique_id=1812190804]
+
+[node name="window_view" parent="windows" unique_id=312224014 instance=ExtResource("12_e6wtv")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5024743, 14.369965, -18.390675)
+
+[node name="window_view2" parent="windows" unique_id=334507366 instance=ExtResource("12_e6wtv")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5024743, 17.258818, -18.390675)
+
+[node name="window_view3" parent="windows" unique_id=883430956 instance=ExtResource("12_e6wtv")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5024743, 20.082985, -18.390675)
 
 [node name="collision" type="Node3D" parent="." unique_id=1879605298]
 
@@ -591,7 +500,7 @@ shape = SubResource("WorldBoundaryShape3D_7jox1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.393036, 0.124601334, 4.0837774)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="collision/break_room_collision" unique_id=1541752315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20928955, 1.2578878, -0.8981893)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.044394, 11.011823, -7.401207)
 shape = SubResource("BoxShape3D_7jox1")
 
 [node name="doors" type="Node3D" parent="." unique_id=1988067033]
@@ -606,15 +515,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1274896, -2.8728828, -17.48
 [node name="frat_guy_door" parent="doors" unique_id=998046229 instance=ExtResource("12_ngw8m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.988567)
 
-[node name="door" parent="." unique_id=654221504 instance=ExtResource("6_scb8x")]
-visible = false
-
-[node name="door_001" parent="door" index="0" unique_id=1007672796]
-transform = Transform3D(-1.0438598, 0, 6.039832e-08, 0, 1.3294619, 0, -1.5761846e-07, 0, -0.4, -3.9030995, 1.3157427, 0.049513612)
-
-[node name="door_004" parent="door" index="3" unique_id=903840426]
-transform = Transform3D(1.0438598, 0, 0, 0, 1.3294618, 0, 0, 0, 0.4, -8.074687, 1.3127377, 9.051279)
-
 [node name="ui_dialogue" parent="." unique_id=1162346712 instance=ExtResource("6_ijygs")]
 unique_name_in_owner = true
 
@@ -625,7 +525,6 @@ visible = false
 [node name="anim_player" type="AnimationPlayer" parent="." unique_id=2092164824]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_37h0r")
-libraries/door_opening = SubResource("AnimationLibrary_20uy2")
 
 [node name="audio_custom_player" parent="." unique_id=595931109 instance=ExtResource("36_frual")]
 unique_name_in_owner = true
@@ -633,13 +532,25 @@ unique_name_in_owner = true
 [node name="quest_manager" type="Node" parent="." unique_id=768838886 node_paths=PackedStringArray("quests")]
 unique_name_in_owner = true
 script = ExtResource("42_gp6ft")
-quests = [NodePath("party_quest"), NodePath("return_from_party_quest"), NodePath("starting_quest"), NodePath("fish_guy_quest"), NodePath("return_from_fish_guy_quest"), NodePath("family_quest"), NodePath("return_from_family_quest"), NodePath("turn_on_lights")]
+quests = [NodePath("starting_quest"), NodePath("fish_guy_quest"), NodePath("malaya_santiago_jumpscare"), NodePath("return_from_fish_guy_quest"), NodePath("joe_houser_jumpscare"), NodePath("family_quest"), NodePath("return_from_family_quest"), NodePath("turn_on_lights"), NodePath("party_quest"), NodePath("return_from_party_quest")]
 metadata/_custom_type_script = "uid://dqyuxr2mebjpo"
 
 [node name="starting_quest" type="Node" parent="quest_manager" unique_id=578477027 node_paths=PackedStringArray("interaction")]
 script = ExtResource("43_ne13c")
 quest_res = ExtResource("10_jj7he")
 interaction = NodePath("../../quest_interactables/radio_intro")
+metadata/_custom_type_script = "uid://bocas4j4yvptv"
+
+[node name="joe_houser_jumpscare" type="Node" parent="quest_manager" unique_id=623276513 node_paths=PackedStringArray("interaction")]
+script = ExtResource("43_ne13c")
+quest_res = ExtResource("22_gp6ft")
+interaction = NodePath("../../quest_interactables/jumpscare_joe_houser")
+metadata/_custom_type_script = "uid://bocas4j4yvptv"
+
+[node name="malaya_santiago_jumpscare" type="Node" parent="quest_manager" unique_id=2083074121 node_paths=PackedStringArray("interaction")]
+script = ExtResource("43_ne13c")
+quest_res = ExtResource("24_o6pbf")
+interaction = NodePath("../../quest_interactables/jumpscare_malaya")
 metadata/_custom_type_script = "uid://bocas4j4yvptv"
 
 [node name="fish_guy_quest" type="Node" parent="quest_manager" unique_id=1350523046 node_paths=PackedStringArray("interaction")]
@@ -688,18 +599,13 @@ metadata/_custom_type_script = "uid://bocas4j4yvptv"
 unique_name_in_owner = true
 
 [node name="lamp" parent="random_interactables" unique_id=537231825 instance=ExtResource("37_nsmfo")]
-transform = Transform3D(-0.05852611, 0, -0.49656287, 0, 0.5, 0, 0.49656287, 0, -0.05852611, -8.563808, 12.958519, 25.097403)
-enable_from_start = true
-
-[node name="clown_guy" parent="random_interactables" unique_id=1039102574 instance=ExtResource("43_gp6ft")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.193807, 0.48970032, -4.8659267)
-dialogue_res = ExtResource("36_oekra")
+transform = Transform3D(-0.05852611, 0, -0.49656287, 0, 0.5, 0, 0.49656287, 0, -0.05852611, -1.1411884, 10.315082, -4.317155)
 enable_from_start = true
 
 [node name="quest_interactables" type="Node3D" parent="." unique_id=384114652]
 
 [node name="circuit_box" parent="quest_interactables" unique_id=2104421116 instance=ExtResource("14_ngw8m")]
-transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.97204435, 13.853986, 5.2614517)
+transform = Transform3D(-1.2999998, 0, -1.136496e-07, 0, 1.3, 0, 1.136496e-07, 0, -1.2999998, -4.5839505, 19.53504, -17.449793)
 enable_from_start = true
 
 [node name="radio_intro" parent="quest_interactables" unique_id=1495626667 instance=ExtResource("40_ne13c")]
@@ -709,7 +615,7 @@ dialogue_res = ExtResource("11_5rl2h")
 [node name="fish_guy" parent="quest_interactables" unique_id=1619455000 node_paths=PackedStringArray("npc") instance=ExtResource("43_gp6ft")]
 transform = Transform3D(0.093577616, 0, 0.995612, 0, 1, 0, -0.995612, 0, 0.093577616, -0.8498138, 12.867386, 2.7303114)
 dialogue_res = ExtResource("3_6pqgb")
-npc = NodePath("../../npc_manager/zombie_guy")
+npc = NodePath("../../npc_manager/fish_guy")
 
 [node name="radio_return_from_fish_guy" parent="quest_interactables" unique_id=650766050 instance=ExtResource("40_ne13c")]
 transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, -0.46705672, 11.089894, -3.0854044)
@@ -733,4 +639,12 @@ npc = NodePath("../../npc_manager/chad_jackson")
 transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, -0.46705672, 11.089894, -3.0854044)
 dialogue_res = ExtResource("37_e6wtv")
 
-[editable path="door"]
+[node name="jumpscare_joe_houser" parent="quest_interactables" unique_id=1560120626 node_paths=PackedStringArray("npc") instance=ExtResource("47_2uvm6")]
+transform = Transform3D(-0.5738188, 0, -0.8189823, 0, 1, 0, 0.8189823, 0, -0.5738188, -1.3583878, 15.794406, -10.4056015)
+dialogue_res = ExtResource("42_qnndq")
+npc = NodePath("../../npc_manager/joe_houser")
+
+[node name="jumpscare_malaya" parent="quest_interactables" unique_id=1046545713 node_paths=PackedStringArray("npc") instance=ExtResource("48_b40k6")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -6.1079745, 11.637007, -22.869112)
+dialogue_res = ExtResource("44_ne13c")
+npc = NodePath("../../npc_manager/malaya_santiago")

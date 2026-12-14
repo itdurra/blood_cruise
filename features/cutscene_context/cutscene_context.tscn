@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://6cn5o6o3itt4" path="res://features/cutscene_context/cutscene_context.gd" id="1_vhyrp"]
 [ext_resource type="PackedScene" uid="uid://k2oenkfhwol6" path="res://features/cutscene_context/boat_in_the_ocean_context/boat_in_the_ocean_context.tscn" id="2_gcovo"]
 [ext_resource type="PackedScene" uid="uid://6b8tpd5kwh0a" path="res://features/cutscene_context/exterior_ss_bliss/cruise_ship_exterior.tscn" id="3_2d8f2"]
+[ext_resource type="PackedScene" uid="uid://bcbg8rjuyq8ht" path="res://features/cutscene_context/captain_intercom/captain_intercom_context.tscn" id="4_nacuc"]
 
 [node name="cutscene_context" type="Node3D" unique_id=1258019135]
 script = ExtResource("1_vhyrp")
 boat_in_the_ocean_scene = ExtResource("2_gcovo")
 exterior_ss_bliss_scene = ExtResource("3_2d8f2")
+captain_intercom_scene = ExtResource("4_nacuc")

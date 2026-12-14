@@ -9,8 +9,11 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7jox1"]
 radius = 0.3
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_hwssj"]
+size = Vector3(1, 1.4619141, 0.38116455)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jox1"]
-size = Vector3(1.4490967, 0.09472656, 1)
+size = Vector3(0.8625183, 0.09472656, 0.8822937)
 
 [sub_resource type="Animation" id="Animation_hwssj"]
 length = 0.001
@@ -154,15 +157,22 @@ light_energy = 1.511
 light_specular = 0.025
 omni_range = 4.829
 
-[node name="Area3D" type="Area3D" parent="player_camera" unique_id=108415438]
-visible = false
+[node name="player_area" type="Area3D" parent="player_camera" unique_id=188164207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.55108, 0)
+collision_mask = 0
+
+[node name="player_shape" type="CollisionShape3D" parent="player_camera/player_area" unique_id=2058033067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97917414, -0.0026550293)
+shape = SubResource("BoxShape3D_hwssj")
+
+[node name="raycast_area" type="Area3D" parent="player_camera" unique_id=108415438]
 collision_layer = 4
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="player_camera/Area3D" unique_id=1027262716]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84227777, -0.06991291, 0)
-visible = false
+[node name="raycast_shape" type="CollisionShape3D" parent="player_camera/raycast_area" unique_id=1027262716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010154486, -0.06991291, -0.40925598)
 shape = SubResource("BoxShape3D_7jox1")
+debug_color = Color(0.89411765, 0.20392157, 0.6117647, 0.74509805)
 
 [node name="flashlight" type="OmniLight3D" parent="player_camera" unique_id=366526681]
 unique_name_in_owner = true

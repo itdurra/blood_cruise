@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://7ho3hl0yxx0p"]
 
-[ext_resource type="PackedScene" uid="uid://dsjnfgx5dteuw" path="res://features/exploration_context/blender/crewmembers.glb" id="1_vai8m"]
+[ext_resource type="PackedScene" uid="uid://dsjnfgx5dteuw" path="res://features/exploration_context/NPCs/blender/crewmembers.glb" id="1_vai8m"]
 [ext_resource type="Script" uid="uid://dcg1yw0osc5l" path="res://features/exploration_context/NPCs/crewmembers.gd" id="2_0l6od"]
 
 [node name="crewmembers" unique_id=1858257005 instance=ExtResource("1_vai8m")]

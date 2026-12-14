@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://m48s5mcinhqm"]
+
+[ext_resource type="Script" uid="uid://fs2torwmj08w" path="res://features/exploration_context/module_dialogue/middleware_record_decision/middleware_record_decision.gd" id="1_jwts5"]
+
+[node name="RecordDecision" type="Node" unique_id=1509216049]
+script = ExtResource("1_jwts5")

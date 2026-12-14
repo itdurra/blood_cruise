@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://buw5hicqbe5vr"]
+
+[ext_resource type="Material" uid="uid://banx2sy730nva" path="res://features/exploration_context/module_window_pane/window_glass_pane.tres" id="1_xkxuf"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_7jox1"]
+size = Vector2(2, 2)
+
+[node name="window_view" type="Node3D" unique_id=312224014]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=792775613]
+mesh = SubResource("QuadMesh_7jox1")
+surface_material_override/0 = ExtResource("1_xkxuf")

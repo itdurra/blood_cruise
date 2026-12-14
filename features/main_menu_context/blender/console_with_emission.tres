@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://drmwc2eqlrxih"]
+
+[ext_resource type="Texture2D" uid="uid://dvrwdcmje3ybc" path="res://features/main_menu_context/blender/captains_room_bridge.png" id="1_7uo2x"]
+[ext_resource type="Texture2D" uid="uid://cuekiudmypsp6" path="res://features/main_menu_context/blender/captains_room_bridge_albedo.png" id="2_kdf1d"]
+
+[resource]
+albedo_texture = ExtResource("1_7uo2x")
+emission_enabled = true
+emission = Color(0.27541184, 0.5164827, 0.22305751, 1)
+emission_energy_multiplier = 0.2
+emission_operator = 1
+emission_texture = ExtResource("2_kdf1d")

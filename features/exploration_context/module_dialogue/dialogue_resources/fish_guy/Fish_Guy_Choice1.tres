@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3 uid="uid://bwg2h5gsurp55"]
+
+[ext_resource type="Script" uid="uid://6fyvtqw5a2c6" path="res://features/exploration_context/module_dialogue/dialogue_resource.gd" id="1_q11at"]
+
+[resource]
+script = ExtResource("1_q11at")
+character_names = Array[String](["Sammy", "Sammy"])
+dialogues = Array[String](["Wow, you just don't quit.", "But I did ruin your shoes, so I'll fill it out."])
+voice_lines = Array[AudioStreamOggVorbis]([null, null])
+anim_names = Array[String](["sick_guy_leaning_over_003", "close_fish_guy_door"])
+face_anim_names = Array[String](["", ""])
+metadata/_custom_type_script = "uid://6fyvtqw5a2c6"

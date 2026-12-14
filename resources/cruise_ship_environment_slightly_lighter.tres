@@ -1,6 +1,6 @@
 [gd_resource type="Environment" format=3 uid="uid://byedr8q3jq8ba"]
 
-[ext_resource type="Texture2D" uid="uid://cunke1j3ts30s" path="res://features/cutscene_context/exterior_ss_bliss/Panorama_Sky_11-512x512.png" id="1_yx26p"]
+[ext_resource type="Texture2D" uid="uid://c6itpjunjkwv7" path="res://resources/Panorama_Sky_11-512x512.png" id="1_yx26p"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_hx106"]
 panorama = ExtResource("1_yx26p")

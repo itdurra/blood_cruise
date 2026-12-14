@@ -1,31 +1,38 @@
 class_name UIDialogue extends Control
 
-var dialogue_res: DialogueResource
+@export var choice_button_scene: PackedScene
+@export var player_name: String = "Brad"
+@export var text_speed: int = 1
 
 @onready var name_label: Label = %name_label
 @onready var dialogue_label: Label = %dialogue_label
 @onready var player_dialogue_label: Label = %player_dialogue_label
 @onready var voice_line_player: AudioStreamPlayer = %voice_line_player
 @onready var dialogue_box: PanelContainer = %dialogue_box
+@onready var choice_container: HBoxContainer = %choice_container
 
 signal dialogue_ended
 signal animation_requested(anim_name_local: String)
 
-@export var player_name: String = "Brad"
-@export var text_speed: int = 1
-
+var dialogue_res: DialogueResource
 var is_typing: bool = false
 var player_is_typing: bool = false
 var total_characters: int = 0
 var player_total_characters: int = 0
+var disable_input: bool = false
+var player_data: PlayerData
 
 #build any services or other variables that we need in this context
 func build() -> void:
 	pass
 
 # pass in and bind any dependencies that this context needs from parent
-func bind_dependencies(dialogue_res_local: DialogueResource) -> void:
+func bind_dependencies(
+	dialogue_res_local: DialogueResource,
+	player_data_local: PlayerData
+) -> void:
 	dialogue_res = dialogue_res_local
+	player_data = player_data_local
 
 # at this point, we have all dependencies resolved, and so we can do any
 # setup that requires those, e.g. connect signals and use factories etc.
@@ -36,6 +43,7 @@ func setup() -> void:
 	if !self.is_connected("gui_input", _handle_input):
 		self.connect("gui_input", _handle_input)
 
+	#dialogue_res.connect("dialogue_ended", _check_populate_decision)
 	dialogue_res.start_dialogue()
 	self._call_dialogue_methods()
 	self.grab_focus()
@@ -46,7 +54,7 @@ func next_line() -> void:
 		self._call_dialogue_methods()
 	else:
 		dialogue_res.end_dialogue()
-		emit_signal("dialogue_ended")
+		_check_populate_decision()
 
 func _call_dialogue_methods() -> void:
 	self.set_label()
@@ -107,6 +115,9 @@ func trigger_anim() -> void:
 		emit_signal("animation_requested", face_anim_name_local)
 
 func _handle_input(event: InputEvent) -> void:
+	if disable_input:
+		return
+
 	if (
 		event.is_action_pressed("Interact") || 
 		event.is_action_pressed("ui_accept")
@@ -131,3 +142,68 @@ func _process(_delta: float) -> void:
 			dialogue_label.visible_characters += text_speed	
 		else:
 			is_typing = false
+
+func _check_populate_decision() -> void:
+	if !dialogue_res.has_decision():
+		emit_signal("dialogue_ended")
+		return
+
+	var decision_dict_local: Dictionary = dialogue_res.get_decision()
+
+	show_choice_text(true)
+
+	for decision_local in decision_dict_local:
+		#instantiate scene
+		var decision_scene_local: UIDecisionButton = choice_button_scene.instantiate()
+		choice_container.add_child(decision_scene_local)
+		#setup decision scenes
+		decision_scene_local.connect("choice_selected", _choice_selected)
+		decision_scene_local.build()
+		decision_scene_local.bind_dependencies(player_data)
+		decision_scene_local.setup()
+		#update decision choices ui
+		decision_scene_local.set_button_text(decision_local)
+		decision_scene_local.set_dialogue_resource(decision_dict_local[decision_local])
+
+
+func _choice_selected(dialogue_res_local: DialogueResource) -> void:
+	show_choice_text(false) #update ui
+
+	dialogue_res = dialogue_res_local #update resource
+	call_deferred("_choice_selected_deferred")
+
+#for call deferred call
+func _choice_selected_deferred() -> void:
+
+	#start new dialogue
+	#dialogue_res.connect("dialogue_ended", _check_populate_decision)
+	dialogue_res.start_dialogue()
+	self._call_dialogue_methods()
+	self.grab_focus()
+
+#helper to hide and show ui elements
+func show_choice_text(show_choice_local: bool = true) -> void:
+	if show_choice_local:
+		#hide/show ui
+		dialogue_label.hide()
+		player_dialogue_label.hide()
+		choice_container.show()
+		#deal with focus
+		self.mouse_filter = Control.MOUSE_FILTER_PASS
+		#self.focus_mode = Control.FOCUS_NONE
+		#disable gui_input
+		disable_input = true
+		#show mouse
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		#hide/show ui
+		dialogue_label.show()
+		player_dialogue_label.show()
+		choice_container.hide()
+		#deal with focus
+		self.mouse_filter = Control.MOUSE_FILTER_STOP
+		#self.focus_mode = Control.FOCUS_NONE
+		#disable gui+input
+		disable_input = false
+		#hide mosue
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

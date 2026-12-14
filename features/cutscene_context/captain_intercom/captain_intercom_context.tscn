@@ -1,0 +1,378 @@
+[gd_scene format=3 uid="uid://bcbg8rjuyq8ht"]
+
+[ext_resource type="Script" uid="uid://dyuulbsauwaln" path="res://features/cutscene_context/captain_intercom/captain_intercom_context.gd" id="1_8vwow"]
+[ext_resource type="Resource" uid="uid://6ta2ii66aiih" path="res://features/exploration_context/module_dialogue/dialogue_resources/boss/boss_intro_cutscene_dialogue.tres" id="2_75nw8"]
+[ext_resource type="PackedScene" uid="uid://pxcm31dereg2" path="res://features/exploration_context/NPCs/captain_cruz.tscn" id="2_a6ck5"]
+[ext_resource type="Environment" uid="uid://d05dwwivoxj5r" path="res://features/cutscene_context/captain_intercom/captain_intercom_cutscene.tres" id="3_vltli"]
+[ext_resource type="PackedScene" uid="uid://e63ntw3lj1qv" path="res://features/cutscene_context/captain_intercom/blender/captains_room.glb" id="4_ii3m6"]
+[ext_resource type="PackedScene" uid="uid://d2mcjfcqvvb6d" path="res://features/cutscene_context/captain_intercom/blender/ss_bliss_exterior.glb" id="6_vltli"]
+[ext_resource type="PackedScene" uid="uid://b4rcmg0h7xad6" path="res://features/exploration_context/module_dialogue/ui_dialogue.tscn" id="7_vltli"]
+
+[sub_resource type="Animation" id="Animation_vltli"]
+length = 0.13333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%captain_cruz/../../camera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.7475667, -0.7121904)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%captain_cruz/../../camera:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%captain_cruz/../../exposition_text/MarginContainer/Label:visible_characters")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("%captain_cruz/../../black_screen:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_a6ck5"]
+resource_name = "camera_zoom"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%captain_cruz/../../camera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.7666667, 8.766666, 8.76787, 9.941022),
+"transitions": PackedFloat32Array(2, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-107.84064, -14.449207, -84.7666), Vector3(-5.6501303, 1.9435735, -9.778001), Vector3(0, 1.7475667, -0.7121904), Vector3(0, 1.7475667, -0.7121904)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%captain_cruz/../../camera:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.7666667, 8.766666, 8.76787, 9.941022),
+"transitions": PackedFloat32Array(2, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.14882487, -1.7908769, -0.033157796), Vector3(-0.03719269, -2.6465995, 0.1256122), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%captain_cruz/../../exposition_text/MarginContainer/Label:visible_characters")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(2.9666667, 4.366667, 6.133333, 6.166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0, 33, 33, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("%captain_cruz/../../black_screen:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.6717939, 2.9333334, 8.699729, 8.733334, 9.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1hb2k"]
+resource_name = "fade_out"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%captain_cruz/../../black_screen:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%captain_cruz/../..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"emit_scene_finished"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3p1k4"]
+_data = {
+&"RESET": SubResource("Animation_vltli"),
+&"camera_zoom": SubResource("Animation_a6ck5"),
+&"fade_out": SubResource("Animation_1hb2k")
+}
+
+[node name="CaptainIntercomContext" type="Node3D" unique_id=208479920]
+script = ExtResource("1_8vwow")
+captain_intro_dialogue = ExtResource("2_75nw8")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=304532962]
+environment = ExtResource("3_vltli")
+
+[node name="camera" type="Camera3D" parent="." unique_id=206964770 groups=["player_camera"]]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7475667, -0.7121904)
+
+[node name="cutscene_audio" type="AudioStreamPlayer" parent="." unique_id=1307176964]
+unique_name_in_owner = true
+
+[node name="anim_player" type="AnimationPlayer" parent="." unique_id=139098561]
+unique_name_in_owner = true
+root_node = NodePath("../meshes_and_lights/captain_cruz")
+libraries/ = SubResource("AnimationLibrary_3p1k4")
+
+[node name="meshes_and_lights" type="Node3D" parent="." unique_id=1739074544]
+
+[node name="captain_cruz" parent="meshes_and_lights" unique_id=654825302 instance=ExtResource("2_a6ck5")]
+unique_name_in_owner = true
+transform = Transform3D(-1.2, 0, -1.8119498e-07, 0, 1.2, 0, 1.8119498e-07, 0, -1.2, 0, 0.13251948, -1.8805486)
+optional_starter_anim = "sitting"
+
+[node name="captains_room" parent="meshes_and_lights" unique_id=218747377 instance=ExtResource("4_ii3m6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.0719199, 0, -1.8003023)
+
+[node name="lights" type="Node3D" parent="meshes_and_lights" unique_id=2035462346]
+
+[node name="window_light" type="SpotLight3D" parent="meshes_and_lights/lights" unique_id=1714426829]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.77750194, 1.7855678, -7.4977126)
+light_color = Color(0.588115, 0.7204191, 0.9844598, 1)
+light_energy = 16.0
+spot_attenuation = 1.32
+spot_angle = 80.45
+
+[node name="console_light" type="SpotLight3D" parent="meshes_and_lights/lights" unique_id=1541923954]
+transform = Transform3D(1, 0, 0, 0, 0.23210104, 0.97269166, 0, -0.97269166, 0.23210104, 1.6986657, 1.9558136, -1.1686696)
+light_color = Color(0.59607846, 0.54901963, 0.49411765, 1)
+light_energy = 4.064
+spot_range = 0.751
+
+[node name="back_light" type="SpotLight3D" parent="meshes_and_lights/lights" unique_id=652213295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4362569, 0.12894547)
+light_color = Color(0.68291986, 0.4650408, 0.5780975, 1)
+light_energy = 7.356
+spot_range = 2.196
+
+[node name="console_light2" type="SpotLight3D" parent="meshes_and_lights/lights" unique_id=1290790744]
+transform = Transform3D(1, 0, 0, 0, 0.23210104, 0.97269166, 0, -0.97269166, 0.23210104, -1.2323697, 1.8296769, -3.2414625)
+light_color = Color(0.59607846, 0.54901963, 0.49411765, 1)
+light_energy = 2.192
+spot_range = 1.352
+spot_angle = 57.12
+
+[node name="console_light3" type="SpotLight3D" parent="meshes_and_lights/lights" unique_id=28658963]
+transform = Transform3D(1, 0, 0, 0, 0.23210104, 0.97269166, 0, -0.97269166, 0.23210104, -3.69582, 1.8296769, -3.2414625)
+light_color = Color(0.59607846, 0.54901963, 0.49411765, 1)
+light_energy = 2.192
+spot_range = 1.352
+spot_angle = 57.12
+
+[node name="console_light4" type="SpotLight3D" parent="meshes_and_lights/lights" unique_id=1798186689]
+transform = Transform3D(1, 0, 0, 0, 0.23210104, 0.97269166, 0, -0.97269166, 0.23210104, 1.2791871, 1.9558136, -2.935994)
+light_color = Color(0.59607846, 0.54901963, 0.49411765, 1)
+light_energy = 4.064
+spot_range = 1.093
+spot_angle = 53.62
+
+[node name="ss_bliss_exterior" parent="meshes_and_lights" unique_id=99709597 instance=ExtResource("6_vltli")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -0.9200821, -23.313076, 34.15049)
+
+[node name="lights" type="Node3D" parent="meshes_and_lights/ss_bliss_exterior" unique_id=1262862847]
+transform = Transform3D(0.37523878, 0, 0.92692816, 0, 1, 0, -0.92692816, 0, 0.37523878, 5.0055537, 38.800602, -45.922775)
+
+[node name="funnel" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=55653765]
+light_color = Color(0.73766696, 0.09190618, 0.3497666, 1)
+light_energy = 16.0
+omni_range = 6.885
+omni_attenuation = -0.771
+
+[node name="pool2" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=1304261253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.500158, -13.879448, 1.2044783)
+light_color = Color(0.30705184, 0.3940132, 0.6598776, 1)
+light_energy = 16.0
+omni_range = 6.885
+omni_attenuation = -0.771
+
+[node name="pool" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=1516948108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.7612, -13.879448, 7.38245)
+light_color = Color(0.30705184, 0.3940132, 0.6598776, 1)
+light_energy = 16.0
+omni_range = 6.885
+omni_attenuation = -0.771
+
+[node name="front_housing" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=24108416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.564384, -13.879448, 14.589532)
+light_color = Color(0.69760615, 0.15865558, 0.41918197, 1)
+light_energy = 16.0
+omni_range = 6.885
+omni_attenuation = -0.771
+
+[node name="front_housing2" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=164717093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.301605, -12.619293, 28.198515)
+light_color = Color(0.69760615, 0.15865558, 0.41918197, 1)
+light_energy = 16.0
+omni_range = 6.885
+omni_attenuation = -0.771
+
+[node name="front_housing3" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=2029627885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91.32848, -20.659424, 33.73876)
+light_color = Color(0.69760615, 0.15865558, 0.41918197, 1)
+light_energy = 16.0
+omni_range = 6.885
+omni_attenuation = -0.771
+
+[node name="front" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=2139676405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.818016, -32.291904, 41.62853)
+light_color = Color(0.36063898, 0.44194078, 0.24797839, 1)
+light_energy = 16.0
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="back_pool" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=2053316176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.790413, -14.441429, -10.029873)
+light_color = Color(0.30705184, 0.3940132, 0.6598776, 1)
+light_energy = 16.0
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="back_housing" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=631661799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.846535, -14.441429, -28.269478)
+light_color = Color(0.6900423, 0.18726406, 0.38349304, 1)
+light_energy = 16.0
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="side" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=1106047553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.293304, -27.644669, 1.5864868)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="side2" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=896507387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5628281, -27.644669, 13.621969)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="side3" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=273658252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.658302, -27.644669, 25.046438)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="side4" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=1755147400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.609104, -27.644669, 35.956654)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="side5" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=1493175244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.047585, -27.644669, 45.04019)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="side6" type="OmniLight3D" parent="meshes_and_lights/ss_bliss_exterior/lights" unique_id=759000920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.79876, -27.644669, -11.16754)
+light_color = Color(0.36078432, 0.44313726, 0.24705882, 1)
+light_energy = 13.575
+omni_range = 10.913
+omni_attenuation = -0.771
+
+[node name="black_screen" type="Control" parent="." unique_id=1829111142]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="black_fullscreen" type="ColorRect" parent="black_screen" unique_id=199073427]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="exposition_text" type="Control" parent="." unique_id=583735465]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="exposition_text" unique_id=965977707]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 133
+
+[node name="Label" type="Label" parent="exposition_text/MarginContainer" unique_id=926215948]
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"dialogue_text_player"
+text = "North Atlantic Ocean."
+horizontal_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="ui_dialogue" parent="." unique_id=1162346712 instance=ExtResource("7_vltli")]
+unique_name_in_owner = true
+visible = false
