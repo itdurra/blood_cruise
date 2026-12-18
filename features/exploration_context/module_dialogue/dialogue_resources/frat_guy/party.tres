@@ -6,11 +6,11 @@
 
 [resource]
 script = ExtResource("1_yoxgt")
-character_names = Array[String](["Brad", "Chad", "Brad", "Chad", "Chad", "Chad", "Brad", "Chad", "Brad", "Chad", "Chad"])
-dialogues = Array[String](["Knock knock.", "What's up bro.", "Just coming to confirm the passenger manifest.", "Did you just boof me bro?", "No way, no way. Yea I'll chug it.", "Hold on let me deal with this nerd.", "I take it you're Chad Jackson?", "Don't ever say my name to me pledge.", "I just need to confirm if you're Chad Jackson.", "I get it, you're from Delta Phi.", "if this a Delta Phi prank I'm going to lose my mind."])
+character_names = Array[String](["Brad", "Chad", "Brad", "Chad", "Brad", "Chad", "Chad", "Brad", "Chad", "Chad", "Chad", "Brad", "Chad", "Brad", "Chad", "Chad"])
+dialogues = Array[String](["Knock knock.", "What's up bro.", "Who are those guys?", "Our new fraternity pledges.", "This is your frat-house?", "No, but since hazing's not allowed on campus,", "we take the freshman to international waters.", "Just coming to confirm the passenger manifest.", "Did you just boof me bro?", "No way, no way. Yea I'll chug it.", "Hold on let me deal with this nerd.", "I take it you're Chad Jackson?", "Don't ever say my name to me pledge.", "I just need to confirm if you're Chad Jackson.", "I get it, you're from Delta Phi.", "if this a Delta Phi prank I'm going to lose my mind."])
 voice_lines = Array[AudioStreamOggVorbis]([null, null, null, null, null, null, null, null, null, null, null])
-anim_names = Array[String](["idle_002", "open_frat_guy_door", "drinking_002", "drinking_002", "idle_002", "idle_002", "drinking_002", "drinking_002", "idle_002", "close_frat_guy_door", ""])
-face_anim_names = Array[String](["", "", "", "", "", "", "", "", "", "", ""])
+anim_names = Array[String](["idle_002", "open_frat_guy_door", "drinking_002", "drinking_002", "idle_002", "idle_002", "drinking_002", "drinking_002", "idle_002", "close_frat_guy_door", "", "", "", "", "", ""])
+face_anim_names = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
 decision = Dictionary[String, ExtResource("1_yoxgt")]({
 "Ask again": ExtResource("3_nt8c0"),
 "Yes I am from Delta Phi.": ExtResource("2_2wyq6")

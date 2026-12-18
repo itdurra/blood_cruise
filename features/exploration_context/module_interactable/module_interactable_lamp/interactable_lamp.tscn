@@ -27,7 +27,7 @@ script = ExtResource("1_dk1ng")
 [node name="lamp2" parent="." unique_id=1839429899 instance=ExtResource("1_bwimt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8656393, 0)
 
-[node name="outline" type="MeshInstance3D" parent="lamp2/lamp" parent_id_path=PackedInt32Array(1839429899, 963711527) index="1" unique_id=33923900]
+[node name="outline" type="MeshInstance3D" parent="lamp2/lamp" parent_id_path=PackedInt32Array(1839429899, 2143793196) index="1" unique_id=33923900]
 unique_name_in_owner = true
 mesh = SubResource("ArrayMesh_l5b3e")
 

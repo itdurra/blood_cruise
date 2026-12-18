@@ -1,7 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://c2y562e8ieqcr"]
-
-[ext_resource type="Texture2D" uid="uid://d3de471hpdxxc" path="res://features/exploration_context/NPCs/zombie/head_m_zombie_exspressions.png" id="1_jjp1v"]
-
-[resource]
-albedo_texture = ExtResource("1_jjp1v")
-stencil_flags = 2

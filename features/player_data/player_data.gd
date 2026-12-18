@@ -13,7 +13,7 @@ class_name PlayerData extends Resource
 #game_settings
 @export var camera_fov: float = 75
 @export var mouse_sens: float = .25
-@export var vertex_wobble: float = .84
+@export var vertex_wobble: float = .80
 #audio_settings
 @export var master_volume_slider: float = -20
 @export var music_volume_slider: float = -20
@@ -30,7 +30,7 @@ const vsync_default: int = 0 #disabled
 #game_settings
 const camera_fov_default: float = 75
 const mouse_sens_default: float = .25
-const vertex_wobble_default: float = .86
+const vertex_wobble_default: float = .80
 #audio_settings
 const master_volume_slider_default: float = -20
 const music_volume_slider_default: float = -20

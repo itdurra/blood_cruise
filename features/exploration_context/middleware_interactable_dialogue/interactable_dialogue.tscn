@@ -38,6 +38,7 @@ grow_vertical = 2
 mouse_filter = 1
 
 [node name="Label" type="Label" parent="ui_interactable" unique_id=308197702]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -45,5 +46,5 @@ anchor_bottom = 1.0
 offset_top = -23.0
 offset_right = 56.0
 grow_vertical = 0
-text = "TEsting"
+text = "Interact"
 horizontal_alignment = 1

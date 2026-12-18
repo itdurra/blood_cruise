@@ -144,8 +144,16 @@ func _process(_delta: float) -> void:
 			is_typing = false
 
 func _check_populate_decision() -> void:
-	if !dialogue_res.has_decision():
+	if !dialogue_res.has_decision(): #no decision so cleanup/end
 		emit_signal("dialogue_ended")
+
+		#pattern to delete nodes
+		var nodes_to_delete_local: Array[Node]
+		for decision_node_local in choice_container.get_children():
+			nodes_to_delete_local.append(decision_node_local)
+		while !nodes_to_delete_local.is_empty():
+			var node_local: Node = nodes_to_delete_local.pop_back()
+			node_local.queue_free()
 		return
 
 	var decision_dict_local: Dictionary = dialogue_res.get_decision()

@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="QuestResource" format=3 uid="uid://biadkv0sn4kfw"]
-
-[ext_resource type="Script" uid="uid://dfyb787cg6trh" path="res://features/exploration_context/module_quests/quest_resource.gd" id="1_d0llg"]
-
-[resource]
-script = ExtResource("1_d0llg")
-quest_description = "Go to room 504"
-metadata/_custom_type_script = "uid://dfyb787cg6trh"

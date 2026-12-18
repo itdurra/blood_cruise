@@ -7,6 +7,6 @@ script = ExtResource("1_q11at")
 character_names = Array[String](["Sammy", "Sammy"])
 dialogues = Array[String](["Wow, you just don't quit.", "But I did ruin your shoes, so I'll fill it out."])
 voice_lines = Array[AudioStreamOggVorbis]([null, null])
-anim_names = Array[String](["sick_guy_leaning_over_003", "close_fish_guy_door"])
+anim_names = Array[String](["sick_talking_001", "close_fish_guy_door"])
 face_anim_names = Array[String](["", ""])
 metadata/_custom_type_script = "uid://6fyvtqw5a2c6"

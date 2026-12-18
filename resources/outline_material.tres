@@ -1,6 +1,8 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dflo30xdijx6b"]
 
+[ext_resource type="Texture2D" uid="uid://bq564h3a3qsbb" path="res://resources/highlight.png" id="1_ru1jw"]
+
 [resource]
 shading_mode = 0
-albedo_color = Color(0.79607844, 0.7137255, 0.7372549, 1)
+albedo_texture = ExtResource("1_ru1jw")
 grow_amount = 0.05

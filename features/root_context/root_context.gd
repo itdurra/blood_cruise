@@ -9,6 +9,8 @@ enum SubContext {
 @export var menu_scene: PackedScene
 @export var player_data: PlayerData
 
+@onready var custom_arrow = %custom_arrow
+
 var current_subcontext: SubContext
 var current_subcontext_node: Node
 
@@ -28,6 +30,7 @@ func bind_dependencies() -> void:
 func setup() -> void:
 	# at this point, we have all dependencies resolved, and so we can do any
 	# setup that requires those, e.g. connect signals and use factories etc.
+	self._mount_custom_mouse()
 	self.mount_menu()
 
 func mount_game() -> void:
@@ -74,3 +77,7 @@ func mount_menu() -> void:
 
 	menu_subcontext.connect("start_game_requested", mount_game)
 	
+func _mount_custom_mouse() -> void:
+	custom_arrow.build()
+	custom_arrow.bind_dependencies()
+	custom_arrow.setup()

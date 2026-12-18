@@ -34,6 +34,9 @@ func setup() -> void:
 	update_camera_fov()
 	player_data.connect("player_data_changed", update_camera_fov)
 
+	#hide mouse
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
 func mount_npc() -> void:
 	npc.build()
 	npc.bind_dependencies()

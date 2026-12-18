@@ -1,4 +1,4 @@
-extends Interactable 
+class_name InteractableDialogue extends Interactable 
 
 #data resources
 @export var dialogue_res: DialogueResource
@@ -16,14 +16,16 @@ func _setup_continued() -> void:
 func _ready() -> void:
 	dialogue_res.connect("dialogue_ended", _dialogue_ended)
 
-#handle input during a collision
-func _handle_input(event: InputEvent) -> void:
-	if event.is_action_pressed("Interact"):
-		area_trigger.disconnect("area_entered", _handle_area_entered)
-		area_trigger.disconnect("area_exited", _handle_area_exited)
-		emit_signal("interaction_triggered")
-		ui_interactable.hide()
-		self._start_dialogue()
+#NOTE: overriding and disabling this because now it autotriggers
+func _handle_input(_event: InputEvent) -> void:
+	pass
+
+func _handle_area_entered(_area: Area3D) -> void:
+	area_trigger.disconnect("area_entered", _handle_area_entered)
+	area_trigger.disconnect("area_exited", _handle_area_exited)
+	emit_signal("interaction_triggered")
+	ui_interactable.hide()
+	self._start_dialogue()
 
 #emit start dialogue signal if it exists
 func _start_dialogue() -> void:

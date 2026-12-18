@@ -4,7 +4,7 @@ extends NPC
 
 func build() -> void:
 	super.build()
-	self.hide()
+	#self.hide()
 
 #for enabling animations of NPC
 func set_active() -> void:
@@ -17,5 +17,5 @@ func set_active() -> void:
 func set_inactive() -> void:
 	super.set_inactive()
 
-	self.hide()
+	#self.hide()
 	collision.disabled = true

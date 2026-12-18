@@ -4,11 +4,4 @@
 
 [resource]
 script = ExtResource("1_8u07i")
-narced_on_fish_guy = true
-narced_on_wino_mom = true
-narced_on_frat_guy = true
-perfect_surveys = true
-vertex_wobble = 0.85
-master_volume_slider = -10.0
-voice_volume_slider = 0.0
 metadata/_custom_type_script = "uid://nnmnkkc3bpyu"

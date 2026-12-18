@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://jnnykisddovm"]
+
+[ext_resource type="Texture2D" uid="uid://c6ici6g2pn2a8" path="res://features/exploration_context/blender/ss_bliss_Ucupaint pool Color.png" id="1_dkl2g"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_dkl2g")

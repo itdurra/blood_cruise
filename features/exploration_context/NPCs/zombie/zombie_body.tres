@@ -1,6 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://vs6syfqkpj4e"]
-
-[ext_resource type="Texture2D" uid="uid://c2ytunlk75fjs" path="res://features/exploration_context/NPCs/zombie/M_NPC_shorts_zombie.png" id="1_pxp6m"]
-
-[resource]
-albedo_texture = ExtResource("1_pxp6m")

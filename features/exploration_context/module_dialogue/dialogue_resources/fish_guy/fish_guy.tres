@@ -9,7 +9,7 @@ script = ExtResource("1_x5iqe")
 character_names = Array[String](["Brad", "Sammy", "Brad", "Sammy", "Brad", "Sammy", "Sammy", "Brad", "Sammy", "Sammy", "Brad", "Sammy", "Brad", "Brad", "Sammy"])
 dialogues = Array[String](["Knock knock.", "Aughhh", "Are you ok sir?", "I've been poisoned.", "Who did this to you?", "A fish.", "The salmon, don't order the salmon.", "Food poisoning! Is there any medicine I can get you?", "No, just let me get back to the fetal position.", "This'll pass before tomorrow's Lobster dinner.", "I need to confirm are you Sammy Fisher?", "Yes I am.", "Would you mind filling out a passenger feedback survey?", "It's rated 1-10 and anything less than a ten my boss has threatened to kill me.", "*incomprehensible moaning*"])
 voice_lines = Array[AudioStreamOggVorbis]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
-anim_names = Array[String](["open_fish_guy_door", "sick_guy_leaning_over_003", "sick_talking_001", "sick_guy_leaning_over_003", "sick_talking_001", "sick_guy_leaning_over_003", "sick_talking_001", "sick_guy_leaning_over_003", "sick_talking_001", "sick_guy_leaning_over_003", "sick_talking_001", "sick_guy_leaning_over_003", "sick_talking_001", "sick_guy_leaning_over_003", "vomitting_001"])
+anim_names = Array[String](["", "open_fish_guy_door", "", "sick_talking_001", "", "sick_talking_001", "sick_talking_001", "", "sick_talking_001", "sick_talking_001", "", "sick_talking_001", "", "", "vomitting_001"])
 face_anim_names = Array[String](["face_2", "face_1", "face_3", "face_4", "face_1", "face_2", "face_3", "face_4", "face_1", "face_2", "face_3", "face_4", "face_1", "face_2", "face_3"])
 decision = Dictionary[String, ExtResource("1_x5iqe")]({
 "Ask Again": ExtResource("2_jh3ou"),
