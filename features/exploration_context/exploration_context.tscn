@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://dtchimvy1haj6" path="res://features/exploration_context/module_light_manager/light_manager.gd" id="3_oekra"]
 [ext_resource type="PackedScene" uid="uid://2aftofaul7u4" path="res://features/exploration_context/module_player3D/player.tscn" id="3_r63nq"]
 [ext_resource type="Script" uid="uid://bq22mcacgeyy2" path="res://features/exploration_context/NPCs/npc_manager.gd" id="4_gp6ft"]
-[ext_resource type="Texture2D" uid="uid://b3ni0p5fc1d18" path="res://features/exploration_context/NPCs/chad_jackson/shirtless_freshman_pledge.png" id="4_yfn1m"]
+[ext_resource type="Material" uid="uid://bt5lp5n0sbdqk" path="res://features/exploration_context/NPCs/chad_jackson/fraternity_pledges.tres" id="4_yfn1m"]
 [ext_resource type="PackedScene" uid="uid://b4rcmg0h7xad6" path="res://features/exploration_context/module_dialogue/ui_dialogue.tscn" id="6_ijygs"]
 [ext_resource type="PackedScene" uid="uid://7ho3hl0yxx0p" path="res://features/exploration_context/NPCs/crewmembers.tscn" id="7_l0k3c"]
 [ext_resource type="PackedScene" uid="uid://cf3tk5d54hh4a" path="res://features/exploration_context/NPCs/chad_jackson/chad_jackson.tscn" id="8_3jkh6"]
@@ -56,6 +56,8 @@ size = Vector3(24.449223, 0.088617325, 36.02466)
 
 [sub_resource type="BoxOccluder3D" id="BoxOccluder3D_5hnri"]
 size = Vector3(24.449223, 0.088617325, 36.02466)
+
+[sub_resource type="QuadMesh" id="QuadMesh_rkwdq"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_7jox1"]
 
@@ -550,16 +552,23 @@ light_color = Color(0.5529412, 0.6156863, 0.5647059, 1)
 light_energy = 3.347
 omni_range = 2.0
 
-[node name="frat_pledges_light" type="OmniLight3D" parent="light_manager/deck_4" unique_id=871348577]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.19872, 14.200699, -2.8517108)
-omni_range = 1.8554608
-
 [node name="meshes" type="Node3D" parent="." unique_id=1894567558]
 
-[node name="fraternity_pledges" type="Sprite3D" parent="meshes" unique_id=1665270484]
-transform = Transform3D(-3.4969112e-08, 0, -0.8, 0, 1, 0, 0.8, 0, -3.4969112e-08, -4.590005, 19.921904, -2.5007896)
-modulate = Color(0.80189854, 0.8231014, 0.8730003, 1)
-texture = ExtResource("4_yfn1m")
+[node name="fraternity_pledges_row_1" type="MeshInstance3D" parent="meshes" unique_id=49138242]
+transform = Transform3D(-1.09278474e-07, 0, 2.5, 0, 2.5, 0, -2.5, 0, -1.09278474e-07, -6.1407967, 19.647398, -3.2576654)
+mesh = SubResource("QuadMesh_rkwdq")
+surface_material_override/0 = ExtResource("4_yfn1m")
+
+[node name="fraternity_pledges_row_2" type="MeshInstance3D" parent="meshes" unique_id=483142295]
+transform = Transform3D(-1.09278474e-07, 0, 2.5, 0, 2.5, 0, -2.5, 0, -1.09278474e-07, -6.7187705, 19.792982, -2.669306)
+mesh = SubResource("QuadMesh_rkwdq")
+surface_material_override/0 = ExtResource("4_yfn1m")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="meshes" unique_id=1991898303]
+transform = Transform3D(0.021875516, -0.13190956, 0.9910204, 0.0029110268, 0.9912618, 0.13187745, -0.99975646, -2.3288735e-10, 0.022068353, -4.5211005, 20.668562, -2.9613883)
+light_color = Color(0.7803896, 0.6047536, 0.37566683, 1)
+light_energy = 16.0
+spot_range = 3.469
 
 [node name="npc_manager" type="Node3D" parent="." unique_id=22501275 node_paths=PackedStringArray("npcs")]
 unique_name_in_owner = true
@@ -575,7 +584,7 @@ optional_idle_anim = "idle_001"
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.41463053, 10.118233, -2.6022005)
 
 [node name="chad_jackson" parent="npc_manager" unique_id=2041872502 instance=ExtResource("8_3jkh6")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.953648, 18.679535, -2.4558563)
+transform = Transform3D(-0.19443849, 0, 0.9809147, 0, 1, 0, -0.9809147, 0, -0.19443849, -1.953648, 18.679535, -2.2190912)
 optional_starter_anim = "idle_003"
 optional_idle_anim = "idle_003"
 
@@ -665,7 +674,6 @@ shape = SubResource("BoxShape3D_7jox1")
 
 [node name="doors" type="Node3D" parent="." unique_id=1988067033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6729769, 18.674513, 17.556877)
-visible = false
 
 [node name="fish_guy_door" parent="doors" unique_id=451434800 instance=ExtResource("12_ngw8m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.7233067, -14.970201)

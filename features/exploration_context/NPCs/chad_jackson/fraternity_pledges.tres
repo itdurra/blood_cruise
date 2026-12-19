@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bt5lp5n0sbdqk"]
+
+[ext_resource type="Texture2D" uid="uid://b3ni0p5fc1d18" path="res://features/exploration_context/NPCs/chad_jackson/shirtless_freshman_pledge.png" id="1_aflos"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1_aflos")

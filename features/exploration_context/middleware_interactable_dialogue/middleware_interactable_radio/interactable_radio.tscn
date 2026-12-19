@@ -20,7 +20,7 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_skhev"]
-size = Vector3(1.4626465, 1.9571533, 1)
+size = Vector3(0.82946396, 1.9571533, 3.373169)
 
 [node name="Radio" type="Node3D" unique_id=1495626667]
 script = ExtResource("1_hchhc")
@@ -49,7 +49,7 @@ collision_mask = 4
 
 [node name="collision" type="CollisionShape3D" parent="area_trigger" unique_id=372536331]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01436615, 0.30247498, -0.22499084)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05124855, 0.30247498, -1.4115753)
 shape = SubResource("BoxShape3D_skhev")
 disabled = true
 

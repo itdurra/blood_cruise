@@ -16,19 +16,22 @@ func _setup_continued() -> void:
 func _ready() -> void:
 	dialogue_res.connect("dialogue_ended", _dialogue_ended)
 
+#NOTE: overriding and disabling this because now it autotriggers
+func _handle_input(_event: InputEvent) -> void:
+	pass
+
 #handle input during a collision
-func _handle_input(event: InputEvent) -> void:
-	if event.is_action_pressed("Interact"):
-		area_trigger.disconnect("area_entered", _handle_area_entered)
-		area_trigger.disconnect("area_exited", _handle_area_exited)
-		emit_signal("interaction_triggered")
-		ui_interactable.hide()
-		outline.hide()
-		self._start_dialogue()
-		
 func _handle_area_entered(_area: Area3D) -> void:
-	ui_interactable.show()
-	outline.show()
+	area_trigger.disconnect("area_entered", _handle_area_entered)
+	area_trigger.disconnect("area_exited", _handle_area_exited)
+	emit_signal("interaction_triggered")
+	ui_interactable.hide()
+	outline.hide()
+	self._start_dialogue()
+		
+#func _handle_area_entered(_area: Area3D) -> void:
+#	ui_interactable.show()
+#	outline.show()
 
 func _handle_area_exited(_area: Area3D) -> void:
 	ui_interactable.hide()
