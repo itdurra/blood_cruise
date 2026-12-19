@@ -2,25 +2,26 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxf42hdxoucwy"
-path.s3tc="res://.godot/imported/wine_bottle_Ucupaint Cylinder Color.png-1c63219a7f3295628344fe6e959737b4.s3tc.ctex"
+uid="uid://d3x8sgh8t4cri"
+path.s3tc="res://.godot/imported/boomer_Ucupaint chair_back Color.png-12f91b63e5d97c2d6bd075e0f4f07d5a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "3fae8a56c70df8a663dd38fa8df28a30"
+"md5": "4c0a8772d91cfd34d314064d7925eeaf"
 }
 
 [deps]
 
-source_file="res://features/exploration_context/NPCs/blender/wine_bottle_Ucupaint Cylinder Color.png"
-dest_files=["res://.godot/imported/wine_bottle_Ucupaint Cylinder Color.png-1c63219a7f3295628344fe6e959737b4.s3tc.ctex"]
+source_file="res://features/exploration_context/NPCs/blender/boomer_Ucupaint chair_back Color.png"
+dest_files=["res://.godot/imported/boomer_Ucupaint chair_back Color.png-12f91b63e5d97c2d6bd075e0f4f07d5a.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -29,6 +30,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

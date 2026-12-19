@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cf3tk5d54hh4a"]
 
 [ext_resource type="PackedScene" uid="uid://bna4csgqqpkw0" path="res://features/exploration_context/NPCs/blender/chad_jackson.glb" id="1_r2o2q"]
-[ext_resource type="Script" uid="uid://vuqml5e5in0f" path="res://features/exploration_context/NPCs/chad_jackson.gd" id="2_tland"]
+[ext_resource type="Script" uid="uid://vuqml5e5in0f" path="res://features/exploration_context/NPCs/chad_jackson/chad_jackson.gd" id="2_tland"]
 
 [node name="chad_jackson" unique_id=2041872502 instance=ExtResource("1_r2o2q")]
 script = ExtResource("2_tland")

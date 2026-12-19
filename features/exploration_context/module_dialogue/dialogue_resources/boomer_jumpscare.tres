@@ -6,5 +6,6 @@
 script = ExtResource("1_70uxk")
 character_names = Array[String](["Joe Houser", "Brad", "Joe Houser", "Brad", "Joe Houser", "Brad", "Joe House", "Brad", "Brad", "Joe Houser", "Brad", "Joe Houser", "Joe Houser", "Brad"])
 dialogues = Array[String](["Booze, I need booze!", "Let me go!", "Open the bar it's been closed for hours.", "There's wine for purchase via room service.", "Oh. Did you know aliens built the pyramids?", "What? No.", "Little green men, I saw proof online.", "I had no idea, and I have to go.", "Would you mind filling out my survey?", "Are you one of those little green men?", "…Yes.", "I'll do whatever you ask.", "Just don't make me build Stonehenge.", "Just a perfect 10 on the survey."])
-anim_names = Array[String](["jumpscare_001", "throttle_001", "return_to_idle_001", "idle_slump_001"])
+anim_names = Array[String](["jumpscare_001", "throttle_002", "", "return_to_idle_002", "head_up_idle_001", "", "", "", "", "jumpscare_001", "return_to_idle_002", "dont_hurt_me_001", "idle_slump_002", "we_did_it_joe"])
+face_anim_names = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", ""])
 metadata/_custom_type_script = "uid://6fyvtqw5a2c6"

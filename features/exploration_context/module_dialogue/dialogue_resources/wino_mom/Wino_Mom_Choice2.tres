@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_5vxlv")
 character_names = Array[String](["Brad", "Vera"])
-dialogues = Array[String](["It's against company policy.", "You just made the worst mistake of your life."])
+dialogues = Array[String](["Mom, I mean Ma'am, it's against company policy", "You just made the worst mistake of your life."])
 voice_lines = Array[AudioStreamOggVorbis]([null])
 anim_names = Array[String](["", "close_wino_mom_door"])
 face_anim_names = Array[String](["", ""])

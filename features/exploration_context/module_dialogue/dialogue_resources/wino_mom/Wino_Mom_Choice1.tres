@@ -7,6 +7,6 @@ script = ExtResource("1_ik5kj")
 character_names = Array[String](["Vera Minx", "Vera Minx"])
 dialogues = Array[String](["See you later stranger.", "You've earned a perfect ten."])
 voice_lines = Array[AudioStreamOggVorbis]([null, null])
-anim_names = Array[String](["", "close_wino_mom_door"])
+anim_names = Array[String](["drinking_002", "close_wino_mom_door"])
 face_anim_names = Array[String](["", ""])
 metadata/_custom_type_script = "uid://6fyvtqw5a2c6"

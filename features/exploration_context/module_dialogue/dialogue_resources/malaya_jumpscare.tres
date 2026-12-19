@@ -7,6 +7,6 @@ script = ExtResource("1_e8l7r")
 character_names = Array[String](["Malaya", "Brad", "Malaya", "Brad", "Brad", "Malaya", "Brad", "Malaya", "Malaya", "Brad", "Malaya", "Malaya", "Malaya", "Brad", "Malaya"])
 dialogues = Array[String](["Get away from me!", "Whoa, what's wrong?", "I thought you were the murderer.", "No, just a stateroom attendant", "Although I'm thinking of quitting after this.", "I can't quit, I have to support my six kids.", "Six kids?", "Yes, and I have to pay my mother's ransom.", "She was kidnapped again", "Again?", "My Husband keeps wagering her in poker games.", "He need's money for a surgery on his testicles.", "They are the size of a grapefruit.", "Wow! I should be going.", "See you around."])
 voice_lines = Array[AudioStreamOggVorbis]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
-anim_names = Array[String](["idle_001", "idle_001", "idle_001", "idle_001", "idle_001", "idle_001", "idle_001", "idle_001", "idle_001", "idle_001", "idle_001", "idle_001", "idle_001", "idle_001", "idle_001"])
+anim_names = Array[String](["idle_001", "", "transition_to_idle_001", "", "", "", "", "", "", "", "", "", "grapefruit_001", "", "malaya_exit"])
 face_anim_names = Array[String](["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""])
 metadata/_custom_type_script = "uid://6fyvtqw5a2c6"
